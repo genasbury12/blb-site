@@ -1,12 +1,15 @@
 # Claude in Chrome handoff: launch the Boss Lady Bloggers motion site
 
-There are two Chrome sessions with a Claude Code step between them.
+Gen offers two free masterclasses and nothing else for free: **Futureproof Your Blog** and the 7 step masterclass at /free-masterclass. The 10 free trainings and tools are no longer offered. They are off the site, and their section is archived in the repo at `motion-site/archive`.
 
-1. **Chrome, Part A.** Collect the missing links and IDs, and set up the forms, checkouts and booking event.
-2. **Claude Code.** Gen pastes the values into Claude Code. Claude Code fills them into the build, rebuilds every page and republishes the review page.
-3. **Chrome, Part B.** Put every page into Showit, add the redirects, check the site live and log the work.
+The work happens in this order:
 
-Don't start Part B until Claude Code says the review page has the final code. Pasting earlier would put pages live with broken signup forms and empty Buy buttons.
+1. **Make first, ASAP (Claude Code and Gen).** Two things the Futureproof Your Blog funnel needs don't exist yet: the Offers AI Can't Copy bonus and the 30 minute training video. Nothing in the Futureproof funnel can go live until both exist.
+2. **Chrome, Part A.** Collect the missing links and IDs, and set up the forms, checkouts and booking event. This can run at the same time as step 1.
+3. **Claude Code.** Gen pastes the values into Claude Code. Claude Code fills them into the build, rebuilds every page and republishes the review page.
+4. **Chrome, Part B.** Put every page into Showit, add the redirects, check the site live and log the work.
+
+Don't start Part B until Claude Code says the review page has the final code. Pasting earlier would put pages live with broken signup forms, empty Buy buttons and a delivery page with no training on it.
 
 The review page holds every page and its paste code:
 https://claude.ai/artifact/UzinkwXnnytCL8r48txB6U
@@ -23,6 +26,30 @@ https://claude.ai/artifact/UzinkwXnnytCL8r48txB6U
 - The Fast Track call is FREE and 1.5 hours.
 - Only use code from the review page above. Another Claude session has been republishing older code to that same review page. If a page there looks different from what Gen approved, stop and ask Gen.
 - Log every correction Gen makes during the session in her ClickUp Feedback list (list ID 1600770000002061).
+
+---
+
+## Make first, ASAP: the bonus and the training
+
+These come before everything else, because the Futureproof Your Blog funnel is built around them. The delivery page promises both.
+
+**1. Offers AI Can't Copy (Bonus 1). Claude creates it.**
+- The delivery page already promises it: "How to create what your audience can't make or learn on their own." It also says: "Everyone is asking the same question right now: what can I sell that people couldn't just ask ChatGPT for? This is where you start answering it for your business."
+- Claude builds it in Gen's voice and brand, with no invented stories, results or numbers. Gen reviews and approves it.
+- Claude Code hosts it and puts the link on the delivery page's "Open Offers AI Can't Copy" button. Chrome doesn't need to do anything for it.
+
+**2. The 30 minute Futureproof Your Blog training. Claude writes it, Gen films it.**
+- Claude writes the full training: the script, the teaching slides or board, and a teleprompter version. It has 4 chapters to match the delivery page.
+- The script delivers what the signup page promises, using Gen's own points:
+  - what's actually happening to blogging
+  - what people will continue paying for
+  - the business model she would build if she were starting today
+  - how to evolve without constantly starting over
+- It ends by pointing to The Futureproof Blogger.
+- Gen records it. Then Gen (or Chrome, if Gen hands over the file) uploads it to YouTube as **Unlisted** and notes where each chapter starts.
+- The video ID and chapter times go into the values task (item 7 in Part A).
+
+**Gen also picks Bonus 2**, the watch-to-the-end bonus. Claude can create that one too if Gen wants.
 
 ---
 
@@ -73,28 +100,22 @@ The Blogging Ladies Membership checkouts are already linked. Don't change them:
 
 ### YouTube
 
-9. **The 30 minute Futureproof Your Blog training.**
+9. **The 30 minute Futureproof Your Blog training.** This video hasn't been made yet; see "Make first" above. Once Gen has uploaded it:
+   - Check it's set to Unlisted.
    - Record: the video ID, which is the part after `v=` or after `youtu.be/`.
-   - Record: the start time of each chapter, from the description or by watching. The page has 4 chapters. Ask Gen if there aren't 4.
+   - Record: the start time of each of the 4 chapters, from Gen's notes or by watching. Ask Gen if there aren't 4.
+   - If the video isn't up yet when you reach this step, write "not uploaded yet" and carry on.
 10. **Past Fast Track call recordings** for the /apply page. These are optional; the section stays hidden until there's at least one.
     - Record: each link, with an optional caption Gen approves, like "Amie, money blogger".
     - Only use videos Gen confirms she wants public.
 
-### Links Gen has to confirm
+### Bonus 2
 
-11. **Bonus 1 link:** where "Offers AI Can't Copy" lives (Flodesk, a page or a download). Record: the URL.
-12. **Bonus 2:** Gen picks the watch-to-the-end bonus. Record: the name, a one line description in her words and the URL.
-13. **Free training landing pages** for the resources page cards. Trainings 01 and 05 already link to bossladybloggers.myflodesk.com/build and /sales.
-    - Record: the Flodesk landing page URL for each of these:
-      - 02 Offer Finder
-      - 03 Pre-Sale Planner
-      - 04 Offer Leak Score
-      - 06 Homepage Builder
-      - 07 Conversion Checker
-      - 08 Email Writer
-      - 09 Plan Builder
-      - 10 Claude Starter Kit
-    - Write "none yet" for any that doesn't exist. Don't build new landing pages.
+11. **Bonus 2:** Gen picks the watch-to-the-end bonus. Record: the name, a one line description in her words and the URL, or "Claude to create" if Gen wants Claude to make it.
+
+Offers AI Can't Copy (Bonus 1) is being created by Claude, so there's nothing to collect for it.
+
+The 10 free trainings are no longer offered and are off the site. Leave their Flodesk landing pages and forms as they are unless Gen asks. Never delete them.
 
 ### End of Part A
 
@@ -104,8 +125,8 @@ Give Gen the ClickUp task link and say: "Paste this task into Claude Code so it 
 
 ## Between the parts: Claude Code
 
-Gen pastes the values task into Claude Code. Claude Code:
-- fills every value into the build in `motion-site/site`
+Gen pastes the values task into Claude Code. This step waits until the training video is uploaded and Offers AI Can't Copy is approved. Claude Code:
+- fills every value into the build in `motion-site/site`, including the training video, its chapters and the Offers AI Can't Copy link
 - rebuilds every page and checks them on phone and desktop
 - republishes the review page
 - tells Gen it's ready for Part B
@@ -207,11 +228,12 @@ On each page, check:
 - /blog, a category page and a single post show real WordPress posts
 - the promo band and popup appear only on content pages: home, about, start here, blog, blog category, blog post, podcast, resources, YouTube, contact and 404. They must never appear on sales, work with me or masterclass pages.
 - the TAP tags show on tappable items
+- /resources shows the Futureproof Your Blog masterclass, courses and tools, with no free trainings section
 
 Test these flows end to end:
 - **Futureproof funnel.**
   - Sign up with a test email (Gen's own, with +test, for example) from the home page form. You should land on /futureproof-your-blog-delivery.
-  - Fill in the questionnaire. The training should unlock.
+  - Fill in the questionnaire. The training video should unlock and play, and the Offers AI Can't Copy button should open the bonus.
   - Check that the first hour price shows $48.50 and the button opens the $48.50 checkout.
   - Don't buy anything.
   - Then confirm the test contact landed in the Flodesk segment.
@@ -239,6 +261,8 @@ Give Gen the links.
 
 ## Only Gen can do these
 
+- Film the 30 minute Futureproof Your Blog training once Claude has written it, and upload it to YouTube as Unlisted.
+- Review and approve Offers AI Can't Copy once Claude has made it.
 - Approve the popup video script.
 - Approve these copy lines:
   - "You just saw the problem. This is the plan."
@@ -247,4 +271,4 @@ Give Gen the links.
   - "Your income doesn't have to."
 - Send client case study material for /client-project, so nothing is invented.
 - Decide on evergreen scheduling for the Futureproof Your Blog masterclass.
-- Pick Bonus 2 and confirm the Bonus 1 link.
+- Pick Bonus 2, or ask Claude to make it.
