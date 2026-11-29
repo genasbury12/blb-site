@@ -1,7 +1,7 @@
 (function(){
 /* ================= SETTINGS: fill these in ================= */
 var CFG={
-  FORM_URL:'',          /* ClickUp form share link (Form view > Share > copy link). Set the form's redirect to /futureproof-your-blog-delivery?unlocked=1 */
+  FORM_URL:'https://forms.clickup.com/9017179117/f/8cqeezd-85877/I8PNEPB7K8S643ASNM',          /* ClickUp form share link (Form view > Share > copy link). Set the form's redirect to /futureproof-your-blog-delivery?unlocked=1 */
   REPLAY_ID:'',         /* YouTube video ID of the 30 minute training */
   CHAPTERS:[0,450,900,1350], /* chapter start times in seconds, adjust after recording */
   BONUS1_URL:'',        /* link to Offers AI Can't Copy */
@@ -24,6 +24,9 @@ var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return nu
 var K={u:'fpd_unlocked_at',f:'fpd_finished'};
 var qs=new URLSearchParams(location.search);
 if(qs.get('unlocked')==='1'&&!store.get(K.u))store.set(K.u,String(Date.now()));
+/* the ClickUp form redirects inside its iframe: send the whole page there instead */
+if(qs.get('unlocked')==='1'&&window.top!==window){try{window.top.location.href=location.pathname+'?unlocked=1';return;}catch(e){}}
+window.addEventListener('storage',function(e){if(e.key===K.u&&e.newValue)render();});
 
 /* form embed */
 var slot=$('[data-formslot]');
