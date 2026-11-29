@@ -1,6 +1,6 @@
 # Claude in Chrome handoff: launch the Boss Lady Bloggers motion site
 
-Gen offers two free masterclasses and nothing else for free: **Futureproof Your Blog** and the 7 step masterclass at /free-masterclass. The 10 free trainings and tools are no longer offered. They are off the site, and their section is archived in the repo at `motion-site/archive`.
+Gen's free offers are her two masterclasses: **Futureproof Your Blog** and the 7 step masterclass at /free-masterclass. Those stay. The 10 freebies (each one a short training paired with a free tool, like the Foundations Builder) are no longer offered. They are off the site, and their section is archived in the repo at `motion-site/archive`.
 
 The work happens in this order:
 
@@ -25,7 +25,8 @@ https://claude.ai/artifact/UzinkwXnnytCL8r48txB6U
 - Never write "Showit" in anything a customer sees. Use "Custom Modern Website Design".
 - The Fast Track call is FREE and 1.5 hours.
 - Only use code from the review page above. Another Claude session has been republishing older code to that same review page. If a page there looks different from what Gen approved, stop and ask Gen.
-- Log every correction Gen makes during the session in her ClickUp Feedback list (list ID 1600770000002061).
+- All website work gets saved in Gen's ClickUp list **Boss Lady Bloggers Website** (list ID 1600770000001187): https://app.clickup.com/9017179117/v/li/1600770000001187
+- Log every correction Gen makes during the session in that list, and also in her ClickUp Feedback list (list ID 1600770000002061).
 
 ---
 
@@ -55,7 +56,7 @@ These come before everything else, because the Futureproof Your Blog funnel is b
 
 ## Part A: collect values and set things up
 
-Open the ClickUp Feedback list (list ID 1600770000002061) and create one task named **Motion site: launch values for Claude Code**. Record every value below in that task as you get it, one line each, labelled with the number from this list. At the end, give Gen the task link.
+Open the ClickUp list Boss Lady Bloggers Website (list ID 1600770000001187) and create one task named **Motion site: launch values for Claude Code**. Record every value below in that task as you get it, one line each, labelled with the number from this list. At the end, give Gen the task link.
 
 Before creating anything, check whether it already exists. Reuse an existing item when it does the same job, and note that you reused it.
 
@@ -115,7 +116,7 @@ The Blogging Ladies Membership checkouts are already linked. Don't change them:
 
 Offers AI Can't Copy (Bonus 1) is being created by Claude, so there's nothing to collect for it.
 
-The 10 free trainings are no longer offered and are off the site. Leave their Flodesk landing pages and forms as they are unless Gen asks. Never delete them.
+The 10 freebies are no longer offered and are off the site. Leave their Flodesk landing pages and forms as they are unless Gen asks. Never delete them.
 
 ### End of Part A
 
@@ -228,7 +229,7 @@ On each page, check:
 - /blog, a category page and a single post show real WordPress posts
 - the promo band and popup appear only on content pages: home, about, start here, blog, blog category, blog post, podcast, resources, YouTube, contact and 404. They must never appear on sales, work with me or masterclass pages.
 - the TAP tags show on tappable items
-- /resources shows the Futureproof Your Blog masterclass, courses and tools, with no free trainings section
+- /resources shows the Futureproof Your Blog masterclass, courses and tools, with no freebies section
 
 Test these flows end to end:
 - **Futureproof funnel.**
@@ -250,10 +251,10 @@ Write down anything broken with the page, the width and what happened. Don't fix
 
 ### 6. Log it
 
-In the ClickUp Feedback list (list ID 1600770000002061):
+In the ClickUp list Boss Lady Bloggers Website (list ID 1600770000001187):
 - one task per problem found, with the page URL and what's wrong
 - one task "Motion site launched" listing what went live, the redirects added and what was archived
-- every correction Gen made during the session
+- every correction Gen made during the session, also added to the Feedback list (list ID 1600770000002061)
 
 Give Gen the links.
 
