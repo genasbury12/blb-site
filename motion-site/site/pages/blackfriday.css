@@ -164,3 +164,10 @@
 }
 
 .x-tag .x-cd span{background:var(--plum)!important}
+
+/* BOSS showcase mockups (same as membership offer). Screenshots are never cropped. */
+.zmo-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.zmo-shot{margin:0;background:var(--soft);border:1.5px solid var(--line);border-radius:22px;overflow:hidden}
+.zmo-shot img{display:block;width:100%;height:auto}
+.zmo-shot figcaption{font:700 16px/1.3 var(--fb);color:var(--plum);padding:14px 18px}
+@media (max-width:760px){.zmo-shots{grid-template-columns:1fr}}
