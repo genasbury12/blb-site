@@ -1,0 +1,391 @@
+<title>Futureproof Your Blog Board</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;600;700&family=DM+Mono:wght@500&family=Caveat:wght@600&display=swap">
+<style>
+/* Layout: a teaching board. A sticky bar with Back and Next, then 20 numbered stops laid out in a snake of two-card rows (each second row runs right to left), grouped under 4 chapter headers. */
+:root{
+  --plum:#3A1C2A;--berry:#A23E66;--rose:#E9B9CA;--blush:#F6E1E8;--cream:#FBF5EE;--pop:#F6C9D8;--cocoa:#4A2F3B;--mauve:#6E4B5B;
+  --bg:var(--cream);--fg:var(--cocoa);--head:var(--plum);--muted:var(--mauve);--card:#FFFFFF;--sand:#F3EADF;--soft:var(--blush);--line:#E8D6DD;--accent:var(--berry);--onaccent:var(--cream);--dark:var(--plum);--ondark:var(--cream);--field:#FFFFFF;
+  --fd:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --fb:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --fm:"DM Mono",ui-monospace,Menlo,monospace;
+  --fh:"Caveat","Segoe Print","Bradley Hand",cursive;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1C0E15;--fg:#EAD9E0;--head:#FBF5EE;--muted:#CDB3BF;--card:#2A1520;--sand:#2F1C25;--soft:#331A27;--line:#4A2838;--accent:#F0A9C3;--onaccent:#3A1C2A;--dark:#12080D;--ondark:#FBF5EE;--field:#22111A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1C0E15;--fg:#EAD9E0;--head:#FBF5EE;--muted:#CDB3BF;--card:#2A1520;--sand:#2F1C25;--soft:#331A27;--line:#4A2838;--accent:#F0A9C3;--onaccent:#3A1C2A;--dark:#12080D;--ondark:#FBF5EE;--field:#22111A;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.55 var(--fb)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--dark)}
+h1,h2,h3{font-family:var(--fd);font-weight:400;color:var(--head);line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}
+.lab{font:500 11.5px/1.4 var(--fm);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.tap{font:500 9px/1 var(--fm);letter-spacing:.14em;padding:3px 5px;border-radius:4px;background:var(--pop);color:var(--plum)}
+
+#bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--dark);color:var(--ondark)}
+#bar .in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+#bar b{font:400 22px/1.1 var(--fd);color:var(--ondark)}
+#bar .ctl{display:flex;align-items:center;gap:8px}
+#bar button{appearance:none;cursor:pointer;border:1.5px solid rgba(251,245,238,.4);background:transparent;color:var(--ondark);font:600 14px/1 var(--fb);padding:9px 14px;border-radius:999px;display:inline-flex;gap:6px;align-items:center}
+#bar button.next{background:var(--pop);border-color:var(--pop);color:var(--plum)}
+#bar .pos{font:500 12px/1 var(--fm);letter-spacing:.1em;color:var(--rose);min-width:54px;text-align:center}
+@media (max-width:520px){#bar b{font-size:18px}#bar .ctl{gap:5px}#bar button{padding:8px 10px;font-size:13px}#bar .pos{min-width:44px}}
+.in{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+main .in{padding-block:28px 80px;display:flex;flex-direction:column;gap:22px}
+.chap{display:flex;align-items:baseline;gap:14px;margin-top:26px;border-bottom:2px solid var(--head);padding-bottom:10px;flex-wrap:wrap}
+.chap .n{font:400 56px/.8 var(--fd);color:var(--accent)}
+.chap h2{font-size:clamp(28px,3.6vw,40px)}
+.row{display:flex;gap:22px;align-items:stretch}
+.row.rev{flex-direction:row-reverse}
+.row>.card{flex:1 1 0;min-width:0}
+.row.solo>.card{flex:0 1 calc(50% - 11px)}
+@media (max-width:820px){.row.solo>.card{flex:1 1 auto}}
+@media (max-width:820px){.row,.row.rev{flex-direction:column}}
+
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 24px 22px;display:flex;flex-direction:column;gap:12px;transition:box-shadow .2s,transform .2s,opacity .2s}
+.card .no{position:absolute;top:-13px;left:20px;font:500 11px/1 var(--fm);letter-spacing:.12em;background:var(--accent);color:var(--onaccent);padding:6px 9px;border-radius:999px}
+.card h3{font-size:clamp(26px,2.6vw,34px)}
+.card p,.card li{font-size:15.5px}
+.card ul,.card ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:5px}
+.card.plum{background:var(--dark);border-color:var(--dark);color:var(--ondark)}
+.card.plum h3,.card.plum h2{color:var(--ondark)}.card.plum h3 em{color:var(--pop)}
+.card.plum .lab{color:var(--rose)}
+.card.plum .no{background:var(--pop);color:var(--plum)}
+.card.blush{background:var(--soft)}
+.card.sand{background:var(--sand)}
+.card.strip{border-top:6px solid var(--pop)}
+.hand{font:600 26px/1.1 var(--fh);color:var(--accent);transform:rotate(-2deg);align-self:flex-start}
+.card.cur{box-shadow:0 0 0 3px var(--accent),0 24px 50px -30px rgba(58,28,42,.6);transform:translateY(-2px)}
+body.filming .card:not(.cur){opacity:.55}
+h3 em{color:var(--accent)}
+
+.vs{display:grid;gap:10px}
+.vs div{border-left:3px solid var(--accent);padding:4px 0 4px 12px}
+.vs b{display:block;font:600 14px/1.4 var(--fb);color:var(--head)}
+.vs span{font-size:14.5px;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.two>div{border-radius:16px;padding:14px 16px;background:var(--soft)}
+.two>div:last-child{background:var(--dark);color:var(--ondark)}
+.two>div:last-child .lab{color:var(--rose)}
+@media (max-width:520px){.two{grid-template-columns:1fr}}
+.vals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.vals span{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font:600 14px/1.3 var(--fb);color:var(--head)}
+.card.blush .vals span{background:var(--card)}
+.big{font:400 clamp(42px,5vw,60px)/1 var(--fd);color:var(--accent)}
+.src{font:500 11.5px/1.4 var(--fm);color:var(--muted);letter-spacing:.04em}
+
+.check{display:flex;flex-direction:column;gap:6px}
+.check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:15px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+.check input{width:18px;height:18px;margin-top:2px;accent-color:var(--berry);flex:none}
+.check label .tap{margin-left:auto;align-self:center}
+.check input:checked+span{text-decoration:line-through;color:var(--muted)}
+
+.f{display:flex;flex-direction:column;gap:6px}
+.f label{font:600 13.5px/1.3 var(--fb);color:var(--head)}
+input[type=text],input[type=number]{width:100%;font:400 16px/1.4 var(--fb);color:var(--fg);background:var(--field);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+input:focus{outline:none;border-color:var(--accent)}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.calc div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.calc b{display:block;font:400 34px/1 var(--fd);color:var(--head);font-variant-numeric:tabular-nums}
+.calc div:last-child b{color:var(--accent)}
+.calc span{font:500 11px/1.3 var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.out{background:var(--dark);color:var(--ondark);border-radius:14px;padding:14px 16px;font:400 22px/1.3 var(--fd)}
+.out em{color:var(--pop);font-style:normal}
+.tpl{background:var(--card);border:1px dashed var(--accent);border-radius:14px;padding:12px 14px;white-space:pre-line;font-size:15px}
+.btn{appearance:none;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;align-self:flex-start;border-radius:999px;border:0;background:var(--accent);color:var(--onaccent);font:600 15px/1 var(--fb);padding:13px 18px}
+.btn .tap{background:var(--onaccent);color:var(--accent)}
+.card.plum .btn{background:var(--pop);color:var(--plum)}
+.card.plum .btn .tap{background:var(--plum);color:var(--pop)}
+.btn:focus-visible,#bar button:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+.st{font:500 12px/1.3 var(--fm);color:var(--muted);min-height:1.3em}
+.why{border-radius:14px;background:var(--soft);padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.why b{font:500 11px/1.3 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.stepnum{font:400 46px/.9 var(--fd);color:var(--accent)}
+.days{display:grid;gap:6px}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+
+<div id="bar"><div class="in">
+  <b>Futureproof Your Blog</b>
+  <div class="ctl">
+    <button type="button" id="prev" aria-label="Previous stop">Back <span class="tap">TAP</span></button>
+    <span class="pos" id="pos">1 / 20</span>
+    <button type="button" class="next" id="next" aria-label="Next stop">Next <span class="tap">TAP</span></button>
+  </div>
+</div></div>
+
+<main><div class="in">
+
+<div class="chap"><span class="n">01</span><h2>What&rsquo;s actually happening to blogging?</h2></div>
+
+<div class="row">
+  <section class="card plum stop">
+    <p class="lab">Free masterclass &middot; Boss Lady Bloggers</p>
+    <h3>Futureproof <em>Your Blog</em></h3>
+    <p>How to build a profitable blogging business in the age of artificial intelligence.</p>
+    <p class="lab" style="margin-top:6px">You&rsquo;ll walk away with</p>
+    <div class="check">
+      <label><input type="checkbox" id="g1"><span>What&rsquo;s actually happening to blogging, without the panic</span><span class="tap">TAP</span></label>
+      <label><input type="checkbox" id="g2"><span>What people will keep paying for</span><span class="tap">TAP</span></label>
+      <label><input type="checkbox" id="g3"><span>The business model I&rsquo;d build if I were starting today</span><span class="tap">TAP</span></label>
+      <label><input type="checkbox" id="g4"><span>How to evolve without starting over</span><span class="tap">TAP</span></label>
+    </div>
+  </section>
+  <section class="card blush stop">
+    <p class="lab">Where I started</p>
+    <h3>The blog isn&rsquo;t the business. <em>It&rsquo;s the marketing.</em></h3>
+    <ul>
+      <li>2017: a lifestyle blog on an old 2010 MacBook</li>
+      <li>About $50 in affiliate money I couldn&rsquo;t cash out (the minimum was $100)</li>
+      <li>A planner nobody asked for: $0</li>
+      <li>I changed the order: customer, offer, then content</li>
+      <li>April 16, 2020: my first Stripe payout, $18.52</li>
+      <li>About $4,000 within 3 to 4 months</li>
+    </ul>
+    <p class="src">My results are my own, not a prediction of yours.</p>
+    <div class="why"><b>What I believe</b><p>Information is everywhere. Value is not. Build your business around real value and you&rsquo;ll still be standing when the tools change.</p></div>
+  </section>
+</div>
+
+<div class="row rev">
+  <section class="card stop">
+    <p class="lab">The old roadmap</p>
+    <h3>What we were all <em>told to do</em></h3>
+    <ol><li>Choose a niche</li><li>Build a website</li><li>Publish helpful content</li><li>Rank on Google</li><li>Grow your traffic</li><li>Monetize with ads, affiliates and digital products</li><li>Repeat</li></ol>
+  </section>
+  <section class="card stop">
+    <p class="lab">What&rsquo;s shifting</p>
+    <h3>The opportunity <em>is moving</em></h3>
+    <ul>
+      <li>Answers without visiting five websites</li>
+      <li>AI can write an article about almost anything</li>
+      <li>A month of content in a day</li>
+      <li>Personalized advice without buying anything</li>
+    </ul>
+    <div class="why"><b>Ask yourself</b><p>What happens when your reader gets her answer without ever visiting your site? What happens when AI can make something a lot like what you sell?</p></div>
+  </section>
+</div>
+
+<div class="row">
+  <section class="card sand stop">
+    <p class="lab">Do it now</p>
+    <h3>Your <em>risk check</em></h3>
+    <p>Tick every line that&rsquo;s true for your blog, or your plan for it.</p>
+    <div class="check">
+      <label><input type="checkbox" id="r1"><span>Most of my income depends on Google traffic</span><span class="tap">TAP</span></label>
+      <label><input type="checkbox" id="r2"><span>I&rsquo;m counting on ads or affiliate links to get paid</span><span class="tap">TAP</span></label>
+      <label><input type="checkbox" id="r3"><span>My product idea is mostly information: steps, tips or templates</span><span class="tap">TAP</span></label>
+      <label><input type="checkbox" id="r4"><span>I don&rsquo;t have a way to reach my readers directly</span><span class="tap">TAP</span></label>
+      <label><input type="checkbox" id="r5"><span>I&rsquo;m not sure who she is or what she&rsquo;d pay for</span><span class="tap">TAP</span></label>
+    </div>
+    <p class="hand">This is your map, not a verdict.</p>
+  </section>
+  <section class="card blush stop">
+    <p class="lab">The shift</p>
+    <div class="two">
+      <div><p class="lab">Stop asking</p><p style="font:400 24px/1.2 var(--fd);color:var(--head)">How do I get more people to read my blog?</p></div>
+      <div><p class="lab">Start asking</p><p style="font:400 24px/1.2 var(--fd)">What makes my business valuable, no matter how people find it?</p></div>
+    </div>
+  </section>
+</div>
+
+<div class="chap"><span class="n">02</span><h2>What will people continue paying for?</h2></div>
+
+<div class="row rev">
+  <section class="card stop">
+    <p class="lab">Information is not value</p>
+    <h3>AI can. <em>But.</em></h3>
+    <div class="vs">
+      <div><b>AI can explain how to start a business.</b><span>Understanding the steps and building the business are two different things.</span></div>
+      <div><b>AI can generate a workout plan.</b><span>It doesn&rsquo;t give her the accountability or support to follow it.</span></div>
+      <div><b>AI can explain how to design a website.</b><span>It doesn&rsquo;t give you the judgment to know if it will make you money.</span></div>
+    </div>
+    <p>People still need help to <b>interpret, apply, personalize, implement</b> and <b>decide</b>.</p>
+  </section>
+  <section class="card blush stop">
+    <p class="lab">What people keep paying for</p>
+    <h3>Value <em>beyond information</em></h3>
+    <div class="vals"><span>Convenience</span><span>Personalization</span><span>Implementation</span><span>Decisions</span><span>Trust and expertise</span><span>The experience</span></div>
+    <div class="why"><b>Already have an info product?</b><p>Add one: a personal piece, support while she works, or a decision you make easier.</p></div>
+  </section>
+</div>
+
+<div class="row">
+  <section class="card stop">
+    <p class="lab">What&rsquo;s possible</p>
+    <h3>Owned offers <em>vs ads</em></h3>
+    <div class="f"><label for="pv">Your monthly pageviews</label><input type="number" id="pv" min="0" step="100" value="10000" inputmode="numeric"></div>
+    <div class="calc">
+      <div><span>Ads, about</span><b id="ads">$330</b></div>
+      <div><span>Digital products, about</span><b id="dig">$5,360</b></div>
+    </div>
+    <p class="src">Source: Productive Blogging 2026 survey of 129 bloggers. About $33 per 1,000 pageviews from ads, about $536 from digital products. Direction, not a promise.</p>
+    <div class="why"><b>The catch</b><p>A product that&rsquo;s only information is the easiest thing for AI to copy. The question isn&rsquo;t whether to sell. It&rsquo;s what to sell.</p></div>
+  </section>
+  <section class="card sand stop">
+    <p class="lab">Do it now &middot; your bonus</p>
+    <h3>Offers AI Can&rsquo;t Copy: <em>steps 1 and 2</em></h3>
+    <ol><li>Write your offer, who it&rsquo;s for and what she wants to accomplish</li><li>Take the information test: 8 yes or no questions</li><li>Read your result. Every no is an opening.</li></ol>
+    <a class="btn" href="https://claude.ai/artifact/NVzebPDVJMdLZR6F396gPF" target="_blank" rel="noopener">Open Offers AI Can&rsquo;t Copy <span class="tap">TAP</span></a>
+    <p class="hand">Pause the video while you work.</p>
+  </section>
+</div>
+
+<div class="row rev solo">
+  <section class="card stop">
+    <p class="lab">Common mistakes</p>
+    <h3>What I see <em>right now</em></h3>
+    <div class="why"><b>01</b><p>Trying to beat AI by making even more information.</p></div>
+    <div class="why"><b>02</b><p>Dropping your price to compete with free.</p></div>
+    <div class="why"><b>03</b><p>Deciding nobody buys anything anymore.</p></div>
+    <div class="why"><b>04</b><p>Waiting for things to settle down.</p></div>
+    <p><b>You&rsquo;re done when</b> you can say in one sentence what your offer gives her that information alone can&rsquo;t.</p>
+  </section>
+</div>
+
+<div class="chap"><span class="n">03</span><h2>The business model I would build if I were starting today</h2></div>
+
+<div class="row">
+  <section class="card plum stop">
+    <p class="lab">If I were starting today</p>
+    <h3>The business model I&rsquo;d build <em>if I were starting today</em></h3>
+    <div class="two" style="color:var(--fg)">
+      <div><p class="lab">The old order</p><ol><li>Create a blog</li><li>Publish content</li><li>Build traffic</li><li>Find a way to monetize</li></ol></div>
+      <div><p class="lab">The business first order</p><ol><li>Understand a customer</li><li>Find a meaningful problem</li><li>Build a valuable offer</li><li>Create a brand and sales process</li><li>Use your blog to market it</li></ol></div>
+    </div>
+  </section>
+  <section class="card strip stop">
+    <span class="stepnum">1 + 2</span>
+    <h3>One customer. <em>One real problem.</em></h3>
+    <p><b>Move one.</b> Pick one woman. Write what her day looks like, what frustrates her and what she keeps searching for. Collect her exact words.</p>
+    <p><b>Move two.</b> A meaningful problem is one she&rsquo;s already trying to solve, that costs her time, money or peace, and that she&rsquo;d rather not solve alone.</p>
+    <div class="why"><b>Common mistake</b><p>Guessing. That&rsquo;s how I made a planner nobody asked for.</p></div>
+    <p><b>You&rsquo;re done when</b> you can describe her in two sentences, in her words, and name one problem she&rsquo;d thank you for solving.</p>
+  </section>
+</div>
+
+<div class="row rev">
+  <section class="card strip sand stop">
+    <span class="stepnum">3</span>
+    <h3>Build the offer <em>AI can&rsquo;t copy</em></h3>
+    <div class="f"><label for="t-who">I help</label><input type="text" id="t-who" placeholder="busy moms who blog"></div>
+    <div class="f"><label for="t-prob">accomplish</label><input type="text" id="t-prob" placeholder="their first paid offer"></div>
+    <div class="f"><label for="t-res">by giving them</label><input type="text" id="t-res" placeholder="a plan built around their week, with feedback"></div>
+    <p class="out" id="t-out">I help <em>who</em> accomplish <em>what</em> by giving them <em>what you add</em>, which they can&rsquo;t get from information alone.</p>
+    <a class="btn" href="https://claude.ai/artifact/NVzebPDVJMdLZR6F396gPF" target="_blank" rel="noopener">Do steps 3 to 5 in your bonus <span class="tap">TAP</span></a>
+  </section>
+  <section class="card strip stop">
+    <span class="stepnum">4 + 5</span>
+    <h3>Your brand. <em>Your path.</em></h3>
+    <p><b>Move four.</b> Write the one thing you believe about your topic that most people in your niche don&rsquo;t say out loud. Then write the steps you&rsquo;d walk someone through. That&rsquo;s your perspective and your method.</p>
+    <p><b>Move five.</b> One post that gets readers, one clear next step, one welcome email that points to your offer.</p>
+    <div class="why"><b>Common mistakes</b><p>Sounding like everyone else in your niche. Building a list and never writing to it.</p></div>
+    <p><b>You&rsquo;re done when</b> you can draw one line: blog post, email list, offer.</p>
+  </section>
+</div>
+
+<div class="chap"><span class="n">04</span><h2>How to evolve without constantly starting over</h2></div>
+
+<div class="row">
+  <section class="card stop">
+    <p class="lab">Separate the two</p>
+    <h3>What changes. <em>What lasts.</em></h3>
+    <div class="two">
+      <div><p class="lab">Changes</p><ul><li>The tools</li><li>The platforms</li><li>How people find you</li></ul></div>
+      <div><p class="lab">Lasts</p><ul><li>Knowing your customer</li><li>An offer built on a real problem</li><li>Your perspective and method</li><li>Direct relationships</li><li>Your skill at selling</li></ul></div>
+    </div>
+  </section>
+  <section class="card blush stop">
+    <p class="lab">When a new tool shows up</p>
+    <h3>Three questions, <em>not a rebuild</em></h3>
+    <div class="tpl" id="tpl-q">Does this change what my customer needs?
+Does it change how she finds me?
+Can it make my offer better or my work lighter?
+
+Once a quarter, one hour: what needs to change, what should stay, what deserves a closer look. Pick one thing to change.</div>
+    <button class="btn copy" type="button" data-t="tpl-q">Copy the questions <span class="tap">TAP</span></button>
+    <p class="st" id="st-q" role="status"></p>
+  </section>
+</div>
+
+<div class="row rev">
+  <section class="card sand stop">
+    <p class="lab">Your next 7 days</p>
+    <h3>The <em>action plan</em></h3>
+    <div class="check days">
+      <label><input type="checkbox" id="d1"><span>Day 1. Finish Offers AI Can&rsquo;t Copy and save your answers</span><span class="tap">TAP</span></label>
+      <label><input type="checkbox" id="d2"><span>Day 2. Write your two sentence description of her</span><span class="tap">TAP</span></label>
+      <label><input type="checkbox" id="d3"><span>Day 3. Talk to three women like her and write down their words</span><span class="tap">TAP</span></label>
+      <label><input type="checkbox" id="d4"><span>Day 4. Rewrite your offer sentence in their words</span><span class="tap">TAP</span></label>
+      <label><input type="checkbox" id="d5"><span>Day 5. Write the belief that makes your perspective yours</span><span class="tap">TAP</span></label>
+      <label><input type="checkbox" id="d6"><span>Day 6. Connect one post to your list, and your list to your offer</span><span class="tap">TAP</span></label>
+      <label><input type="checkbox" id="d7"><span>Day 7. Run the three questions and the three piles</span><span class="tap">TAP</span></label>
+    </div>
+  </section>
+  <section class="card plum stop">
+    <p class="lab">The BOSS Academy</p>
+    <h3>The <em>Futureproof Blogger</em></h3>
+    <p>This training gave you the questions. The course walks you through answering them for your own business.</p>
+    <ol><li>The Future of Blogging</li><li>The Futureproof Business Model</li><li>What People Will Still Pay For</li><li>Building a Brand AI Can&rsquo;t Easily Replace</li><li>Marketing Beyond the Google Algorithm</li><li>Using AI as a Business Advantage</li><li>Your Futureproof Business Action Plan</li></ol>
+    <p>Your special offer is right under this video.</p>
+    <a class="btn" href="https://bossladybloggers.com/futureproof-blogger" target="_blank" rel="noopener">See The Futureproof Blogger <span class="tap">TAP</span></a>
+  </section>
+</div>
+
+<div class="row solo">
+  <section class="card blush stop">
+    <p class="lab">Back to April 16, 2020</p>
+    <h3>$18.52, and <em>what it meant</em></h3>
+    <p>The first time someone paid me because I helped them, not because they happened to land on my blog.</p>
+    <div class="why"><b>Your one action today</b><p>Finish step 5 in Offers AI Can&rsquo;t Copy and name your offer.</p></div>
+    <p class="hand">Information is everywhere. Value is not. xo, Gen</p>
+  </section>
+</div>
+
+</div></main>
+
+<script>
+(function(){
+var KEY='blb_fpyb_board_v1',S={};
+try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* stops: DOM order is stop order */
+var stops=[].slice.call(document.querySelectorAll('.stop')),cur=0,pos=document.getElementById('pos');
+stops.forEach(function(s,i){var n=document.createElement('span');n.className='no';n.textContent='STOP '+(i+1);s.prepend(n)});
+function go(i,scroll){cur=Math.max(0,Math.min(stops.length-1,i));stops.forEach(function(s,j){s.classList.toggle('cur',j===cur)});pos.textContent=(cur+1)+' / '+stops.length;
+ if(scroll!==false){var r=stops[cur].getBoundingClientRect(),bar=document.getElementById('bar').offsetHeight;window.scrollTo({top:window.scrollY+r.top-bar-24,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}
+document.getElementById('next').addEventListener('click',function(){document.body.classList.add('filming');go(cur+1)});
+document.getElementById('prev').addEventListener('click',function(){document.body.classList.add('filming');go(cur-1)});
+document.addEventListener('keydown',function(e){if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
+ if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();document.body.classList.add('filming');go(cur+1)}
+ if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();document.body.classList.add('filming');go(cur-1)}
+ if(e.key==='Escape'){document.body.classList.remove('filming')}});
+stops.forEach(function(s,i){s.addEventListener('click',function(e){if(e.target.closest('input,a,button,label'))return;go(i,false)})});
+go(0,false);
+
+/* checklists that remember */
+document.querySelectorAll('.check input').forEach(function(c){c.checked=!!S[c.id];c.addEventListener('change',function(){S[c.id]=c.checked;save()})});
+
+/* calculator: survey rates per 1,000 pageviews */
+var pv=document.getElementById('pv'),ads=document.getElementById('ads'),dig=document.getElementById('dig');
+function money(n){return '$'+Math.round(n).toLocaleString('en-US')}
+function calc(){var v=Math.max(0,parseFloat(pv.value)||0);ads.textContent=money(v/1000*33);dig.textContent=money(v/1000*536);S.pv=pv.value;save()}
+if(S.pv)pv.value=S.pv;pv.addEventListener('input',calc);calc();
+
+/* sentence builder */
+var tw=document.getElementById('t-who'),tp=document.getElementById('t-prob'),tr=document.getElementById('t-res'),to=document.getElementById('t-out');
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function build(){S.tw=tw.value;S.tp=tp.value;S.tr=tr.value;save();
+ to.innerHTML='I help <em>'+esc(tw.value||'who')+'</em> accomplish <em>'+esc(tp.value||'what')+'</em> by giving them <em>'+esc(tr.value||'what you add')+'</em>, which they can&rsquo;t get from information alone.'}
+[tw,tp,tr].forEach(function(el,i){var k=['tw','tp','tr'][i];if(S[k])el.value=S[k];el.addEventListener('input',build)});build();
+
+/* copy buttons */
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var src=document.getElementById(b.dataset.t),st=document.getElementById('st-q'),t=src.innerText;
+ function fb(){var r=document.createRange();r.selectNodeContents(src);var s=getSelection();s.removeAllRanges();s.addRange(r);st.textContent='Copying was blocked. The text is selected: press Ctrl+C or Cmd+C.'}
+ try{navigator.clipboard.writeText(t).then(function(){st.textContent='Copied. Save it somewhere you\'ll see it.'},fb)}catch(e){fb()}
+})});
+})();
+</script>
