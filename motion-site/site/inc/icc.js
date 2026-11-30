@@ -2,7 +2,7 @@
 
 (function(){var R=document.querySelector('.bm');
 /* ======= Paste The Interactive Course Creator checkout link here when it's ready ======= */
-var CHECKOUT='';
+var CHECKOUT='https://bossladybloggers.thrivecart.com/the-interactive-course-creator/';
 if(CHECKOUT)Array.prototype.forEach.call(R.querySelectorAll('a[href="#enroll"]'),function(a){a.href=CHECKOUT;});
 /* dashboard demo */
 var d=R.querySelector('[data-labdash]');if(d){var ts=d.querySelectorAll('[data-labtasks] li'),ring=d.querySelector('[data-ring]'),rt=d.querySelector('[data-ringt]'),nx=d.querySelector('[data-next]'),xp=d.querySelector('[data-xp]'),bg=d.querySelectorAll('[data-badges] i'),rk=d.querySelectorAll('[data-ranks] span');

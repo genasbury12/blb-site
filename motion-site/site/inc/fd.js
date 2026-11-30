@@ -11,8 +11,8 @@ var CFG={
   FULL_PRICE:'97',      /* regular price */
   LAUNCH_PRICE:'67',    /* launch price, shown after the 1 hour ends */
   SALE_PRICE:'48.50',   /* half off the regular price, first hour only */
-  SALE_URL:'',          /* ThriveCart checkout link with the 50% coupon */
-  FULL_URL:'/futureproof-blogger',
+  SALE_URL:'https://bossladybloggers.thrivecart.com/the-futureproof-blogger/?coupon=FIRSTHOUR',          /* ThriveCart checkout link with the 50% coupon */
+  FULL_URL:'https://bossladybloggers.thrivecart.com/the-futureproof-blogger/',
   ACCESS_HOURS:72,
   SALE_MINUTES:60
 };
