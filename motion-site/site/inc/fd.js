@@ -4,7 +4,7 @@ var CFG={
   FORM_URL:'https://forms.clickup.com/9017179117/f/8cqeezd-85877/I8PNEPB7K8S643ASNM',          /* ClickUp form share link (Form view > Share > copy link). Set the form's redirect to /futureproof-your-blog-delivery?unlocked=1 */
   REPLAY_ID:'',         /* YouTube video ID of the 30 minute training */
   CHAPTERS:[0,450,900,1350], /* chapter start times in seconds, adjust after recording */
-  BONUS1_URL:'',        /* link to Offers AI Can't Copy */
+  BONUS1_URL:'https://claude.ai/artifact/NVzebPDVJMdLZR6F396gPF',        /* Offers AI Can't Copy (interactive artifact; source in motion-site/bonuses). Share it as anyone with the link before launch */
   BONUS2_NAME:'',       /* name of the watch-to-the-end bonus */
   BONUS2_DESC:'',       /* one line about it */
   BONUS2_URL:'',        /* link to it */

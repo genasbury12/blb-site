@@ -1,0 +1,320 @@
+<title>Offers AI Can't Copy</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@500;700;800&family=DM+Mono:wght@500&display=swap">
+<style>
+/* Layout: a guided workbook. A plum cover, then five numbered steps on cream, each a band you fill in. Your answers build a live offer card that ends in a copyable summary. */
+:root{
+  --plum:#3A1C2A;--berry:#A23E66;--rose:#E9B9CA;--blush:#F6E1E8;--pop:#F6C9D8;--cream:#FBF5EE;
+  --bg:var(--cream);--fg:var(--plum);--muted:#6E4A5A;--card:#FFFFFF;--line:#EAD5DD;--accent:var(--berry);--soft:var(--blush);--field:#FFFFFF;--onaccent:#FFFFFF;--cover:var(--plum);--covfg:var(--cream);--covsoft:var(--rose);
+  --fd:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --fb:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --fm:"DM Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1F0F17;--fg:#F8E9EF;--muted:#D3B3C1;--card:#2C1622;--line:#4A2738;--accent:#F0A9C3;--soft:#341A28;--field:#24121C;--onaccent:#3A1C2A;--cover:#12080D;--covfg:#FBF5EE;--covsoft:#E9B9CA;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1F0F17;--fg:#F8E9EF;--muted:#D3B3C1;--card:#2C1622;--line:#4A2738;--accent:#F0A9C3;--soft:#341A28;--field:#24121C;--onaccent:#3A1C2A;--cover:#12080D;--covfg:#FBF5EE;--covsoft:#E9B9CA;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:700 16px/1.6 var(--fb)}
+.in{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:var(--fd);font-weight:400;line-height:1;text-wrap:balance;margin:0}
+h1{font-size:clamp(54px,10vw,112px);letter-spacing:-.01em}
+h2{font-size:clamp(36px,5.4vw,56px)}
+h1 em,h2 em{color:var(--accent)}
+h3{font:800 19px/1.3 var(--fb);margin:0}
+p{margin:0}
+.lab{font:500 12px/1.4 var(--fm);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0}
+.tap{font:500 9.5px/1 var(--fm);letter-spacing:.14em;padding:3px 6px;border-radius:5px;background:var(--pop);color:var(--plum);flex:none}
+
+/* cover */
+.cover{background:var(--cover);color:var(--covfg);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(56px,9vw,100px));padding-bottom:clamp(56px,8vw,90px);position:relative;overflow:hidden}
+.cover .lab{color:var(--covsoft)}
+.cover h1 em{color:var(--pop)}
+.cover .in{display:flex;flex-direction:column;gap:22px;position:relative}
+.cover .promise{font:400 clamp(24px,3.4vw,34px)/1.2 var(--fd);color:var(--pop);max-width:22ch}
+.cover .body{max-width:60ch;font-size:17px;color:#F3E2E9}
+.doc{position:absolute;right:max(16px,4vw);top:clamp(40px,7vw,80px);width:150px;height:190px;border:2px solid rgba(246,201,216,.35);border-radius:14px;transform:rotate(6deg);display:flex;flex-direction:column;gap:10px;padding:18px 16px;opacity:.9}
+.doc b{font:500 10px/1.3 var(--fm);letter-spacing:.14em;color:var(--pop)}
+.doc i{display:block;height:7px;border-radius:4px;background:rgba(246,201,216,.25)}
+.doc i:nth-child(3){width:70%}.doc i:nth-child(5){width:55%}
+@media (max-width:760px){.doc{display:none}}
+
+/* info vs value */
+.vs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:8px}
+.vs div{background:rgba(251,245,238,.06);border:1px solid rgba(246,201,216,.25);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.vs span{font:500 11px/1.3 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--covsoft)}
+.vs p{font-size:15px;color:#F3E2E9}
+.vs p+p{color:var(--pop)}
+@media (max-width:760px){.vs{grid-template-columns:minmax(0,1fr)}}
+
+/* steps */
+.step{padding-block:clamp(56px,7vw,84px);border-bottom:1px solid var(--line)}
+.step:nth-of-type(even){background:var(--soft)}
+.step .in{display:flex;flex-direction:column;gap:22px}
+.shead{display:flex;flex-direction:column;gap:12px;max-width:66ch}
+.shead p{color:var(--muted)}
+.num{font:400 clamp(60px,8vw,86px)/.8 var(--fd);color:var(--accent)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:700px){.row{grid-template-columns:minmax(0,1fr)}}
+.f{display:flex;flex-direction:column;gap:8px;min-width:0}
+.f label{font:800 15px/1.35 var(--fb)}
+.f small{font:500 13px/1.45 var(--fb);color:var(--muted)}
+textarea,input[type=text]{width:100%;font:500 16px/1.5 var(--fb);color:var(--fg);background:var(--field);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;resize:vertical}
+textarea{min-height:92px}
+textarea:focus,input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+
+/* yes/no test */
+.qs{display:flex;flex-direction:column;gap:10px}
+.q{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.q p{font-size:15.5px;min-width:0}
+.yn{display:flex;gap:6px;flex:none}
+.yn button,.chip,.btn{appearance:none;cursor:pointer;font:800 14px/1 var(--fb);display:inline-flex;align-items:center;gap:8px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);padding:9px 12px}
+.yn button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
+.yn button[aria-pressed="true"] .tap{background:var(--onaccent);color:var(--accent)}
+@media (max-width:560px){.q{flex-direction:column;align-items:flex-start}}
+.read{border-radius:20px;padding:20px 22px;background:var(--cover);color:var(--covfg);display:flex;flex-direction:column;gap:8px}
+.read .lab{color:var(--covsoft)}
+.read h3{font:400 clamp(26px,3.4vw,34px)/1.1 var(--fd)}
+.read p{color:#F3E2E9;font-size:15.5px}
+.meter{display:flex;gap:5px}.meter i{flex:1;height:8px;border-radius:5px;background:rgba(246,201,216,.2)}.meter i.on{background:var(--pop)}
+
+/* value chips */
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.chip{border-radius:18px;padding:16px;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;background:var(--card);line-height:1.3}
+.chip .t{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;font-size:16px}
+.chip .d{font:500 13.5px/1.45 var(--fb);color:var(--muted)}
+.chip svg{width:22px;height:22px;flex:none;color:var(--accent)}
+.chip[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--card))}
+.chip:focus-visible,.yn button:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* offer card */
+.offer{background:var(--card);border:2px solid var(--fg);border-radius:24px;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:14px;box-shadow:10px 10px 0 var(--accent)}
+.offer h3{font:400 clamp(28px,3.8vw,40px)/1.05 var(--fd)}
+.offer .ln{font-size:17px;line-height:1.55}
+.offer .ln b{color:var(--accent);font-weight:800}
+.offer .empty{color:var(--muted);font-weight:500}
+.offer ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{padding:14px 18px;font-size:15px}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
+.btn.pri .tap{background:var(--onaccent);color:var(--accent)}
+.btn svg{width:18px;height:18px}
+.status{font:500 12.5px/1.4 var(--fm);color:var(--muted);min-height:1.4em}
+textarea.fb{min-height:200px;font:500 13px/1.5 var(--fm)}
+
+/* close */
+.close{background:var(--cover);color:var(--covfg);padding-block:clamp(60px,8vw,96px)}
+.close .in{display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.close .lab{color:var(--covsoft)}
+.close h2 em{color:var(--pop)}
+.close p{max-width:60ch;color:#F3E2E9;font-size:17px}
+.close a.btn{background:var(--pop);border-color:var(--pop);color:var(--plum);text-decoration:none}
+.close a.btn .tap{background:var(--plum);color:var(--pop)}
+.sig{font:400 italic 30px/1 var(--fd);color:var(--pop)}
+@media (prefers-reduced-motion:no-preference){.chip,.yn button,.btn{transition:background .15s,border-color .15s,box-shadow .15s}}
+</style>
+
+<header class="cover">
+  <div class="in">
+    <p class="lab">Bonus 01 &middot; Futureproof Your Blog</p>
+    <h1>Offers AI <em>Can&rsquo;t Copy</em></h1>
+    <p class="promise">How to create what your audience can&rsquo;t make or learn on their own.</p>
+    <p class="body">Everyone is asking the same question right now: what can I sell that people couldn&rsquo;t just ask ChatGPT for? This is where you start answering it for your business.</p>
+    <p class="body">Work through the five steps below. Your answers save in this browser as you type, and at the end they come together as one offer you can copy and keep.</p>
+    <p class="lab" style="margin-top:12px">Information and value are not the same thing</p>
+    <div class="vs">
+      <div><span>AI can</span><p>Explain how to start a business.</p><p>But understanding those instructions and successfully building a business are two different things.</p></div>
+      <div><span>AI can</span><p>Generate a workout plan.</p><p>But that doesn&rsquo;t give someone the accountability, guidance or personalized support they need to follow it.</p></div>
+      <div><span>AI can</span><p>Explain how to design a website.</p><p>But that doesn&rsquo;t give you the judgment to look at the website AI gives you and know if it will truly make you money.</p></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="step" aria-labelledby="s1">
+    <div class="in">
+      <div class="shead"><span class="num">01</span><p class="lab">Start with what you have</p><h2 id="s1">The offer you sell, <em>or plan to sell</em></h2>
+        <p>It doesn&rsquo;t need to be finished. An ebook idea, a course you&rsquo;re planning or a product you already sell all work. If you don&rsquo;t have one yet, write the one you keep thinking about.</p></div>
+      <div class="row">
+        <div class="f"><label for="offer">What is it?</label><small>For example: an ebook, a course, a template, a membership, a service.</small><textarea id="offer" data-k="offer" placeholder="My offer is..."></textarea></div>
+        <div class="f"><label for="who">Who is it for?</label><small>Describe the person, not a demographic.</small><textarea id="who" data-k="who" placeholder="It's for women who..."></textarea></div>
+      </div>
+      <div class="f"><label for="outcome">What does she genuinely want to accomplish?</label><small>Not what she wants to learn. What she wants to be able to do, have or change.</small><textarea id="outcome" data-k="outcome" placeholder="She wants to..."></textarea></div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="in">
+      <div class="shead"><span class="num">02</span><p class="lab">The information test</p><h2 id="s2">How much of it <em>could AI hand her?</em></h2>
+        <p>If your entire business depends on people needing access to your information, your business may become increasingly vulnerable as information becomes more accessible. Answer honestly about the offer as it is today.</p></div>
+      <div class="qs" id="qs"></div>
+      <div class="read" id="read" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="in">
+      <div class="shead"><span class="num">03</span><p class="lab">A better set of questions</p><h2 id="s3">Stop asking what information <em>you can sell</em></h2>
+        <p>AI can generate information about practically any subject. But people may still need someone to help them interpret it, apply it, personalize it, implement it or make important decisions with it. That&rsquo;s where new opportunities begin to emerge. Answer the ones that spark something. You don&rsquo;t need all seven.</p></div>
+      <div class="row" id="seven"></div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s4">
+    <div class="in">
+      <div class="shead"><span class="num">04</span><p class="lab">Choose what you add</p><h2 id="s4">What will she get <em>that information can&rsquo;t give her?</em></h2>
+        <p>Tap every kind of value your offer could include. Then say how, in one line each. This is the part of your offer that comes from you.</p></div>
+      <div class="chips" id="chips"></div>
+      <div class="row" id="hows"></div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s5">
+    <div class="in">
+      <div class="shead"><span class="num">05</span><p class="lab">Your offer, rethought</p><h2 id="s5">The offer <em>AI can&rsquo;t copy</em></h2>
+        <p>This card builds itself from your answers. Give it a working name, read it out loud, and change anything that doesn&rsquo;t sound like you.</p></div>
+      <div class="f"><label for="name">A working name for your offer</label><input type="text" id="name" data-k="name" placeholder="Give it a name you can say out loud"></div>
+      <article class="offer" id="card" aria-live="polite"></article>
+      <div class="acts">
+        <button class="btn pri" type="button" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copy my offer and answers <span class="tap">TAP</span></button>
+        <button class="btn" type="button" id="reset" aria-describedby="resetnote">Start over <span class="tap">TAP</span></button>
+      </div>
+      <p class="status" id="status" role="status"></p>
+      <p class="status" id="resetnote" hidden>Tap Start over again to clear every answer.</p>
+    </div>
+  </section>
+</main>
+
+<section class="close" aria-labelledby="cl">
+  <div class="in">
+    <p class="lab">Where this goes next</p>
+    <h2 id="cl">Build a business around <em>lasting value.</em></h2>
+    <p>The future of your business doesn&rsquo;t have to depend on knowing something nobody else knows. It can depend on how effectively you help someone accomplish something they genuinely care about.</p>
+    <p>Inside The Futureproof Blogger, we go deeper: what people will still pay for, how to package your expertise differently and how to develop offers around meaningful customer outcomes.</p>
+    <a class="btn" href="https://bossladybloggers.com/futureproof-blogger" target="_blank" rel="noopener">Get Access to The Futureproof Blogger <span class="tap">TAP</span></a>
+    <p class="sig">xo, Gen</p>
+  </div>
+</section>
+
+<script>
+(function(){
+var KEY='blb_oacc_v1',S={};
+try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+/* step 2: the information test. good = the answer that points toward value beyond information */
+var TEST=[
+ {k:'t1',q:'Could someone ask AI for this and get something similar?',good:'no'},
+ {k:'t2',q:'Is it mainly information: steps, tips, templates or explanations?',good:'no'},
+ {k:'t3',q:'Does it help her accomplish something she genuinely cares about?',good:'yes'},
+ {k:'t4',q:'Does it include your judgment, experience or perspective?',good:'yes'},
+ {k:'t5',q:'Is it personalized to the person buying it?',good:'yes'},
+ {k:'t6',q:'Does she get guidance, support or accountability while she does the work?',good:'yes'},
+ {k:'t7',q:'Does it help her make an important decision?',good:'yes'},
+ {k:'t8',q:'Does it make something easier for her?',good:'yes'}
+];
+var qs=document.getElementById('qs');
+qs.innerHTML=TEST.map(function(t){return '<div class="q"><p>'+t.q+'</p><div class="yn" role="group" aria-label="'+esc(t.q)+'">'+
+ ['yes','no'].map(function(v){return '<button type="button" data-t="'+t.k+'" data-v="'+v+'" aria-pressed="'+(S[t.k]===v)+'">'+(v==='yes'?'Yes':'No')+' <span class="tap">TAP</span></button>'}).join('')+'</div></div>'}).join('');
+qs.addEventListener('click',function(e){var b=e.target.closest('button[data-t]');if(!b)return;S[b.dataset.t]=S[b.dataset.t]===b.dataset.v?undefined:b.dataset.v;save();paintTest();card()});
+function paintTest(){
+ qs.querySelectorAll('button[data-t]').forEach(function(b){b.setAttribute('aria-pressed',String(S[b.dataset.t]===b.dataset.v))});
+ var answered=TEST.filter(function(t){return S[t.k]}).length,good=TEST.filter(function(t){return S[t.k]===t.good}).length;
+ var r=document.getElementById('read'),m='<div class="meter" aria-hidden="true">'+TEST.map(function(t,i){return '<i class="'+(i<good?'on':'')+'"></i>'}).join('')+'</div>';
+ if(answered<TEST.length){r.innerHTML='<p class="lab">Your read</p><h3>Answer all eight to see where your offer stands.</h3>'+m+'<p>'+answered+' of 8 answered.</p>';return}
+ var h,p;
+ if(good<=3){h='Mostly information, for now.';p='Right now, most of what this offer gives her is something she could find or generate on her own. That isn\'t a dead end. It tells you exactly where to build: steps 3 and 4 are where you add what only you can give.'}
+ else if(good<=6){h='Part information, part value.';p='There is real value here beyond information. Some of it is still easy to find elsewhere. Use steps 3 and 4 to strengthen the parts that come from you, so they lead the offer instead of sitting underneath it.'}
+ else{h='Built on value beyond information.';p='This offer already gives her things AI can\'t simply hand her. Use the next steps to name that value clearly, so the people you\'re trying to reach can see it too.'}
+ r.innerHTML='<p class="lab">Your read</p><h3>'+h+'</h3>'+m+'<p>'+p+'</p>';
+}
+
+/* step 3: Gen's seven questions */
+var SEVEN=[
+ ['q1','What problem can I help someone solve more effectively?'],
+ ['q2','What experience can I create for my customers?'],
+ ['q3','What decisions can I help them make?'],
+ ['q4','What work can I help them accomplish?'],
+ ['q5','What can I personalize?'],
+ ['q6','What can I make easier?'],
+ ['q7','What can I deliver in a way that makes the investment worthwhile?']
+];
+document.getElementById('seven').innerHTML=SEVEN.map(function(s){return '<div class="f"><label for="'+s[0]+'">'+s[1]+'</label><textarea id="'+s[0]+'" data-k="'+s[0]+'"></textarea></div>'}).join('');
+
+/* step 4: kinds of value beyond information */
+var ICON={
+ i:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>',
+ a:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20l6-6"/><path d="M14 4l6 6-8 8-6-6z"/></svg>',
+ p:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
+ m:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>',
+ d:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v6"/><path d="M12 9l-6 6v6"/><path d="M12 9l6 6v6"/></svg>',
+ c:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 3L5 13h6l-1 8 8-10h-6z"/></svg>',
+ t:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg>',
+ x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg>'
+};
+var VAL=[
+ ['interpret','Interpretation','i','You help her understand what the information means for her.','How will you help her make sense of it?'],
+ ['apply','Application','a','You help her use it in her own situation, not just know it.','How will you help her apply it?'],
+ ['personal','Personalization','p','It changes based on who she is and what she needs.','What will you personalize, and how?'],
+ ['implement','Implementation','m','You help her actually get it done, or do part of it with her.','What work will you help her accomplish?'],
+ ['decide','Decisions','d','You help her make the important choices with confidence.','Which decisions will you help her make?'],
+ ['easier','Convenience','c','You make it faster or easier than doing it alone.','What will you make easier?'],
+ ['trust','Trust and expertise','t','Your experience and judgment are part of what she buys.','What experience or judgment do you bring?'],
+ ['exp','Customer experience','x','How it feels to buy and use it is part of the value.','What will the experience of working with you be like?']
+];
+var chips=document.getElementById('chips'),hows=document.getElementById('hows');
+S.sel=S.sel||{};
+chips.innerHTML=VAL.map(function(v){return '<button type="button" class="chip" data-c="'+v[0]+'" aria-pressed="'+!!S.sel[v[0]]+'"><span class="t"><span style="display:flex;align-items:center;gap:10px">'+ICON[v[2]]+v[1]+'</span><span class="tap">TAP</span></span><span class="d">'+v[3]+'</span></button>'}).join('');
+function paintHows(){
+ var open=VAL.filter(function(v){return S.sel[v[0]]});
+ hows.innerHTML=open.map(function(v){var k='how_'+v[0];return '<div class="f"><label for="'+k+'">'+v[1]+': '+v[4]+'</label><textarea id="'+k+'" data-k="'+k+'">'+esc(S[k]||'')+'</textarea></div>'}).join('');
+}
+chips.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;var c=b.dataset.c;S.sel[c]=!S.sel[c];b.setAttribute('aria-pressed',String(!!S.sel[c]));save();paintHows();card()});
+
+/* text fields */
+document.querySelectorAll('[data-k]').forEach(function(el){if(S[el.dataset.k])el.value=S[el.dataset.k]});
+document.addEventListener('input',function(e){var el=e.target;if(!el.dataset||!el.dataset.k)return;S[el.dataset.k]=el.value;save();card()});
+
+/* step 5: offer card */
+function v(k){return (S[k]||'').trim()}
+function card(){
+ var c=document.getElementById('card'),open=VAL.filter(function(x){return S.sel[x[0]]});
+ var name=v('name')||'Your offer';
+ var ln1=(v('who')||v('outcome'))?'<p class="ln">'+esc(name)+' is for <b>'+esc(v('who')||'the person you described')+'</b> who wants to <b>'+esc(v('outcome')||'accomplish what matters to her')+'</b>.</p>':'<p class="ln empty">Fill in step 1 and your offer starts writing itself here.</p>';
+ var ln2=open.length?'<p class="ln">Instead of information she could find on her own, it gives her:</p><ul>'+open.map(function(x){var h=v('how_'+x[0]);return '<li><b>'+x[1]+'.</b> '+(h?esc(h):'<span class="empty">Say how in step 4.</span>')+'</li>'}).join('')+'</ul>':'<p class="ln empty">Tap the kinds of value in step 4 to add what only you can give.</p>';
+ var started=v('offer')?'<p class="lab" style="margin-top:4px">Where it started</p><p class="ln" style="font-weight:500">'+esc(v('offer'))+'</p>':'';
+ c.innerHTML='<p class="lab">Offer AI can&rsquo;t copy</p><h3>'+esc(name)+'</h3>'+ln1+ln2+started;
+}
+function summary(){
+ var open=VAL.filter(function(x){return S.sel[x[0]]}),L=[];
+ L.push('OFFERS AI CAN\'T COPY: MY ANSWERS','');
+ L.push('Offer name: '+(v('name')||'(not named yet)'));
+ L.push('Where it started: '+(v('offer')||'-'));
+ L.push('Who it is for: '+(v('who')||'-'));
+ L.push('What she wants to accomplish: '+(v('outcome')||'-'),'');
+ L.push('THE INFORMATION TEST');
+ TEST.forEach(function(t){L.push(t.q+' '+(S[t.k]?(S[t.k]==='yes'?'Yes':'No'):'(not answered)'))});
+ var rd=document.querySelector('#read h3');if(rd)L.push('My read: '+rd.textContent);
+ L.push('','A BETTER SET OF QUESTIONS');
+ SEVEN.forEach(function(s){if(v(s[0]))L.push(s[1],v(s[0]),'')});
+ L.push('WHAT SHE GETS THAT INFORMATION CAN\'T GIVE HER');
+ if(!open.length)L.push('(none chosen yet)');
+ open.forEach(function(x){L.push(x[1]+': '+(v('how_'+x[0])||'(say how)'))});
+ return L.join('\n');
+}
+document.getElementById('copy').addEventListener('click',function(){
+ var t=summary(),st=document.getElementById('status');
+ function fb(){var ta=document.getElementById('fbta');if(!ta){ta=document.createElement('textarea');ta.id='fbta';ta.className='fb';ta.readOnly=true;st.insertAdjacentElement('afterend',ta)}ta.value=t;ta.focus();ta.select();st.textContent='Copying was blocked. Your answers are selected below: press Ctrl+C or Cmd+C.'}
+ try{navigator.clipboard.writeText(t).then(function(){st.textContent='Copied. Paste it into your notes, a doc or an email to yourself.'},fb)}catch(e){fb()}
+});
+var armed=false;
+document.getElementById('reset').addEventListener('click',function(){
+ var n=document.getElementById('resetnote');
+ if(!armed){armed=true;n.hidden=false;setTimeout(function(){armed=false;n.hidden=true},5000);return}
+ S={sel:{}};save();document.querySelectorAll('[data-k]').forEach(function(el){el.value=''});
+ chips.querySelectorAll('.chip').forEach(function(b){b.setAttribute('aria-pressed','false')});
+ armed=false;n.hidden=true;paintTest();paintHows();card();document.getElementById('status').textContent='Cleared. Start again whenever you\'re ready.';
+});
+paintTest();paintHows();card();
+})();
+</script>

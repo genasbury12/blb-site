@@ -4,7 +4,7 @@ Gen's free offers are her two masterclasses: **Futureproof Your Blog** and the 7
 
 The work happens in this order:
 
-1. **Make first, ASAP (Claude Code and Gen).** Two things the Futureproof Your Blog funnel needs don't exist yet: the Offers AI Can't Copy bonus and the 30 minute training video. Nothing in the Futureproof funnel can go live until both exist.
+1. **Make first, ASAP (Claude Code and Gen).** The Futureproof Your Blog funnel needs two things. The Offers AI Can't Copy bonus is now made and waiting for Gen's approval. The 30 minute training video doesn't exist yet. Nothing in the Futureproof funnel can go live until both are ready.
 2. **Chrome, Part A.** Collect the missing links and IDs, and set up the forms, checkouts and booking event. This can run at the same time as step 1.
 3. **Claude Code.** Gen pastes the values into Claude Code. Claude Code fills them into the build, rebuilds every page and republishes the review page.
 4. **Chrome, Part B.** Put every page into Showit, add the redirects, check the site live and log the work.
@@ -34,10 +34,13 @@ https://claude.ai/artifact/UzinkwXnnytCL8r48txB6U
 
 These come before everything else, because the Futureproof Your Blog funnel is built around them. The delivery page promises both.
 
-**1. Offers AI Can't Copy (Bonus 1). Claude creates it.**
-- The delivery page already promises it: "How to create what your audience can't make or learn on their own." It also says: "Everyone is asking the same question right now: what can I sell that people couldn't just ask ChatGPT for? This is where you start answering it for your business."
-- Claude builds it in Gen's voice and brand, with no invented stories, results or numbers. Gen reviews and approves it.
-- Claude Code hosts it and puts the link on the delivery page's "Open Offers AI Can't Copy" button. Chrome doesn't need to do anything for it.
+**1. Offers AI Can't Copy (Bonus 1). Made, waiting for Gen's approval.**
+- It's an interactive workbook at https://claude.ai/artifact/NVzebPDVJMdLZR6F396gPF
+- The source is saved in the repo at `motion-site/bonuses/offers-ai-cant-copy.html`.
+- The delivery page's "Open Offers AI Can't Copy" button already links to it.
+- The delivery page promises it: "How to create what your audience can't make or learn on their own." It also says: "Everyone is asking the same question right now: what can I sell that people couldn't just ask ChatGPT for? This is where you start answering it for your business."
+- It's built in Gen's voice and brand from her own Futureproof teaching, with no invented stories, results or numbers. Gen reviews it and asks Claude Code for any changes.
+- It's private until it's shared. Chrome shares it in Part A (item 12), after Gen approves it.
 
 **2. The 30 minute Futureproof Your Blog training. Claude writes it, Gen films it.**
 - Claude writes the full training: the script, the teaching slides or board, and a teleprompter version. It has 4 chapters to match the delivery page.
@@ -114,7 +117,13 @@ The Blogging Ladies Membership checkouts are already linked. Don't change them:
 
 11. **Bonus 2:** Gen picks the watch-to-the-end bonus. Record: the name, a one line description in her words and the URL, or "Claude to create" if Gen wants Claude to make it.
 
-Offers AI Can't Copy (Bonus 1) is being created by Claude, so there's nothing to collect for it.
+### Offers AI Can't Copy
+
+12. **Share the bonus** once Gen has approved it.
+    - Open https://claude.ai/artifact/NVzebPDVJMdLZR6F396gPF in Gen's signed in Chrome.
+    - Use the page's Share menu to set it so anyone with the link can view it.
+    - Open the link in a private window to confirm it loads without signing in.
+    - Record: done.
 
 The 10 freebies are no longer offered and are off the site. Leave their Flodesk landing pages and forms as they are unless Gen asks. Never delete them.
 
@@ -229,7 +238,7 @@ On each page, check:
 - /blog, a category page and a single post show real WordPress posts
 - the promo band and popup appear only on content pages: home, about, start here, blog, blog category, blog post, podcast, resources, YouTube, contact and 404. They must never appear on sales, work with me or masterclass pages.
 - the TAP tags show on tappable items
-- /resources shows the Futureproof Your Blog masterclass, courses and tools, with no freebies section
+- /resources shows both free masterclasses (Futureproof Your Blog and the 7 step masterclass), courses and tools, with no freebies section
 
 Test these flows end to end:
 - **Futureproof funnel.**
@@ -263,7 +272,7 @@ Give Gen the links.
 ## Only Gen can do these
 
 - Film the 30 minute Futureproof Your Blog training once Claude has written it, and upload it to YouTube as Unlisted.
-- Review and approve Offers AI Can't Copy once Claude has made it.
+- Review and approve Offers AI Can't Copy: https://claude.ai/artifact/NVzebPDVJMdLZR6F396gPF
 - Approve the popup video script.
 - Approve these copy lines:
   - "You just saw the problem. This is the plan."
