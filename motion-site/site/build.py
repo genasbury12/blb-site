@@ -13,6 +13,20 @@ def parts():
         yid,lab=m.groups();nm=re.search(r'Play (\w+)',H.unescape(lab)).group(1)
         vids+=f'<button type="button" class="v" data-yt="{yid}" aria-label="{lab}"><img src="https://i.ytimg.com/vi/{yid}/hqdefault.jpg" alt="" loading="lazy"><span class="pl"><svg width="20" height="20" viewBox="0 0 18 18"><path d="M5 3l10 6-10 6z" fill="#A23E66"/></svg></span><span class="nm">{nm}</span></button>'
     return cards,vids
+def showit_safe(out):
+    import re as _r
+    """Showit reads the classes .m and .d in pasted CSS as its own mobile-only and desktop-only switches and
+    rewrites those rules (Nov 30 2026: the live site lost its desktop styling). Rename our .m and .d classes to
+    .blbm and .blbd in CSS, in selector strings inside scripts, and in class attributes, so Showit leaves them alone."""
+    SEL=_r.compile(r'(?<![\w-])\.(m|d)(?![\w-])')
+    def css(t): return _r.sub(r'(?<=[a-z])\.(m|d)(?=[{,:>\s.\[)])',r'.blb\1',SEL.sub(r'.blb\1',t))
+    def js(t): return _r.sub(r"""(['"])((?:\\.|(?!\1).)*)\1""",lambda m:m.group(1)+SEL.sub(r'.blb\1',m.group(2))+m.group(1),t)
+    out=_r.sub(r'(<style[^>]*>)(.*?)(</style>)',lambda m:m.group(1)+css(m.group(2))+m.group(3),out,flags=_r.S)
+    out=_r.sub(r'(<script(?![^>]*\bsrc=)[^>]*>)(.*?)(</script>)',lambda m:m.group(1)+js(m.group(2))+m.group(3),out,flags=_r.S)
+    def cls(m): return m.group(1)+' '.join('blb'+c if c in('m','d') else c for c in m.group(3).split(' '))
+    out=_r.sub(r'''(class=\\?(["']))([^"'\\]*)(?=\\?\2)''',lambda m:cls(m),out)
+    return out
+
 def build(name):
     body=open(f'{D}/pages/{name}.html').read()
     pcss=''
@@ -64,6 +78,7 @@ def build(name):
     out=_r.sub(r'https://cdn\.jsdelivr\.net/gh/genasbury12/blb-site@([0-9a-f]+)/',r'https://raw.githubusercontent.com/genasbury12/blb-site/\1/',out.replace('@H@',HH)) # jsdfix
     out=out.replace('@JSD@','https://cdn.jsdelivr.net/gh/genasbury12/blb-site@'+HH.rsplit('/',1)[1])  # videos: jsDelivr sends video/mp4 (GitHub raw does not), added after the jsdfix so it stays on jsDelivr
     out=out.replace('&#8599;','&#8599;&#xFE0E;').replace('&#8595;','&#8595;&#xFE0E;').replace('&#8593;','&#8593;&#xFE0E;').replace('↗','↗︎')
+    out=showit_safe(out)
     os.makedirs(f'{D}/out',exist_ok=True)
     open(f'{D}/out/{name}.html','w').write(out)
     p=out
