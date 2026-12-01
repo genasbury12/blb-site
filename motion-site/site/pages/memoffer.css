@@ -348,3 +348,23 @@
 .m .zmo-hero{padding-top:50px}
 .m .zmo-price::before{content:"HALF OFF"}
 .m .zpb-wait::before{content:"WAITLIST"}
+/* FLOATING MOCKUPS */
+.flt{max-width:1180px;margin:clamp(44px,5vw,76px) auto 0;padding:0 clamp(18px,4vw,44px);display:flex;justify-content:center;align-items:flex-end;gap:clamp(10px,3vw,44px)}
+.flt figure{margin:0;flex:0 1 auto;min-width:0}
+.flt img{display:block;width:100%;height:auto;filter:drop-shadow(0 34px 36px rgba(58,28,42,.26)) drop-shadow(0 8px 12px rgba(58,28,42,.14));animation:blbfloat 8s ease-in-out infinite;will-change:transform}
+.on-dark .flt img,.on-dark.flt img{filter:drop-shadow(0 34px 40px rgba(0,0,0,.5)) drop-shadow(0 8px 14px rgba(0,0,0,.3))}
+.flt-1 figure{width:min(900px,100%)}
+.flt-2 figure{width:min(540px,49%)}
+.flt-2 figure:nth-child(2){margin-bottom:clamp(24px,5vw,72px)}
+.flt-2 figure:nth-child(2) img{animation-delay:-4s}
+@keyframes blbfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.zmo-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,4vw,64px) clamp(20px,3vw,48px);align-items:end}
+.zmo-shot{margin:0;background:none!important;border:0!important;border-radius:0!important;overflow:visible!important;display:flex;flex-direction:column;align-items:center;gap:16px}
+.zmo-shot:nth-child(even){transform:translateY(clamp(0px,3vw,40px))}
+.zmo-shot img{display:block;width:100%;height:auto;filter:drop-shadow(0 30px 34px rgba(58,28,42,.24)) drop-shadow(0 8px 12px rgba(58,28,42,.12));animation:blbfloat 8s ease-in-out infinite}
+.zmo-shot:nth-child(3n+2) img{animation-delay:-3s}.zmo-shot:nth-child(3n) img{animation-delay:-5.5s}
+.on-dark .zmo-shot img{filter:drop-shadow(0 30px 40px rgba(0,0,0,.5)) drop-shadow(0 8px 14px rgba(0,0,0,.3))}
+.zmo-shot figcaption{font:500 12px/1.4 var(--fm,"DM Mono",monospace)!important;letter-spacing:.16em;text-transform:uppercase;color:var(--berry)!important;padding:0!important;text-align:center}
+.on-dark .zmo-shot figcaption{color:var(--pop)!important}
+@media (max-width:760px){.zmo-shots{grid-template-columns:1fr}.zmo-shot:nth-child(even){transform:none}.flt-2{flex-direction:column;align-items:center}.flt-2 figure{width:100%}.flt-2 figure:nth-child(2){margin-bottom:0}}
+@media (prefers-reduced-motion:reduce){.flt img,.zmo-shot img{animation:none}}
