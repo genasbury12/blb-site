@@ -5,7 +5,7 @@
   <a class="zb-feat-img" href="https://bossladybloggers.com/is-blogging-worth-it/" data-feat-link><img data-feat-img alt="" hidden><span class="zb-ph big">The latest</span></a>
   <div><p class="eye" data-fade>The latest</p><h1 data-feat-title data-fade>Is Blogging Worth It in 2026? An Honest Answer</h1><div class="btns fy-l" data-fade><a class="btn" href="https://bossladybloggers.com/is-blogging-worth-it/" data-feat-link data-mag>Read the post <i>&#8599;</i></a></div></div>
  </div>
- <nav class="zb-cats" aria-label="Blog topics" data-fade><a href="/blog/category/?cat=blogging">Blogging</a><a href="/blog/category/?cat=blogging-productivity">Blogging Productivity</a><a href="/blog/category/?cat=podcast">Podcast</a><a href="/blog/category/?cat=make-money-blogging">Make Money Blogging</a><a href="/blog/category/?cat=create-blog-content">Create Blog Content</a><a href="/blog/category/?cat=how-to">How To</a><a href="/blog/category/" class="all">All Topics</a></nav>
+ <nav class="zb-cats" aria-label="Blog topics" data-fade><a href="/category/blogging/">Blogging</a><a href="/category/blogging-productivity/">Blogging Productivity</a><a href="/category/podcast/">Podcast</a><a href="/category/make-money-blogging/">Make Money Blogging</a><a href="/category/create-blog-content/">Create Blog Content</a><a href="/category/how-to/">How To</a><a href="/blog/category/" class="all">All Topics</a></nav>
 </div></section>
 <section class="fy-sec fy-plum on-dark"><div class="fy-w fy-split">
  <div class="fy-stick"><p class="eye">Popular posts</p><h2 data-split>What’s <em>trending:</em></h2></div>
@@ -14,7 +14,7 @@
 <section class="fy-sec fy-cream"><div class="fy-w">
  <div class="fy-n" style="margin-bottom:40px"><h2 data-split>All <em>the latest:</em></h2></div>
  <div class="zb-grid" data-posts><a class="zb-card" href="https://bossladybloggers.com/is-blogging-worth-it/" data-post="0"><span class="zb-img"><img alt="" loading="lazy" hidden><span class="zb-ph">Q</span><span class="zb-new">New!</span></span><span class="zp-k">Quick 5 Minute Reads</span><b>Is Blogging Worth It in 2026? An Honest Answer</b><span class="zb-more">Read more &#8599;</span></a><a class="zb-card" href="https://bossladybloggers.com/2027-vision-board-ideas/" data-post="1"><span class="zb-img"><img alt="" loading="lazy" hidden><span class="zb-ph">B</span><span class="zb-new">New!</span></span><span class="zp-k">Blogging Productivity</span><b>2027 Vision Board Ideas for Bloggers and Online Business Owners</b><span class="zb-more">Read more &#8599;</span></a><a class="zb-card" href="https://bossladybloggers.com/low-budget-christmas-gifts/" data-post="2"><span class="zb-img"><img alt="" loading="lazy" hidden><span class="zb-ph">B</span></span><span class="zp-k">Blogging</span><b>Low Budget Christmas Gifts You Can Make in Canva</b><span class="zb-more">Read more &#8599;</span></a><a class="zb-card" href="https://bossladybloggers.com/2027-goals-for-bloggers/" data-post="3"><span class="zb-img"><img alt="" loading="lazy" hidden><span class="zb-ph">B</span></span><span class="zp-k">Blogging Productivity</span><b>2027 Goals for Bloggers: 12 Goals That Actually Move Your Blog Forward</b><span class="zb-more">Read more &#8599;</span></a><a class="zb-card" href="https://bossladybloggers.com/pinterest-for-digital-products/" data-post="4"><span class="zb-img"><img alt="" loading="lazy" hidden><span class="zb-ph">C</span></span><span class="zp-k">Content and Pinterest</span><b>Pinterest for Digital Products in 2026: Pin the Post, Not Just the Product</b><span class="zb-more">Read more &#8599;</span></a><a class="zb-card" href="https://bossladybloggers.com/90-day-content-plan/" data-post="5"><span class="zb-img"><img alt="" loading="lazy" hidden><span class="zb-ph">C</span></span><span class="zp-k">Content and Pinterest</span><b>90 Day Content Plan for a Blog That Sells (13 Weeks, One Offer per Post)</b><span class="zb-more">Read more &#8599;</span></a></div>
- <div class="btns"><a class="btn ghost" href="/blog/category/" data-mag>Load more posts <i>&#8599;</i></a></div>
+ <div class="btns"><button type="button" class="btn ghost" data-more data-mag>Load more posts <i>&#8595;</i></button></div>
 </div></section>
 <section class="fy-sec fy-blush"><div class="fy-w fy-n">
  <h2 data-split>Looking for <em>something?</em></h2>
@@ -40,5 +40,16 @@ fetch('https://bossladybloggers.com/wp-json/wp/v2/posts?per_page=7&_embed').then
  var f=info[0];var ft=document.querySelector('.m [data-feat-title]');if(ft)ft.textContent=f.t;document.querySelectorAll('.m [data-feat-link]').forEach(function(a){a.href=f.l});var fi=document.querySelector('.m [data-feat-img]');if(fi&&f.img){fi.src=f.img;fi.hidden=false;fi.nextElementSibling.hidden=true;}
  document.querySelectorAll('.m [data-post]').forEach(function(card,i){var p=info[i+1];if(!p)return;card.href=p.l;card.querySelector('b').textContent=p.t;if(p.cat)card.querySelector('.zp-k').textContent=p.cat;var im=card.querySelector('img');if(p.img){im.src=p.img;im.hidden=false;card.querySelector('.zb-ph').hidden=true;}var nw=card.querySelector('.zb-new');if(nw&&i>1)nw.remove();});
 }).catch(function(){});
+/* Load more posts: fetches the next 6 posts from WordPress and adds them to the grid */
+var more=document.querySelector('.m [data-more]'),grid=document.querySelector('.m [data-posts]'),offset=7,busy=false;
+function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
+function card(p){var img='',cat='';try{img=p._embedded['wp:featuredmedia'][0].source_url}catch(e){}try{var t=[].concat.apply([],p._embedded['wp:term']||[]);var c=t.filter(function(x){return x.taxonomy==='category'})[0];if(c){var d=document.createElement('textarea');d.innerHTML=c.name;cat=d.value}}catch(e){}var tx=document.createElement('textarea');tx.innerHTML=p.title.rendered;
+ return '<a class="zb-card" href="'+p.link+'"><span class="zb-img">'+(img?'<img src="'+img+'" alt="" loading="lazy">':'<span class="zb-ph">'+esc((cat||'B')[0])+'</span>')+'</span><span class="zp-k">'+esc(cat)+'</span><b>'+esc(tx.value)+'</b><span class="zb-more">Read more &#8599;</span></a>';}
+if(more&&grid)more.addEventListener('click',function(){if(busy)return;busy=true;var label=more.innerHTML;more.innerHTML='Loading&hellip;';
+ fetch('https://bossladybloggers.com/wp-json/wp/v2/posts?per_page=6&offset='+offset+'&_embed').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(ps){
+  ps=ps||[];if(ps.length){grid.insertAdjacentHTML('beforeend',ps.map(card).join(''));offset+=ps.length;}
+  busy=false;more.innerHTML=label;if(ps.length<6)more.parentNode.hidden=true;
+ }).catch(function(){location.href='https://bossladybloggers.com/blog/page/2/';});
+});
 })();</script>
 @INC:/tmp/site/inc/mcpop.html@
