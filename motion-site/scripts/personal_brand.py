@@ -125,8 +125,8 @@ t = put(t, "time", TIME, anchor="<!-- 05 QUESTIONS -->")
 FOUNDER = f'''<section class="sec s-about">
  <div class="wrap">
   <div class="collage" data-collage>
-   <div class="big"><img src="{FAM}gen-adri-winter-lights.jpg" alt="Gen and Adri in their winter hats under the holiday lights" loading="lazy" style="object-position:50% 40%"></div>
-   <div class="small"><img src="@H@/site/images/photos/hat-laugh.jpg" alt="Genasys laughing in her hat" loading="lazy"></div>
+   <div class="big"><img src="{FAM}gen-adri-peace.jpg" alt="Gen holding Adri as they both throw up peace signs" loading="lazy" style="object-position:50% 34%"></div>
+   <div class="small"><img src="{FAM}gen-solo-walk.jpg" alt="Gen walking outside in her sunglasses" loading="lazy" style="object-position:50% 22%"></div>
    <span class="note">{e("Adrian's mommy.")}</span>
   </div>
   <div class="nar">
@@ -158,7 +158,7 @@ else:
 WORLD_CARDS = [
     ("@H@/site/images/photos/desk-mic-smile.jpg", "Gen smiling at her desk with her microphone", False, "The Boss Lady Diaries",
      "Rebuilding my business, pursuing big ambitions and figuring out how to make room for the life I want.", "Watch the Diaries", "https://www.youtube.com/@GenasysLynn"),
-    (FAM + "gen-adri-silly.jpg", "Gen and Adri making silly faces", False, "Gen & Adri",
+    (FAM + "gen-adri-standing-close.jpg", "Gen and Adri standing together in the sunshine", False, "Gen & Adri",
      "Funny conversations, motherhood shenanigans, little adventures and the wonderfully unpredictable world of raising a four year old.", "Come Laugh With Us", "/gen-and-adri"),
     ("@H@/site/images/boss/float/module-8-ai-automation-hub.webp", "The AI and Automation Hub inside the BOSS Business System", True, "The Boss Lady Experiment",
      "AI experiments, digital products, interesting business ideas and finding out what's actually possible when curiosity takes over.", "Explore My Experiments", "/blog"),
@@ -251,12 +251,18 @@ if "<!-- PB:abhero -->" not in t:
 else:
     t = put(t, "abhero", HERO)
 t = t.replace('<img src="@H@/site/images/photos/plants-portrait.jpg" alt="Genasys smiling by her plants" data-par fetchpriority="high">',
-              f'<img src="{FAM}gen-adri-smile.jpg" alt="Gen and her son Adri at lunch together" data-par fetchpriority="high">')
+              f'<img src="{FAM}gen-adri-peace-close.jpg" alt="Gen holding Adri as they both throw up peace signs" data-par fetchpriority="high">')
+t = t.replace(f'<img src="{FAM}gen-adri-smile.jpg" alt="Gen and her son Adri at lunch together" data-par fetchpriority="high">',
+              f'<img src="{FAM}gen-adri-peace-close.jpg" alt="Gen holding Adri as they both throw up peace signs" data-par fetchpriority="high">')
 
+t = t.replace(f'<img src="{FAM}gen-adri-standing.jpg" alt="Gen and her son Adri standing together outside in the sunshine" data-par fetchpriority="high" style="object-position:50% 30%">',
+              f'<img src="{FAM}gen-adri-peace-close.jpg" alt="Gen holding Adri as they both throw up peace signs" data-par fetchpriority="high">')
+
+t = t.replace(f'<img src="{FAM}gen-adri-standing-close.jpg" alt="Gen and her son Adri standing together outside in the sunshine" data-par fetchpriority="high">', f'<img src="{FAM}gen-adri-peace-close.jpg" alt="Gen holding Adri as they both throw up peace signs" data-par fetchpriority="high">')
 STORY = f'''<section class="sec pb-sec pb-cream" id="more-of-me">
  <div class="wrap pb-split">
   <div class="pb-photos" data-up>
-   <figure class="pb-ph"><img src="{FAM}gen-adri-kitchen.jpg" alt="Gen and Adri eating dinner at the kitchen counter" loading="lazy"></figure>
+   <figure class="pb-ph"><img src="{FAM}gen-solo-gate.jpg" alt="Gen smiling in her sunglasses outside" loading="lazy" style="object-position:50% 25%"></figure>
   </div>
   <div class="pb-copy">
    <h2 data-split>For a long time, you only got to meet <em>the business version of me.</em></h2>
@@ -335,7 +341,7 @@ p.write_text(t)
 # ---------------------------------------------------------------- 4. Gen & Adri page
 GA_CARDS = [
     (FAM + "gen-adri-silly.jpg", "Gen and Adri making silly faces", "My Tiny CEO", "Little conversations with a little boy who has very big opinions."),
-    (FAM + "gen-adri-winter-lights.jpg", "Gen and Adri under the holiday lights", "Mommy's Shenanigans", "Surprises, funny moments, holiday adventures and the things I do just to make him laugh."),
+    (FAM + "gen-adri-spatula-close.jpg", "Gen pretending to cook Adri in a giant pan", "Mommy's Shenanigans", "Surprises, funny moments, holiday adventures and the things I do just to make him laugh."),
     ("@H@/site/images/photos/desk-mic-smile.jpg", "Gen smiling at her desk", "The Boss Lady Diaries", "The ongoing story of rebuilding my business while making more room for motherhood, creativity and everyday life."),
     (FAM + "gen-adri-kitchen.jpg", "Gen and Adri at the kitchen counter", "Life Lately", "Whatever we're getting into, whatever I'm learning and whatever memories we're making."),
 ]
@@ -349,10 +355,10 @@ GA = f'''@INC:/tmp/site/inc/promo.html@
    <p class="pb-big" data-fade>One ambitious mama. One hilarious little boy. A whole lot of life to experience together.</p>
   </div>
   <div class="pb-stack" data-fade>
-   <figure class="s1"><img src="{FAM}gen-adri-smile.jpg" alt="Gen and Adri at lunch together" fetchpriority="high"></figure>
-   <figure class="s2"><img src="{FAM}gen-adri-silly.jpg" alt="Gen and Adri making silly faces"></figure>
-   <figure class="s3"><img src="{FAM}gen-adri-winter-lights.jpg" alt="Gen and Adri under the holiday lights"></figure>
-   <figure class="s4"><img src="{FAM}gen-adri-kitchen.jpg" alt="Gen and Adri eating dinner at home"></figure>
+   <figure class="s1"><img src="{FAM}gen-adri-peace-close.jpg" alt="Gen holding Adri as they both throw up peace signs" fetchpriority="high" style="object-position:50% 30%"></figure>
+   <figure class="s2"><img src="{FAM}gen-adri-smile.jpg" alt="Gen and Adri at lunch together"></figure>
+   <figure class="s3"><img src="{FAM}gen-adri-standing-close.jpg" alt="Gen and Adri standing together in the sunshine" style="object-position:50% 30%"></figure>
+   <figure class="s4"><img src="{FAM}gen-adri-spatula-close.jpg" alt="Gen pretending to cook Adri in a giant pan"></figure>
   </div>
  </div>
 </section>

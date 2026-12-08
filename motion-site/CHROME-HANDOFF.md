@@ -74,6 +74,12 @@ Before creating anything, check whether it already exists. Reuse an existing ite
    - Name: "Futureproof Your Blog: notify me". Fields: first name and email.
    - Adds subscribers to the segment "Masterclass · Futureproof Your Blog · Notify".
    - Record: the form ID.
+3. **Ramblings After Bedtime newsletter form (new, Dec 8).** Do this one even if the rest of Part A is already finished. Confirmed on Dec 8: neither the form nor the segment exists yet.
+   - First create the segment **Ramblings After Bedtime** (Audience, Segments, New segment).
+   - Then create the form: Forms, New form, **Inline** type, the same as the other website forms. Name: "Ramblings After Bedtime (Inline, Site)". Fields: first name and email.
+   - Form settings: add subscribers to the segment "Ramblings After Bedtime". Turn off any redirect or success page, because the website shows its own thank you message. Publish the form.
+   - Don't build a welcome email or workflow. Gen hasn't asked for one.
+   - Record: the form ID, which is the long ID in the form's embed code. Give it to Gen to paste into Claude Code. It goes on the Ramblings signup at the bottom of the homepage (/#ramblings).
 
 ### ThriveCart
 
