@@ -166,6 +166,7 @@ The review page's "Copy Showit code" button copies the full code for that page's
 |---|---|
 | home | `/` (home page) |
 | about | /about |
+| genadri (NEW: Gen & Adri) | /gen-and-adri (new page. Page title: Gen & Adri. The footer on every page now links to it, so re-paste every page) |
 | starthere | /start-here |
 | coaching | /blog-coaching |
 | membership | /membership |
