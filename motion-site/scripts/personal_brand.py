@@ -220,7 +220,7 @@ RAMBLE = f'''<section class="sec pb-sec pb-blush" id="ramblings">
            "They're not business lessons dressed up as personal stories."])}
    <p class="pb-big" data-up>{e("They're just my ramblings.")}</p>
    {leads(["And I'd love to share them with you."])}
-   <form class="fsign-f pb-form" data-fd data-form-id="" data-soon="{e("My first letter is almost ready. Check back soon.")}" novalidate>
+   <form class="fsign-f pb-form" data-fd data-form-id="6b1876e1ad1eea3720ef6a3d" data-done="You&rsquo;re in." data-soon="{e("My first letter is almost ready. Check back soon.")}" novalidate>
     <label class="fsr" for="rb-first">First name</label><input id="rb-first" name="firstName" autocomplete="given-name" placeholder="First name">
     <label class="fsr" for="rb-email">Email address</label><input id="rb-email" name="email" type="email" autocomplete="email" placeholder="Email address">
     <button type="submit">Send Me Your Ramblings <i>&#8599;</i></button>

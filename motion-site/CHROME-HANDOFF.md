@@ -20,7 +20,7 @@ https://claude.ai/artifact/UzinkwXnnytCL8r48txB6U
 
 - Never change Gen's copy. If something reads wrong, write it down and ask Gen.
 - Never delete anything. "Delete" means move it to an Archive group or folder.
-- Get Gen's yes before anything that takes money or goes in front of customers. That covers turning on a checkout or coupon, clicking Publish in Showit, and changing a live redirect.
+- Get Gen's yes before anything that takes money, like turning on a checkout or coupon, and before changing a live redirect. Publishing in Showit is approved (Gen, Dec 8): publish as soon as the pages are in.
 - No em dashes, en dashes or emojis in anything you type into her tools, including page titles, form names and button text.
 - Never write "Showit" in anything a customer sees. Use "Custom Modern Website Design".
 - The Fast Track call is FREE and 1.5 hours.
@@ -154,7 +154,7 @@ Gen pastes the values task into Claude Code. This step waits until the training 
 ### 1. Before you touch any page
 
 - Make a copy of the current Showit site, or duplicate each page you're about to replace. Put the duplicates in a page group named **Archive** and add "ARCHIVE old" to the start of each name. Nothing gets deleted.
-- Open the review page. Confirm with Gen that the pages are the final versions.
+- Open the review page.
 
 ### 2. Put each page in
 
@@ -231,7 +231,7 @@ Retire these pages. Move each one to the Archive page group and never delete it:
 
 ### 4. Publish
 
-List every page you changed and every redirect you added, then ask Gen: "Ready to publish?" Click Publish in Showit only after she says yes.
+Gen approved publishing on Dec 8. Click Publish in Showit as soon as the pages are in, then list every page you changed and every redirect you added for Gen.
 
 ### 5. Live checks
 
@@ -243,7 +243,7 @@ On each page, check:
 - videos play, with sound if the browser allows. Gen's videos are set to autoplay.
 - Spotify and YouTube embeds load on /podcast and /youtube
 - /blog, a category page and a single post show real WordPress posts
-- the promo band and popup appear only on content pages: home, about, start here, blog, blog category, blog post, podcast, resources, YouTube, contact and 404. They must never appear on sales, work with me or masterclass pages.
+- the promo band (now Ramblings After Bedtime) and popup appear only on content pages: home, about, start here, blog, blog category, blog post, podcast, resources, YouTube, contact and 404. They must never appear on sales, work with me or masterclass pages.
 - the TAP tags show on tappable items
 - /resources shows both free masterclasses (Futureproof Your Blog and the 7 step masterclass), courses and tools, with no freebies section
 
