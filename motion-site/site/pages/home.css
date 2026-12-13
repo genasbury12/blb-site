@@ -5,8 +5,8 @@
 .m .pb-fd form{margin:0}
 .m .pb-fd [class*="__title"],.m .pb-fd [class*="__subtitle"]{display:none!important}
 .m .pb-fd [data-ff-el="fields"]{display:grid;gap:12px}
-.m .pb-fd .fd-form-group{display:flex;flex-direction:column-reverse;gap:6px;margin:0}
-.m .pb-fd label{font:600 12px/1.3 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--mauve)}
+.m .pb-fd .fd-form-group{position:relative;margin:0}
+.m .pb-fd label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .m .pb-fd input[type="text"],.m .pb-fd input[type="email"]{box-sizing:border-box;width:100%;font:600 16px/1.2 var(--fb);color:var(--plum);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;outline:0;-webkit-appearance:none;appearance:none}
 .m .pb-fd input[type="text"]:focus,.m .pb-fd input[type="email"]:focus{border-color:var(--berry)}
 .m .pb-fd input:focus-visible{box-shadow:0 0 0 3px rgba(162,62,102,.25)}
