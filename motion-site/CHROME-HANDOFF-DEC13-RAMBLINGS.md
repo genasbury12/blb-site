@@ -1,8 +1,10 @@
-# Claude in Chrome handoff, Dec 13: Ramblings After Bedtime signup goes live
+# Claude in Chrome handoff, Dec 13 (second fix): Ramblings After Bedtime signup goes live
 
 **Deadline: live and tested before Wednesday Dec 16, 8:00 AM ET.** An email sends readers to bossladybloggers.com/#ramblings then.
 
 What changed since the last handoff:
+
+- **Second fix, Dec 13 afternoon.** The first version hid Flodesk's "I am not a robot" check, which Flodesk adds after the first click. Without ticking it, nothing is sent. It now shows under the button, styled to the brand. Claude Code confirmed the fix on the live site: ticking the check showed "Thank you for subscribing!" and the test address landed in the segment.
 
 - **The Ramblings signup on the homepage is now Flodesk's real form.** The old placeholder form only showed "You're in." and never added anyone to Flodesk. It is archived in the repo (motion-site/archive/ramblings-placeholder-form-dec13.html).
 - The new form is Flodesk's own code for "Ramblings After Bedtime (Inline, Site)" (form id 6b1876e1ad1eea3720ef6a3d), copied from Flodesk and styled to the brand. It adds people to the Flodesk segment "Ramblings After Bedtime".
@@ -11,7 +13,7 @@ What changed since the last handoff:
 
 **Gen approved publishing. Publish as soon as the homepage is in. Don't wait for another yes.**
 
-Review page (version 120 or later): https://claude.ai/artifact/UzinkwXnnytCL8r48txB6U
+Review page (version 121 or later): https://claude.ai/artifact/UzinkwXnnytCL8r48txB6U
 
 ---
 
@@ -46,14 +48,15 @@ Open https://bossladybloggers.com/#ramblings in Chrome (hard refresh). Check at 
 
 - The page scrolls to the Ramblings After Bedtime section with Gen and Adri's photo.
 - The form shows two fields, First name and Email address, and a berry button "Send Me Your Ramblings".
+- After the first click on the button, an "I am not a robot" check with a tick box appears under it.
 - The words "Subscribe" and "Sign up with your email address to receive news and updates." do **not** show.
 - The banner above the navigation still says Ramblings After Bedtime, and its button still lands on this section.
 - Open Chrome DevTools, Console. No red errors that mention flodesk.
 
 ### 4. The 3-step test
 
-1. **Sign up on the live site.** In the Ramblings form, enter the first name "Test" and Gen's own email with `+ramblingstest` added before the @. Click Send Me Your Ramblings. The form should change to "Thank you for subscribing!"
-2. **Check the segment count went up by one.** Before you sign up, open Flodesk, Audience, Segments and write down the subscriber count of "Ramblings After Bedtime" (it was 0 on Dec 13). After you sign up, refresh that page. The count should be one higher, and the test address should be in the segment. If Flodesk asks the subscriber to confirm by email first, open that email in Gen's inbox and confirm, then check again.
+1. **Sign up on the live site.** In the Ramblings form, enter the first name "Test" and Gen's own email with `+ramblingstest` added before the @. Click Send Me Your Ramblings. An "I am not a robot" check appears under the button: tick it. The form should change to "Thank you for subscribing!"
+2. **Check the segment count went up by one.** Before you sign up, open Flodesk, Audience, Segments and write down the subscriber count of "Ramblings After Bedtime" (it was 0 on Dec 13 after Claude Code's own test). After you sign up, refresh that page. The count should be one higher, and the test address should be in the segment. If Flodesk asks the subscriber to confirm by email first, open that email in Gen's inbox and confirm, then check again.
 3. **Remove the test subscriber.** In Flodesk, open the test subscriber (search for `+ramblingstest`), remove them from the "Ramblings After Bedtime" segment, then delete that test subscriber. Refresh Segments and confirm the count is back to where it started.
 
 If step 1 shows no thank you message, or step 2 doesn't go up, stop. Write down what happened, at which width, and any console errors, and send it back to Claude Code. Don't fix it in Showit by hand.
