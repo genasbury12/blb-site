@@ -1,6 +1,13 @@
 import re,os,sys,html as H
 D=os.path.dirname(os.path.abspath(__file__))  # was /tmp/site; pages still say /tmp/site/ and are mapped here
 HH='https://raw.githubusercontent.com/genasbury12/blb-site/5e24071b549d13acd076c27b9d35002cd983446f'  # pinned commit that holds every image, incl. freebies, the popup poster and the floating BOSS mockups
+GTM='''<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KK5BR2SC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+'''
 NM=os.environ.get('BLB_NODE_MODULES',os.path.join(os.path.dirname(D),'node_modules'))+'/'
 CDN=['https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js','https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js','https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js','https://cdn.jsdelivr.net/npm/lenis@1.3.28/dist/lenis.min.js']
 LOC=[NM+'gsap/dist/gsap.min.js',NM+'gsap/dist/ScrollTrigger.min.js',NM+'gsap/dist/SplitText.min.js',NM+'lenis/dist/lenis.min.js']
@@ -79,9 +86,10 @@ def build(name):
     out=out.replace('@JSD@','https://cdn.jsdelivr.net/gh/genasbury12/blb-site@'+HH.rsplit('/',1)[1])  # videos: jsDelivr sends video/mp4 (GitHub raw does not), added after the jsdfix so it stays on jsDelivr
     out=out.replace('&#8599;','&#8599;&#xFE0E;').replace('&#8595;','&#8595;&#xFE0E;').replace('&#8593;','&#8593;&#xFE0E;').replace('↗','↗︎')
     out=showit_safe(out)
+    out=GTM+out  # Google Tag Manager (Gen, Dec 13): on every live page, kept out of the review previews below
     os.makedirs(f'{D}/out',exist_ok=True)
     open(f'{D}/out/{name}.html','w').write(out)
-    p=out
+    p=out.replace(GTM,'')
     for u,f in zip(CDN,LOC):
         code=open(f).read().replace('</script','<\\/script').split('//# sourceMappingURL')[0]
         p=p.replace(f'<script src="{u}"></script>','<script>'+code+'</script>')

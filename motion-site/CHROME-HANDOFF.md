@@ -153,7 +153,7 @@ Gen pastes the values task into Claude Code. This step waits until the training 
 
 ### 1. Before you touch any page
 
-- Make a copy of the current Showit site, or duplicate each page you're about to replace. Put the duplicates in a page group named **Archive** and add "ARCHIVE old" to the start of each name. Nothing gets deleted.
+- Don't make archive copies of pages before pasting (Gen, Dec 9). Paste straight over the existing page.
 - Open the review page.
 
 ### 2. Put each page in

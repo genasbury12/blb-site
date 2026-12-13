@@ -8,9 +8,11 @@ What changed since the last handoff:
 - **The Ramblings signup is connected** to the Flodesk form "Ramblings After Bedtime (Inline, Site)", which adds people to the segment "Ramblings After Bedtime".
 - **Every page's footer links to Gen & Adri,** so every page gets re-pasted.
 
+- **Google Tag Manager (added Dec 13).** Every page's code now starts with Gen's Google Tag Manager tag (GTM-KK5BR2SC). If you pasted any page before Dec 13, paste it again from the review page.
+
 **Gen approved publishing on Dec 8. Publish as soon as the pages are in. Don't wait for another yes.**
 
-The review page holds every page and its paste code (version 117 or later):
+The review page holds every page and its paste code (version 118 or later):
 https://claude.ai/artifact/UzinkwXnnytCL8r48txB6U
 
 ---
@@ -18,7 +20,7 @@ https://claude.ai/artifact/UzinkwXnnytCL8r48txB6U
 ## Rules
 
 - Never change Gen's copy. If something reads wrong, write it down and ask Gen.
-- Never delete anything. "Delete" means move it to an Archive page group or folder.
+- Don't make archive copies of pages before pasting (Gen, Dec 9). Paste straight over the existing page. Never delete a page.
 - Publishing in Showit is approved. Everything else that takes money still needs Gen's yes: don't turn on ThriveCart live mode or the FIRSTHOUR coupon.
 - No em dashes, en dashes or emojis in anything you type, including page titles.
 - Never write "Showit" in anything a customer sees. Use "Custom Modern Website Design".
@@ -29,12 +31,7 @@ https://claude.ai/artifact/UzinkwXnnytCL8r48txB6U
 
 ## Steps
 
-### 1. Before you touch any page
-
-- Duplicate each page you're about to replace. Put the duplicates in a page group named **Archive** and add "ARCHIVE old" to the start of each name. Nothing gets deleted.
-- Skip this for any page that already has an "ARCHIVE old" copy from the last launch session.
-
-### 2. Put every page in
+### 1. Put every page in
 
 For each row below:
 
@@ -85,11 +82,11 @@ For each row below:
 
 Leave /free-masterclass and /masterclass-delivery exactly as they are.
 
-### 3. Publish
+### 2. Publish
 
 Click Publish in Showit as soon as every page is in. Gen approved this on Dec 8.
 
-### 4. Live checks
+### 3. Live checks
 
 Open bossladybloggers.com in Chrome. Check at desktop width and at phone width (Chrome's device toolbar, iPhone size).
 
@@ -116,7 +113,7 @@ If the full launch checks in the main handoff (Part B, step 5) were never finish
 
 Write down anything broken with the page, the width and what happened. Don't fix code in Showit by hand. Broken items go back to Claude Code.
 
-### 5. Log it
+### 4. Log it
 
 - Add a comment to the ClickUp task "Personal brand update: family sections + new Gen & Adri page" (https://app.clickup.com/t/1dfwh7kjvwr). List what you pasted, what you published and the results of the checks.
 - Create one task per problem found in the list Boss Lady Bloggers Website, with the page URL and what's wrong.
