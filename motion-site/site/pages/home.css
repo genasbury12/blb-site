@@ -6,7 +6,12 @@
 .m .pb-fd [class*="__title"],.m .pb-fd [class*="__subtitle"]{display:none!important}
 .m .pb-fd [data-ff-el="fields"]{display:grid;gap:12px}
 .m .pb-fd .fd-form-group{position:relative;margin:0}
-.m .pb-fd label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.m .pb-fd .fd-form-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Flodesk adds an "I am not a robot" check after the first click. It must stay visible: ticking it is what sends the signup (Dec 13 fix) */
+.m .pb-fd [data-ff-el="captcha"]{display:flex;justify-content:flex-start;margin-top:14px}
+.m .pb-fd .fd-form-check{position:static;display:inline-flex;align-items:center;gap:12px;width:auto;height:auto;overflow:visible;clip:auto;padding:12px 18px;border-radius:14px;background:#fff;border:1.5px solid var(--line);font:600 16px/1.3 var(--fb);color:var(--plum);cursor:pointer}
+.m .pb-fd .fd-form-check__input{position:static;width:22px;height:22px;margin:0;opacity:1;-webkit-appearance:checkbox;appearance:auto;accent-color:var(--berry);cursor:pointer}
+.m .pb-fd .fd-form-check__checkmark{display:none}
 .m .pb-fd input[type="text"],.m .pb-fd input[type="email"]{box-sizing:border-box;width:100%;font:600 16px/1.2 var(--fb);color:var(--plum);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;outline:0;-webkit-appearance:none;appearance:none}
 .m .pb-fd input[type="text"]:focus,.m .pb-fd input[type="email"]:focus{border-color:var(--berry)}
 .m .pb-fd input:focus-visible{box-shadow:0 0 0 3px rgba(162,62,102,.25)}
