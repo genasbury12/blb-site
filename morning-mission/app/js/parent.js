@@ -116,9 +116,9 @@ export function openSetup(app) {
       <div class="m-actions"><button class="p-btn ghost" data-s="back">Back</button><button class="p-btn" data-s="next">Next</button></div></section>`,
     () => `<section class="p-card setup">
       <h2>Your routines</h2>
-      <p>We started you with two routines. School mornings keeps the seven steps from your original Ready Race Morning page.</p>
+      <p>We started you with two routines. School mornings keeps the seven steps from your original Ready Race Morning page. On the last screen you can make them your own: put the steps in your order, rename them, add more steps or build a new routine.</p>
       ${A.state.routines.map((r) => `<div class="r-sum"><b>${esc(r.name)}</b> <span>${r.days.map((d) => DAY_NAMES[d]).join(", ")}</span><ul class="mini-list">${r.missions.map((m) => `<li>${iconSvg(m.icon)}${esc(m.title)}</li>`).join("")}</ul></div>`).join("")}
-      <p class="note">Change missions, order, days and timers any time under Routines.</p>
+      <p class="note">Your child can also switch between routines from the home screen.</p>
       <div class="m-actions"><button class="p-btn ghost" data-s="back">Back</button><button class="p-btn" data-s="next">Next</button></div></section>`,
     () => `<section class="p-card setup">
       <h2>Grown-up PIN</h2><p>The PIN keeps little fingers out of the settings. It is a child lock, not a password for your account.</p>
@@ -126,8 +126,8 @@ export function openSetup(app) {
       <div class="m-actions"><button class="p-btn ghost" data-s="back">Back</button><button class="p-btn" data-s="pin">Save PIN</button></div></section>`,
     () => `<section class="p-card setup">
       <h2>All set</h2>
-      <ul class="ticks"><li>Stand the tablet or phone where your child can reach it.</li><li>To come back here, press and hold the gear button in the corner until its ring fills.</li><li>Add your own voice for each mission in the Voice studio.</li></ul>
-      <div class="m-actions"><button class="p-btn" data-s="finish">Open Hero HQ</button></div></section>`,
+      <ul class="ticks"><li>Stand the tablet or phone where your child can reach it.</li><li>To come back here, tap Grown-ups in the top corner and enter your PIN.</li><li>Add your own voice for each mission in the Voice studio.</li></ul>
+      <div class="m-actions"><button class="p-btn ghost" data-s="finish">Open Hero HQ</button><button class="p-btn" data-s="customize">Set up my routines</button></div></section>`,
   ];
   const draw = () => { shell(steps[step](), { title: `Set up (${step + 1} of ${steps.length})`, close: false }); bindLook(draft.look); };
   draw();
@@ -142,10 +142,12 @@ export function openSetup(app) {
       if (r.err) { $(".pin-msg").textContent = r.err; return; }
       await setPin(r.pin); step++; return draw();
     }
-    if (s === "finish") {
+    if (s === "finish" || s === "customize") {
       A.state.child.name = draft.name; A.state.child.look = draft.look; A.state.setupDone = true;
       try { await A.saveState(); } catch (err) { return; }
-      $("#parent").onclick = null; exitParent();
+      $("#parent").onclick = null;
+      if (s === "customize") { A.refreshScene(); A.renderHome(); openParent(A, "routines"); }
+      else exitParent();
     }
   };
 }
@@ -171,8 +173,8 @@ function bindLook(look) {
 }
 
 // ================= parent center =================
-export function openParent(app) {
-  A = app; tab = "today";
+export function openParent(app, start = "today") {
+  A = app; tab = start; editing = null;
   renderTab();
   $("#parent").onclick = onParentClick;
   $("#parent").onchange = onParentChange;
@@ -196,7 +198,7 @@ function tabToday() {
   return `<section class="p-card"><h2>Today</h2>
     <p><b>${esc(run ? (s.routines.find((x) => x.id === run.routineId) || r).name : r.name)}</b>. ${esc(status)}</p>
     <label class="field"><span>Routine for today</span><select data-p="override">${s.routines.map((x) => `<option value="${x.id}" ${x.id === r.id ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></label>
-    <div class="m-actions left"><button class="p-btn ghost" data-p="restart">Restart today's missions</button></div>
+    <div class="m-actions left"><button class="p-btn" data-p="edit" data-id="${esc((run ? s.routines.find((x) => x.id === run.routineId) || r : r).id)}">Edit this routine</button><button class="p-btn ghost" data-p="restart">Restart today's missions</button></div>
   </section>
   <section class="p-card"><h2>Progress</h2>
     <div class="stats"><div><b>${s.stats.routines}</b><span>routines completed</span></div><div><b>${s.stats.stars}</b><span>power stars</span></div></div>
@@ -227,8 +229,8 @@ function tabRoutines() {
   return `${A.state.routines.map((r) => `<section class="p-card r-card"><div><h2>${esc(r.name)}</h2>
       <p class="note">${r.days.length ? r.days.map((d) => DAY_NAMES[d]).join(", ") : "No days picked"}. ${r.missions.length} missions. ${timerLabel(r.timer)}</p>
       <ul class="mini-path small">${r.missions.map((m) => `<li>${iconSvg(m.icon)}</li>`).join("")}</ul></div>
-      <div class="m-actions"><button class="p-btn" data-p="edit" data-id="${r.id}">Edit</button></div></section>`).join("")}
-    <div class="m-actions left"><button class="p-btn ghost" data-p="newroutine">Add a routine</button></div>
+      <div class="m-actions"><button class="p-btn" data-p="edit" data-id="${r.id}">Edit steps and order</button></div></section>`).join("")}
+    <div class="m-actions left"><button class="p-btn ghost" data-p="newroutine">Build a new routine</button></div>
     <p class="note">When two routines share a day, the one higher in this list is used. You can also pick today's routine on the Today tab.</p>`;
 }
 const timerLabel = (t) => !t || t.mode === "off" ? "No timer." : t.mode === "elapsed" ? "Shows time so far." : `Gentle ${t.minutes} minute sunrise timer.`;
@@ -244,7 +246,8 @@ function routineEditor() {
       <option value="sunrise" ${r.timer.mode === "sunrise" ? "selected" : ""}>Gentle sunrise timer</option></select></label>
       <label class="field"><span>Sunrise minutes</span><select data-e="minutes" ${r.timer.mode !== "sunrise" ? "disabled" : ""}>${[5, 10, 15, 20, 25, 30, 40, 45, 60].map((n) => `<option ${r.timer.minutes === n ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
     <p class="note">The sunrise timer only shows the sun climbing. Nothing happens when it runs out, so there is no pressure.</p>
-    <h3>Missions</h3>
+    <h3>Missions, in order</h3>
+    <p class="note">Drag the dotted handle, or use the arrows, to change the order. Tap a picture to change it, type to rename a step, and add up to 12 steps.</p>
     <ol class="m-edit" id="mEdit">${r.missions.map((m, i) => `<li data-mid="${m.id}">
       <button type="button" class="handle" aria-label="Drag to reorder" data-drag>&#8942;&#8942;</button>
       <button type="button" class="pick-ic" data-p="pickicon" data-i="${i}" aria-label="Change picture for ${esc(m.title)}">${iconSvg(m.icon)}</button>
@@ -252,7 +255,7 @@ function routineEditor() {
       <select data-e="mmin" data-i="${i}" aria-label="Mission timer"><option value="0">No ring</option>${[1, 2, 3, 5, 10].map((n) => `<option value="${n}" ${m.minutes === n ? "selected" : ""}>${n} min ring</option>`).join("")}</select>
       <span class="ord"><button type="button" data-p="up" data-i="${i}" aria-label="Move up" ${i === 0 ? "disabled" : ""}>&#9650;</button><button type="button" data-p="down" data-i="${i}" aria-label="Move down" ${i === r.missions.length - 1 ? "disabled" : ""}>&#9660;</button></span>
       <button type="button" class="del" data-p="mdel" data-i="${i}" aria-label="Remove ${esc(m.title)}">&#10005;</button></li>`).join("")}</ol>
-    <div class="m-actions left"><button class="p-btn ghost" data-p="madd" ${r.missions.length >= 12 ? "disabled" : ""}>Add a mission</button></div>
+    <div class="m-actions left"><button class="p-btn" data-p="madd" ${r.missions.length >= 12 ? "disabled" : ""}>Add a mission</button></div>
     <p class="pin-msg" role="alert" id="rErr"></p>
     <div class="m-actions">${!r._new && A.state.routines.length > 1 ? `<button class="p-btn danger ghost" data-p="rdel">Delete routine</button>` : ""}<span class="grow"></span><button class="p-btn ghost" data-p="rcancel">Cancel</button><button class="p-btn" data-p="rsave">Save routine</button></div></section>`;
 }
@@ -428,7 +431,7 @@ function tabSettings() {
     <label class="toggle"><input type="checkbox" id="exAudio"><span>Include voice recordings in the export (larger file)</span></label>
     <div class="m-actions left"><button class="p-btn ghost" data-p="export">Export my data</button><button class="p-btn danger" data-p="wipe">Delete all data</button></div>
     <div id="exOut"></div></section>
-  <p class="note">Morning Mission development version 0.1 (Phase 1).</p>`;
+  <p class="note">Morning Mission development version 0.2 (Phase 1).</p>`;
 }
 
 async function exportData() {
@@ -486,7 +489,7 @@ async function onParentClick(e) {
     case "exit": editing = null; return exitParent();
     case "tab": syncEditorInputs(); if (editing && !(await confirmBox("Leave without saving this routine?", "Leave"))) return; editing = null; tab = b.dataset.t; return renderTab();
     case "restart": if (!(await confirmBox("Restart today's missions from the beginning?", "Restart"))) return; A.run = null; await A.saveRun(); A.toast("Today's missions start fresh."); return renderTab();
-    case "edit": editing = JSON.parse(JSON.stringify(s.routines.find((r) => r.id === b.dataset.id))); return renderTab();
+    case "edit": editing = JSON.parse(JSON.stringify(s.routines.find((r) => r.id === b.dataset.id))); tab = "routines"; return renderTab();
     case "newroutine": editing = { id: newId("r-"), _new: true, name: "", days: [], timer: { mode: "off", minutes: 20 }, missions: [] }; return renderTab();
     case "day": { syncEditorInputs(); const d = +b.dataset.d; editing.days = editing.days.includes(d) ? editing.days.filter((x) => x !== d) : [...editing.days, d]; return renderTab(); }
     case "pickicon": syncEditorInputs(); return iconPicker(+b.dataset.i);

@@ -58,9 +58,17 @@ function progressFraction() {
 const routineOfRun = () => app.run && app.state.routines.find((r) => r.id === app.run.routineId);
 
 // ---------------- home ----------------
+// A morning that belongs to an earlier day is let go, so each day starts fresh.
+function rollDay() {
+  if (app.run && app.run.date !== dateKey()) { app.run = null; app.saveRun(); return true; }
+  return false;
+}
+
 function renderHome() {
   stopTicker();
   releaseWake();
+  if (app.voice) app.voice.stop();
+  rollDay();
   const t = app.theme, s = app.state;
   const r = todaysRoutine(s);
   const run = app.run;
@@ -77,15 +85,42 @@ function renderHome() {
     <div class="home-panel">
       <p class="eyebrow">${esc(t.words.home)}</p>
       <h1 id="hTitle">${finished ? "Missions complete!" : `Good morning${name ? ", " + esc(name) : ""}!`}</h1>
-      <p class="home-sub">${finished ? "You are ready for the day. See you tomorrow, hero!" : `${esc((routineOfRun() || r).name)}: ${total} missions`}</p>
+      ${finished ? `<p class="home-sub">You are ready for the day. Great job, hero!</p>` : ""}
+      ${s.routines.length > 1 ? `<button class="routine-pick" data-act="pickroutine" aria-label="Routine: ${esc((routineOfRun() || r).name)}. Change routine">${esc((routineOfRun() || r).name)}<span>Change</span></button>` : `<p class="routine-name">${esc((routineOfRun() || r).name)}</p>`}
       <ul class="mini-path" aria-hidden="true">${(routineOfRun() || r).missions.map((m) => `<li class="${run && run.done.includes(m.id) ? "done" : ""}">${iconSvg(m.icon)}</li>`).join("")}</ul>
       ${finished
-        ? `<button class="big-btn gold" data-act="chest">${svgChest()}<span>Open my treasure chest again</span></button>`
+        ? `<button class="big-btn go" data-act="again">${svgPlay()}<span>Play again</span></button>
+           <button class="text-btn" data-act="chest">Open my treasure chest again</button>`
         : `<button class="big-btn go" data-act="start">${svgPlay()}<span>${run && run.startedAt ? "Keep going" : t.words.start}</span></button>`}
       <p class="stars-chip" aria-label="Power stars collected">${svgStar()} <b>${s.stats.stars}</b> power stars</p>
     </div>
   </section>`;
   t.setGear($("#homeHero"), finished ? t.gear.length : run ? gearFor(doneCount, total) : 0);
+}
+
+function pickRoutine() {
+  const s = app.state, cur = (routineOfRun() || todaysRoutine(s)).id;
+  overlay(`<div class="sheet kid-sheet" role="dialog" aria-modal="true" aria-labelledby="rpT">
+    <h2 id="rpT">Which missions today?</h2>
+    <div class="r-choices">${s.routines.map((r) => `<button class="r-choice ${r.id === cur ? "on" : ""}" data-act="setroutine" data-id="${esc(r.id)}" aria-pressed="${r.id === cur}">
+      <b>${esc(r.name)}</b><ul class="mini-path small" aria-hidden="true">${r.missions.map((m) => `<li>${iconSvg(m.icon)}</li>`).join("")}</ul></button>`).join("")}</div>
+    <button class="text-btn" data-act="closehelp">Keep ${esc((s.routines.find((r) => r.id === cur) || {}).name || "this one")}</button></div>`);
+}
+async function setRoutine(id) {
+  const s = app.state;
+  closeOverlay();
+  const cur = (routineOfRun() || todaysRoutine(s)).id;
+  if (id === cur) return;
+  s.todayOverride = { date: dateKey(), routineId: id };
+  // The other routine starts fresh. A finished morning stays in the history.
+  if (app.run && app.run.routineId !== id) { app.run = null; await app.saveRun(); }
+  try { await app.saveState(); } catch (e) {}
+  renderHome();
+}
+async function playAgain() {
+  app.run = null;
+  await app.saveRun();
+  start();
 }
 
 // ---------------- mission flow ----------------
@@ -279,7 +314,8 @@ function pause() {
   overlay(`<div class="sheet kid-sheet" role="dialog" aria-modal="true" aria-labelledby="pzT">
     <div class="moon">${svgPause()}</div><h2 id="pzT">Missions paused</h2><p>Take your time. Your stars are saved.</p>
     <button class="big-btn go" data-act="resume">${svgPlay()}<span>Keep going</span></button>
-    <button class="text-btn" data-act="tohome">Back to ${esc(app.theme.words.home)}</button></div>`);
+    <button class="text-btn" data-act="tohome">Back to ${esc(app.theme.words.home)}</button>
+    <button class="text-btn small" data-act="grownup">Grown-ups</button></div>`);
 }
 async function resume(toHome = false) {
   closeOverlay();
@@ -337,22 +373,17 @@ function wakeAllowed() {
 }
 async function requestWake() { try { if ("wakeLock" in navigator && !wake && wakeAllowed()) { wake = await navigator.wakeLock.request("screen"); wake.addEventListener("release", () => { wake = null; }); } } catch (e) { wake = null; } }
 function releaseWake() { try { wake && wake.release(); } catch (e) {} wake = null; }
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && $(".mission")) requestWake(); });
-
-// ---------------- grown-up access: press and hold ----------------
-function parentButton() {
-  return `<button class="icon-btn parent-btn" data-hold="parent" aria-label="Grown-up corner. Press and hold.">${svgGear()}<svg class="hold-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/></svg></button>`;
-}
-let holdTimer = 0;
-document.addEventListener("pointerdown", (e) => {
-  const b = e.target.closest("[data-hold=parent]"); if (!b) return;
-  b.classList.add("holding");
-  holdTimer = setTimeout(() => { b.classList.remove("holding"); enterParent(); }, 1500);
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState !== "visible") return;
+  if ($(".mission")) requestWake();
+  else if ($(".home") && app.run && app.run.date !== dateKey()) renderHome(); // left open overnight
 });
-["pointerup", "pointercancel", "pointerleave"].forEach((ev) => document.addEventListener(ev, () => {
-  clearTimeout(holdTimer); document.querySelectorAll(".holding").forEach((x) => x.classList.remove("holding"));
-}, true));
-document.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.closest && e.target.closest("[data-hold=parent]")) { e.preventDefault(); enterParent(); } });
+
+// ---------------- grown-up access ----------------
+// The PIN is the child lock, so one tap is enough to reach it.
+function parentButton() {
+  return `<button class="parent-btn" data-act="grownup" aria-label="Grown-ups: routines, voices and settings">${svgGear()}<span>Grown-ups</span></button>`;
+}
 
 async function enterParent() {
   app.voice.stop();
@@ -371,6 +402,7 @@ document.addEventListener("click", (e) => {
     help, closehelp: () => closeOverlay(),
     replay: () => { const m = currentMission(); if (m) app.voice.sequence([instructionItem(m)]); },
     openchest: openChest, chest: () => renderChest(true), home: () => renderHome(),
+    grownup: () => { closeOverlay(); enterParent(); }, pickroutine: pickRoutine, setroutine: () => setRoutine(b.dataset.id), again: playAgain,
     fullscreen: () => { const d = document.documentElement; document.fullscreenElement ? document.exitFullscreen() : d.requestFullscreen && d.requestFullscreen().catch(() => {}); },
   })[act]?.();
 });

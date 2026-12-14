@@ -39,11 +39,7 @@ const check = (ok, what) => { results.push({ ok: !!ok, what }); console.log(`${o
   const gear = (sel) => page.$$eval(`${sel} [data-gear].on`, (els) => new Set(els.map((e) => e.dataset.gear)).size).catch(() => -1);
   const voiceLog = () => page.evaluate(() => (window.__mmVoiceLog || []).slice());
   const clearVoiceLog = () => page.evaluate(() => { window.__mmVoiceLog = []; });
-  const holdGear = async () => {
-    const b = await page.locator("[data-hold=parent]").boundingBox();
-    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
-    await page.mouse.down(); await wait(1700); await page.mouse.up();
-  };
+  const openGrownups = async () => { await page.click('[data-act="grownup"]'); };
   const typePin = async (pin) => { for (const d of pin) { await page.click(`#modal [data-k="${d}"]`); await wait(60); } };
   const clickP = (act, extra = "") => page.click(`#parent [data-p="${act}"]${extra}`);
   const confirmYes = async () => { await page.click('#modal [data-c="yes"]'); await wait(200); };
@@ -70,7 +66,10 @@ const check = (ok, what) => { results.push({ ok: !!ok, what }); console.log(`${o
     check(/exactly 4 numbers/.test(await text(".pin-msg")), "non-numeric PIN is rejected");
     await page.fill("#spin1", "1234"); await page.fill("#spin2", "1234"); await page.click('[data-s="pin"]'); await wait(300);
     check(/All set/.test(await text("#parent")), "PIN saved and setup reaches the last step");
-    await page.click('[data-s="finish"]'); await wait(500);
+    check(await page.locator('[data-s="customize"]').count() === 1, "setup offers Set up my routines");
+    await page.click('[data-s="customize"]'); await wait(500);
+    check(/Edit steps and order/.test(await text("#parent")) && /Build a new routine/.test(await text("#parent")), "Set up my routines opens the routine list straight from setup");
+    await clickP("exit"); await wait(500);
 
     // ---------- 2. home ----------
     check((await text("#hTitle")) === "Good morning, Kai!", "home greets the child by nickname");
@@ -80,10 +79,9 @@ const check = (ok, what) => { results.push({ ok: !!ok, what }); console.log(`${o
     check(saved && saved.setupDone && saved.child.name === "Kai" && saved.pin && saved.pin.hash && !("1234" in saved.pin), "settings saved with a hashed PIN only");
 
     // ---------- 3. grown-up corner behind the PIN ----------
-    await page.click("[data-hold=parent]"); await wait(300);
-    check(await page.locator("#modal").isHidden(), "a quick tap on the gear does not open the grown-up corner");
-    await holdGear(); await wait(300);
-    check(/Grown-ups only/.test(await text("#modal")), "press and hold opens the PIN keypad");
+    check(/Grown-ups/.test(await text('[data-act="grownup"]')), "the Grown-ups button is labeled on the home screen");
+    await openGrownups(); await wait(300);
+    check(/Grown-ups only/.test(await text("#modal")), "tapping Grown-ups opens the PIN keypad");
     await typePin("0000"); await wait(400);
     check(/did not match/.test(await text("#modal")), "wrong PIN is refused");
     await typePin("1234"); await wait(500);
@@ -91,6 +89,7 @@ const check = (ok, what) => { results.push({ ok: !!ok, what }); console.log(`${o
     await shot("04-parent-today");
 
     // today override to the school routine (the test may run on a weekend)
+    check(await page.locator('#parent [data-p="edit"]').count() === 1, "Today has an Edit this routine button");
     await page.selectOption('#parent [data-p="override"]', "r-school"); await wait(400);
     check(/School mornings/.test(await text("#parent .p-card")), "today's routine can be switched to School mornings");
 
@@ -197,7 +196,15 @@ const check = (ok, what) => { results.push({ ok: !!ok, what }); console.log(`${o
     await clickP("exit"); await wait(400);
 
     // ---------- 7. a full morning ----------
-    check(/School mornings/.test(await text(".home-sub")), "home shows today's chosen routine");
+    check(/School mornings/.test(await text(".routine-pick")), "home shows today's chosen routine");
+    await page.click('[data-act="pickroutine"]'); await wait(300);
+    check(await page.locator('#overlay [data-act="setroutine"]').count() === 2, "the child can see every routine from the home screen");
+    await shot("09b-routine-picker");
+    await page.click('#overlay [data-act="setroutine"][data-id="r-weekend"]'); await wait(400);
+    check(/Weekend mornings/.test(await text(".routine-pick")) && await page.locator(".mini-path li").count() === 5, "choosing a routine on the home screen switches to it");
+    await page.click('[data-act="pickroutine"]'); await wait(300);
+    await page.click('#overlay [data-act="setroutine"][data-id="r-school"]'); await wait(400);
+    check(/School mornings/.test(await text(".routine-pick")), "switching back works");
     await clearVoiceLog();
     await page.click('[data-act="start"]'); await wait(600);
     check((await text("#mTitle")) === "Shirt on", "first mission is shown on its own");
@@ -270,18 +277,33 @@ const check = (ok, what) => { results.push({ ok: !!ok, what }); console.log(`${o
     check((await voiceLog()).some((x) => x.cat === "final" && x.by === "clip"), "a final celebration recording plays");
     await shot("16-chest-open");
     await page.click('[data-act="home"]'); await wait(400);
-    check(/Missions complete/.test(await text("#hTitle")) && await page.locator('[data-act="chest"]').count() === 1, "home shows the morning is done, with the chest to revisit");
+    check(/Missions complete/.test(await text("#hTitle")) && await page.locator('[data-act="chest"]').count() === 1 && await page.locator('[data-act="again"]').count() === 1, "home shows the morning is done, with Play again and the chest to revisit");
     check(/7/.test(await text(".stars-chip b")), "power stars are added to the collection");
     await shot("17-home-done");
     await page.reload(); await wait(1200);
     check(/Missions complete/.test(await text("#hTitle")), "the finished morning survives a refresh");
 
     // ---------- 8. history, export and delete ----------
-    await holdGear(); await wait(300); await typePin("1234"); await wait(600);
+    await openGrownups(); await wait(300); await typePin("1234"); await wait(600);
     await wait(500);
     check(/School mornings/.test(await text("#hist")) && /average/.test(await text("#hist")), "history shows the completed morning and an average");
     check(/Finished at/.test(await text("#parent")), "today's status shows the finish time");
     await shot("18-parent-history");
+    // play again after a finished morning
+    await clickP("exit"); await wait(400);
+    await page.click('[data-act="again"]'); await wait(600);
+    check((await text("#mTitle")) === "Shirt on" && await gear("#mHero") === 0, "Play again starts a fresh run at the first mission");
+    await page.click('[data-act="done"]'); await wait(600);
+    await page.click('[data-act="pause"]'); await wait(300); await page.click('[data-act="tohome"]'); await wait(400);
+    // the next day starts fresh on its own
+    await page.evaluate(() => new Promise((res) => {
+      const r = indexedDB.open("morning-mission", 1);
+      r.onsuccess = () => { const st = r.result.transaction("docs", "readwrite").objectStore("docs"); const q = st.get("run");
+        q.onsuccess = () => { const run = q.result; run.date = "2000-01-01"; st.put(run, "run").onsuccess = () => { r.result.close(); res(); }; }; };
+    }));
+    await page.reload(); await wait(1200);
+    check(/Start missions/.test(await text('[data-act="start"]')) && await page.locator(".mini-path li.done").count() === 0, "a new day starts with fresh missions");
+    await openGrownups(); await wait(300); await typePin("1234"); await wait(600);
     await tabTo("settings");
     await page.check("#exAudio");
     const dl = page.waitForEvent("download", { timeout: 8000 }).catch(() => null);

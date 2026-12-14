@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.0 (2026-12-14) Fixes from the first family try
+
+- **Grown-ups button:** a labeled button in the top corner opens the PIN keypad with one tap. Press and hold is gone. The pause screen also links to it.
+- **Make the routine yours sooner:** setup now ends with Set up my routines, which opens the routine list. The Today tab has Edit this routine. The editor explains how to reorder, rename and add steps.
+- **Routine picker on the home screen:** your child can tap Change to pick School mornings, Weekend mornings or any routine you build.
+- **Play again:** after a finished morning, the home screen offers Play again and still lets your child reopen the treasure chest.
+- **New day:** a morning from an earlier day is cleared automatically, including when the page stays open overnight.
+- **Quieter finish:** spoken lines stop when going back to Hero HQ.
+- **Phone layout:** the hero no longer overlaps the home panel.
+- Tests: 83 checks, passing at all three sizes.
+
 ## 0.1.0 (2026-12-13) Phase 1: superhero morning, development version
 
 Separate development version of the original Ready Race Morning artifact. The original artifact was read, not changed.

@@ -39,10 +39,17 @@ svg { display: block; }
 .icon-btn { width: 60px; height: 60px; border-radius: 20px; border: 4px solid var(--navy); background: #fff; color: var(--navy); display: grid; place-items: center; box-shadow: 0 5px 0 var(--navy); position: relative; }
 .icon-btn svg { width: 30px; height: 30px; }
 .icon-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--navy); }
-.parent-btn { position: absolute; top: 14px; left: 14px; z-index: 5; width: 52px; height: 52px; opacity: .85; }
-.parent-btn .hold-ring { position: absolute; inset: -8px; width: calc(100% + 16px); height: calc(100% + 16px); transform: rotate(-90deg); pointer-events: none; }
-.hold-ring circle { fill: none; stroke: var(--gold); stroke-width: 5; stroke-dasharray: 132; stroke-dashoffset: 132; }
-.holding .hold-ring circle { stroke-dashoffset: 0; transition: stroke-dashoffset 1.5s linear; }
+.parent-btn { position: absolute; top: 14px; left: 14px; z-index: 5; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 6px 16px 6px 10px; border-radius: 999px; border: 3px solid var(--navy); background: #fff; color: var(--navy); font: 700 16px var(--ui-font); box-shadow: 0 4px 0 var(--navy); }
+.parent-btn svg { width: 26px; height: 26px; }
+.parent-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--navy); }
+.routine-pick { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 8px 6px 18px; border-radius: 999px; border: 3px solid var(--navy); background: #F1EEFF; color: var(--navy); font-weight: 800; font-size: 20px; }
+.routine-pick span { background: var(--violet); color: #fff; border-radius: 999px; padding: 4px 14px; font-size: 16px; }
+.routine-name { margin: 0; font-weight: 800; font-size: 20px; }
+.r-choices { display: grid; gap: 12px; width: 100%; }
+.r-choice { display: grid; gap: 8px; justify-items: center; padding: 14px; border-radius: 24px; border: 4px solid var(--navy); background: #fff; color: var(--navy); font-size: 24px; box-shadow: 0 5px 0 var(--navy); }
+.r-choice.on { background: #E6FBEF; border-color: var(--green-d); }
+.r-choice:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--navy); }
+.text-btn.small { font-size: 15px; padding: 6px; opacity: .8; }
 .fs-btn { position: absolute; top: 14px; right: 14px; z-index: 5; width: 52px; height: 52px; }
 .big-btn { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 84px; padding: 10px 34px; border-radius: 30px; border: 5px solid var(--navy); font-size: clamp(26px, 4vw, 34px); font-weight: 800; box-shadow: 0 8px 0 var(--navy); }
 .big-btn svg { width: 40px; height: 40px; }
@@ -154,7 +161,7 @@ svg { display: block; }
   .finale .prize { grid-area: prize; align-self: start; }
 }
 .finale h1 { margin: 0; color: #fff; font-size: clamp(40px, 6.5vw, 72px); line-height: 1; text-shadow: 0 5px 0 var(--navy); }
-.f-hero { width: min(300px, 50vw); height: 100%; min-height: 0; display: grid; place-items: end center; }
+.f-hero { width: min(300px, 50vw); height: 100%; min-height: 0; display: flex; align-items: flex-end; justify-content: center; }
 .f-hero .hero { width: auto; height: 100%; max-width: 100%; max-height: 40vh; }
 .f-hero.flying { animation: fly 2.4s ease-in-out infinite; }
 @keyframes fly { 50% { transform: translateY(-22px); } }
@@ -193,8 +200,8 @@ svg { display: block; }
 /* ---------- portrait and small screens ---------- */
 @media (max-aspect-ratio: 1/1) {
   .home { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; padding-top: 76px; }
-  .home-hero { max-width: min(340px, 70vw); max-height: 42vh; }
-  .home-hero .hero { max-height: 42vh; }
+  .home-hero { max-width: min(340px, 70vw); height: 100%; min-height: 0; display: flex; align-items: flex-end; justify-content: center; }
+  .home-hero .hero { width: auto; height: 100%; max-width: 100%; max-height: 42vh; }
   .m-stage { grid-template-columns: 1fr; grid-template-rows: auto auto; gap: 10px; padding-bottom: 150px; align-content: start; }
   .m-hero { max-width: min(220px, 50vw); }
   .m-hero .hero { max-height: 26vh; }
@@ -335,3 +342,4 @@ legend { font-weight: 700; font-size: 14.5px; margin-bottom: 6px; width: 100%; }
   .m-edit li .ord { grid-column: 4; grid-row: 2; }
   .m-edit li .del { grid-column: 4; grid-row: 1; }
 }
+.kid-sheet { max-height: calc(100dvh - 40px); overflow-y: auto; }

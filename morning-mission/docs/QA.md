@@ -1,6 +1,6 @@
 # QA results (Phase 1)
 
-Run on 2026-12-13. Every check below was executed by an automated browser, not assumed.
+Last run on 2026-12-14 (version 0.2.0). Every check below was executed by an automated browser, not assumed.
 
 ## 1. Full journey, three screen sizes
 
@@ -22,13 +22,16 @@ NODE_PATH=$(npm root -g) node tests/e2e.cjs http://localhost:8765/ phone     # 3
 | mismatched PINs are rejected | Pass | Pass | Pass |
 | non-numeric PIN is rejected | Pass | Pass | Pass |
 | PIN saved and setup reaches the last step | Pass | Pass | Pass |
+| setup offers Set up my routines | Pass | Pass | Pass |
+| Set up my routines opens the routine list straight from setup | Pass | Pass | Pass |
 | home greets the child by nickname | Pass | Pass | Pass |
 | hero starts with no gear on a new morning | Pass | Pass | Pass |
 | settings saved with a hashed PIN only | Pass | Pass | Pass |
-| a quick tap on the gear does not open the grown-up corner | Pass | Pass | Pass |
-| press and hold opens the PIN keypad | Pass | Pass | Pass |
+| the Grown-ups button is labeled on the home screen | Pass | Pass | Pass |
+| tapping Grown-ups opens the PIN keypad | Pass | Pass | Pass |
 | wrong PIN is refused | Pass | Pass | Pass |
 | correct PIN opens the grown-up corner | Pass | Pass | Pass |
+| Today has an Edit this routine button | Pass | Pass | Pass |
 | today's routine can be switched to School mornings | Pass | Pass | Pass |
 | school routine keeps the original seven steps in order | Pass | Pass | Pass |
 | add a mission from the illustrated picker | Pass | Pass | Pass |
@@ -55,6 +58,9 @@ NODE_PATH=$(npm root -g) node tests/e2e.cjs http://localhost:8765/ phone     # 3
 | hero look saved | Pass | Pass | Pass |
 | voice speed preference saved | Pass | Pass | Pass |
 | home shows today's chosen routine | Pass | Pass | Pass |
+| the child can see every routine from the home screen | Pass | Pass | Pass |
+| choosing a routine on the home screen switches to it | Pass | Pass | Pass |
+| switching back works | Pass | Pass | Pass |
 | first mission is shown on its own | Pass | Pass | Pass |
 | gentle sunrise timer is visible | Pass | Pass | Pass |
 | the parent's greeting recording plays first | Pass | Pass | Pass |
@@ -79,11 +85,13 @@ NODE_PATH=$(npm root -g) node tests/e2e.cjs http://localhost:8765/ phone     # 3
 | the hero is fully powered up at the end | Pass | Pass | Pass |
 | the treasure chest opens with the day's stars | Pass | Pass | Pass |
 | a final celebration recording plays | Pass | Pass | Pass |
-| home shows the morning is done, with the chest to revisit | Pass | Pass | Pass |
+| home shows the morning is done, with Play again and the chest to revisit | Pass | Pass | Pass |
 | power stars are added to the collection | Pass | Pass | Pass |
 | the finished morning survives a refresh | Pass | Pass | Pass |
 | history shows the completed morning and an average | Pass | Pass | Pass |
 | today's status shows the finish time | Pass | Pass | Pass |
+| Play again starts a fresh run at the first mission | Pass | Pass | Pass |
+| a new day starts with fresh missions | Pass | Pass | Pass |
 | export downloads history, settings without the PIN, and the parent's recording | Pass | Pass | Pass |
 | delete needs the word DELETE | Pass | Pass | Pass |
 | after deleting, setup starts again | Pass | Pass | Pass |
@@ -91,7 +99,7 @@ NODE_PATH=$(npm root -g) node tests/e2e.cjs http://localhost:8765/ phone     # 3
 | after a reload the app is still fresh | Pass | Pass | Pass |
 | no page errors | Pass | Pass | Pass |
 
-Totals: tablet 75/75, portrait 75/75, phone 75/75.
+Totals: tablet 83/83, portrait 83/83, phone 83/83.
 
 ## 2. Inside the Claude artifact viewer
 
@@ -113,6 +121,16 @@ Run in the artifact viewer emulator with the `db`, `user` and `downloads` capabi
 | No page errors (wake lock is skipped where the frame does not allow it) | Pass (after fix) |
 
 ## 3. Bugs found by testing and fixed
+
+From the owner's first try (0.2.0):
+
+- Routine editing was hidden behind an unexplained press-and-hold gear. Replaced with a labeled Grown-ups button, a Set up my routines step at the end of setup, and Edit this routine on the Today tab.
+- There was no way to pick a routine from the game. Added a routine picker on the home screen.
+- After the treasure chest there was no way to play again until the next day. Added Play again, made each new day start fresh even if the page stays open, and stopped voices when going back to Hero HQ.
+- On phones the hero could overlap the home panel. The hero now fits its space.
+
+From automated testing (0.1.0):
+
 
 - The celebration card covered the hero at the moment a new gear piece appeared. It now sits over the mission card.
 - The open treasure chest lid and the flying hero overlapped the finale title. Landscape now uses a two-column finale; portrait gives the hero its own row.

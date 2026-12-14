@@ -29,7 +29,7 @@ Plain ES modules, no build step, all art drawn in SVG. Files live in `morning-mi
 | --- | --- |
 | `index.html` | Shell: scene layer, screen, overlays, grown-up corner, modal, confetti canvas |
 | `css/app.css` | Child game styles, responsive layouts, calm motion mode, grown-up styles |
-| `js/main.js` | Boot, home, mission flow, celebrations, finale chest, pause and help, timers, wake lock, press-and-hold grown-up entry |
+| `js/main.js` | Boot, home, mission flow, celebrations, finale chest, pause and help, routine picker, play again, new-day reset, timers, wake lock, Grown-ups entry |
 | `js/parent.js` | First-time setup, PIN keypad, routine editor (drag and drop), voice studio, hero editor, settings, export and delete |
 | `js/theme-hero.js` | Superhero theme: scene, hero with five gear layers, gear order, words and spoken lines. Theme registry for later themes |
 | `js/icons.js` | 24 original mission pictures |
