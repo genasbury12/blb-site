@@ -57,11 +57,17 @@ NODE_PATH=$(npm root -g) node tests/e2e.cjs http://localhost:8765/ phone     # 3
 | a file that is not audio is refused | Pass | Pass | Pass |
 | hero look saved | Pass | Pass | Pass |
 | voice speed preference saved | Pass | Pass | Pass |
+| the grown-up can choose and name the buddy | Pass | Pass | Pass |
+| the Rewards tab starts empty, with the badge list | Pass | Pass | Pass |
+| a reward needs a name | Pass | Pass | Pass |
+| grown-up rewards are added with a picture and a goal | Pass | Pass | Pass |
+| a reward can be edited | Pass | Pass | Pass |
 | home shows today's chosen routine | Pass | Pass | Pass |
 | the child can see every routine from the home screen | Pass | Pass | Pass |
 | choosing a routine on the home screen switches to it | Pass | Pass | Pass |
 | switching back works | Pass | Pass | Pass |
 | first mission is shown on its own | Pass | Pass | Pass |
+| the chosen buddy joins the mission screen | Pass | Pass | Pass |
 | gentle sunrise timer is visible | Pass | Pass | Pass |
 | the parent's greeting recording plays first | Pass | Pass | Pass |
 | mission instruction is spoken | Pass | Pass | Pass |
@@ -84,14 +90,32 @@ NODE_PATH=$(npm root -g) node tests/e2e.cjs http://localhost:8765/ phone     # 3
 | the last mission opens the finale | Pass | Pass | Pass |
 | the hero is fully powered up at the end | Pass | Pass | Pass |
 | the treasure chest opens with the day's stars | Pass | Pass | Pass |
+| the chest shows the new closet item and badges | Pass | Pass | Pass |
+| a grown-up reward that is now ready appears in the chest | Pass | Pass | Pass |
 | a final celebration recording plays | Pass | Pass | Pass |
 | home shows the morning is done, with Play again and the chest to revisit | Pass | Pass | Pass |
 | power stars are added to the collection | Pass | Pass | Pass |
+| My treasures shows that one reward is ready | Pass | Pass | Pass |
+| My treasures opens from the home screen | Pass | Pass | Pass |
+| the treasure room shows one ready reward and one in progress | Pass | Pass | Pass |
+| one closet item is unlocked and the rest show how far away they are | Pass | Pass | Pass |
+| tapping a locked item says how many more mornings it needs | Pass | Pass | Pass |
+| the child can put on the star cape | Pass | Pass | Pass |
+| wearing a closet item is saved and earns the Hero style badge | Pass | Pass | Pass |
+| three badges are shown as earned | Pass | Pass | Pass |
+| the child can change the buddy | Pass | Pass | Pass |
+| the home screen shows the new cape and buddy | Pass | Pass | Pass |
+| tapping the buddy makes it talk | Pass | Pass | Pass |
 | the finished morning survives a refresh | Pass | Pass | Pass |
 | history shows the completed morning and an average | Pass | Pass | Pass |
 | today's status shows the finish time | Pass | Pass | Pass |
 | Play again starts a fresh run at the first mission | Pass | Pass | Pass |
+| playing again on the same day is a practice run: no extra stars or reward progress | Pass | Pass | Pass |
 | a new day starts with fresh missions | Pass | Pass | Pass |
+| Mark as given hands the reward over and starts it again | Pass | Pass | Pass |
+| the grown-up sees which badges were earned and when | Pass | Pass | Pass |
+| switching treasures off hides My treasures from the child | Pass | Pass | Pass |
+| Start treasures over clears stars, badges and outfit but keeps rewards | Pass | Pass | Pass |
 | export downloads history, settings without the PIN, and the parent's recording | Pass | Pass | Pass |
 | delete needs the word DELETE | Pass | Pass | Pass |
 | after deleting, setup starts again | Pass | Pass | Pass |
@@ -99,7 +123,7 @@ NODE_PATH=$(npm root -g) node tests/e2e.cjs http://localhost:8765/ phone     # 3
 | after a reload the app is still fresh | Pass | Pass | Pass |
 | no page errors | Pass | Pass | Pass |
 
-Totals: tablet 83/83, portrait 83/83, phone 83/83.
+Totals: tablet 107/107, portrait 107/107, phone 107/107.
 
 ## 2. Inside the Claude artifact viewer
 
