@@ -1,7 +1,8 @@
 // App data model, defaults and small helpers. Only a first name or nickname is ever asked for.
 import { DEFAULT_LOOK } from "./theme-hero.js";
+import { DEFAULT_COMPANION } from "./companion.js";
 
-export const DATA_VERSION = 1;
+export const DATA_VERSION = 2;
 export const MAX_CLIP_SECONDS = 30;
 export const MAX_CLIP_BYTES = 2_500_000;
 
@@ -57,6 +58,8 @@ export function builtinClips() {
   ];
 }
 
+export const defaultProgress = () => ({ missions: 0, weekdays: [], routineIds: [], lastDone: {}, badges: {}, items: {}, styled: false });
+
 export function defaultState() {
   return {
     v: DATA_VERSION, setupDone: false, theme: "hero",
@@ -64,9 +67,13 @@ export function defaultState() {
     pin: null,
     routines: defaultRoutines(),
     todayOverride: null, // {date, routineId} when a grown-up picks a different routine for today
-    prefs: { voice: true, defaultVoice: true, sound: true, motion: "full", volume: 1, rate: 1 },
+    prefs: { voice: true, defaultVoice: true, sound: true, motion: "full", volume: 1, rate: 1, treasures: true },
     clips: builtinClips(),
-    stats: { routines: 0, stars: 0 },
+    stats: { routines: 0, stars: 0 }, // finished mornings and power stars, counted once per routine per day
+    companion: { ...DEFAULT_COMPANION },
+    outfit: { cape: "plain", head: "none", pet: "none" },
+    progress: defaultProgress(),
+    rewards: [], // grown-up's real-world rewards: {id, name, icon, goal, progress, ready, given, lastGiven}
   };
 }
 
@@ -79,6 +86,12 @@ export function upgrade(saved) {
   s.stats = { ...d.stats, ...(saved.stats || {}) };
   if (!Array.isArray(s.routines) || !s.routines.length) s.routines = d.routines;
   if (!Array.isArray(s.clips)) s.clips = d.clips;
+  s.companion = { ...d.companion, ...(saved.companion || {}) };
+  s.outfit = { ...d.outfit, ...(saved.outfit || {}) };
+  s.progress = { ...d.progress, ...(saved.progress || {}) };
+  if (!saved.progress && s.stats.routines > 0) s.progress.missions = s.stats.stars; // earlier versions: mornings already finished count
+  if (!Array.isArray(s.rewards)) s.rewards = [];
+  s.v = DATA_VERSION;
   return s;
 }
 

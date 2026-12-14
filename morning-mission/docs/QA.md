@@ -1,6 +1,6 @@
-# QA results (Phase 1)
+# QA results (Phases 1 and 2)
 
-Last run on 2026-12-14 (version 0.2.0). Every check below was executed by an automated browser, not assumed.
+Last run on 2026-12-14 (version 0.3.0). Every check below was executed by an automated browser, not assumed.
 
 ## 1. Full journey, three screen sizes
 
@@ -119,8 +119,19 @@ Run in the artifact viewer emulator with the `db`, `user` and `downloads` capabi
 | The uploaded recording is still listed after reopening | Pass |
 | Export hands the file to Claude's download step | Pass (after fix) |
 | No page errors (wake lock is skipped where the frame does not allow it) | Pass (after fix) |
+| 0.3.0: the buddy stands on the home screen | Pass |
+| 0.3.0: a finished routine opens a chest with the new cape and badges | Pass |
+| 0.3.0: the star cape can be worn from My treasures | Pass |
+| 0.3.0: after reopening, the outfit, power stars and three earned badges come back from the account | Pass |
+| 0.3.0: no page errors | Pass |
 
 ## 3. Bugs found by testing and fixed
+
+From Phase 2 screenshots (0.3.0):
+
+- On phones, the new chest tiles pushed the hero off the top of the finale. Tiles are smaller on phones and fit one row.
+- In the treasure room on portrait screens the buddy floated far from the hero. It now stands beside the hero.
+- On short screens the buddy at the finale was as big as the hero, and the open chest lid was cut off. The buddy now scales with the hero and the chest fits the screen height.
 
 From the owner's first try (0.2.0):
 

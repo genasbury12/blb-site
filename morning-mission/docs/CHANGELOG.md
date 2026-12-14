@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.3.0 (2026-12-14) Phase 2: treasures, buddy and grown-up rewards
+
+### For the child
+- **My treasures:** a new room, opened from the home screen, with the hero closet, the buddy, badges and grown-up rewards. Every tile speaks when tapped, so a child who cannot read can use it.
+- **Hero closet:** 11 cosmetic items unlock after a set number of finished routines: 4 cape patterns (stars, stripes, comet, rainbow), 3 hats and wings (headband, wings, crown) and 4 buddy outfits (scarf, party hat, bow, cape). The first unlocks after one routine, the last after 50. Locked items show how many more mornings they need and say it out loud.
+- **Badges:** 12 badges for finishing missions and routines, collecting power stars, trying two routines, wearing something from the closet and finishing on every day of the week. Missed days never count against a badge.
+- **Buddy:** a companion (puppy, kitty, baby dragon or robot, 7 colors, a name) who stands next to the hero at home, during missions and at the finale. It cheers when Done is tapped and talks when tapped.
+- **Treasure chest news:** the chest now shows what is new: closet items, badges and any grown-up reward that just became ready, each spoken aloud.
+- **Practice runs:** playing the same routine again on the same day celebrates as usual but does not add stars, unlocks or reward progress, so tapping Done cannot farm prizes.
+
+### For grown-ups
+- **Rewards tab:** add up to 6 real-world rewards with a picture and a goal of 1 to 30 finished routines. Edit, delete, and Mark as given, which starts the reward again from zero. Ready rewards show a number on the child's My treasures button.
+- **Achievement overview:** every badge with its earned date or progress, and the closet unlock schedule.
+- **Controls:** show or hide My treasures and badge news, show or hide the buddy, and Start treasures over (clears stars, badges, closet items and outfit; keeps history and rewards).
+- **Buddy settings** on the Hero tab: kind, color and name.
+- Mornings finished in earlier versions count toward the new unlocks.
+- Tests: 107 checks, passing at all three sizes.
+
 ## 0.2.0 (2026-12-14) Fixes from the first family try
 
 - **Grown-ups button:** a labeled button in the top corner opens the PIN keypad with one tap. Press and hold is gone. The pause screen also links to it.

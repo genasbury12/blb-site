@@ -16,7 +16,8 @@ Each item says what was verified and what to do about it.
 
 - **Device voice quality** depends on the device. It is only a fallback for moments without a family recording.
 - **One child profile.** Multiple children are planned with Phase 5 accounts.
-- **Achievements, cosmetic unlocks, companions and real-world rewards** are Phase 2. They are not shown anywhere in this version, so no control is a placeholder.
+- **Rewards are tracked, not delivered.** The app counts toward a grown-up reward and says when it is ready. Giving it is up to the grown-up, who then taps Mark as given.
+- **Badge dates use the device clock.** Changing the device date can change which day a routine counts for.
 - **Other themes** are listed by name on the Hero tab as coming later. They are not selectable.
 - **The original clips were not transcribed.** They are used as praise for each step, "one more to go" and the final celebration, matching how the original page used them.
 - **Timer while the page is closed.** If the page is closed mid-routine and reopened, the time away counts toward that morning's duration. Pauses inside the app do not count.

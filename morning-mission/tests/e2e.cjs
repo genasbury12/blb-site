@@ -193,6 +193,29 @@ const check = (ok, what) => { results.push({ ok: !!ok, what }); console.log(`${o
     await shot("09-parent-settings");
     await page.selectOption('#parent [data-k="rate"]', "0.85"); await wait(300);
     check((await idbGet("app")).prefs.rate === 0.85, "voice speed preference saved");
+
+    // ---------- 6b. buddy and grown-up rewards (Phase 2) ----------
+    await tabTo("hero");
+    await clickP("bkind", '[data-k="kitty"]'); await wait(300);
+    await page.fill("#bName", "Mo"); await clickP("buddysave"); await wait(300);
+    let st = await idbGet("app");
+    check(st.companion.kind === "kitty" && st.companion.name === "Mo", "the grown-up can choose and name the buddy");
+    await tabTo("rewards");
+    check(/No rewards yet/.test(await text("#parent")) && /0 of 12 badges/.test(await text("#parent")), "the Rewards tab starts empty, with the badge list");
+    await clickP("radd"); await wait(300);
+    await page.click('#modal [data-rw="save"]'); await wait(200);
+    check(/short name/.test(await text("#rwErr")), "a reward needs a name");
+    await page.fill("#rwName", "Park trip"); await page.click('#modal [data-ri="park"]'); await page.selectOption("#rwGoal", "1");
+    await page.click('#modal [data-rw="save"]'); await wait(400);
+    await clickP("radd"); await wait(300);
+    await page.fill("#rwName", "Movie night"); await page.click('#modal [data-ri="movie"]'); await page.selectOption("#rwGoal", "5");
+    await page.click('#modal [data-rw="save"]'); await wait(400);
+    st = await idbGet("app");
+    check(st.rewards.length === 2 && st.rewards[0].name === "Park trip" && st.rewards[0].goal === 1 && st.rewards[1].icon === "movie", "grown-up rewards are added with a picture and a goal");
+    await clickP("redit", `[data-id="${st.rewards[1].id}"]`); await wait(300);
+    await page.fill("#rwName", "Family movie night"); await page.click('#modal [data-rw="save"]'); await wait(400);
+    check((await idbGet("app")).rewards[1].name === "Family movie night", "a reward can be edited");
+    await shot("09b-parent-rewards");
     await clickP("exit"); await wait(400);
 
     // ---------- 7. a full morning ----------
@@ -208,6 +231,7 @@ const check = (ok, what) => { results.push({ ok: !!ok, what }); console.log(`${o
     await clearVoiceLog();
     await page.click('[data-act="start"]'); await wait(600);
     check((await text("#mTitle")) === "Shirt on", "first mission is shown on its own");
+    check(await page.locator('.m-hero .buddy-spot svg[data-kind="kitty"]').count() === 1, "the chosen buddy joins the mission screen");
     check(await page.locator(".timer.sunrise").count() === 1, "gentle sunrise timer is visible");
     await page.waitForFunction(() => (window.__mmVoiceLog || []).some((x) => x.cat === "instruction"), null, { timeout: 15000 }).catch(() => {});
     let log = await voiceLog();
@@ -273,13 +297,40 @@ const check = (ok, what) => { results.push({ ok: !!ok, what }); console.log(`${o
     await clearVoiceLog();
     await page.click('[data-act="openchest"]'); await wait(1200);
     check(await page.locator("#prize").isVisible() && /7 power stars today/.test(await text("#prize")), "the treasure chest opens with the day's stars");
+    const newsText = await text(".news");
+    check(/Star cape/.test(newsText) && /Fully powered/.test(newsText) && /First mission/.test(newsText), `the chest shows the new closet item and badges (${newsText.replace(/\s+/g, " ").slice(0, 90)})`);
+    check(/Park trip/.test(newsText) && /Ask a grown-up/.test(newsText) && !/movie/i.test(newsText), "a grown-up reward that is now ready appears in the chest");
     await wait(2500);
     check((await voiceLog()).some((x) => x.cat === "final" && x.by === "clip"), "a final celebration recording plays");
     await shot("16-chest-open");
     await page.click('[data-act="home"]'); await wait(400);
     check(/Missions complete/.test(await text("#hTitle")) && await page.locator('[data-act="chest"]').count() === 1 && await page.locator('[data-act="again"]').count() === 1, "home shows the morning is done, with Play again and the chest to revisit");
     check(/7/.test(await text(".stars-chip b")), "power stars are added to the collection");
+    check(/1/.test(await text(".treasure-btn .dot")), "My treasures shows that one reward is ready");
     await shot("17-home-done");
+
+    // ---------- 7b. the treasure room (Phase 2) ----------
+    await page.click('[data-act="treasures"]'); await wait(500);
+    check(/My treasures/.test(await text("#trT")), "My treasures opens from the home screen");
+    check(await page.locator(".t-reward.ready").count() === 1 && await page.locator(".t-reward:not(.ready)").count() === 1, "the treasure room shows one ready reward and one in progress");
+    check(await page.locator('.t-item:not(.locked)[data-id="cape-stars"]').count() === 1 && await page.locator(".t-item.locked").count() === 10, "one closet item is unlocked and the rest show how far away they are");
+    await clearVoiceLog();
+    await page.click('.t-item.locked[data-id="pet-scarf"]'); await wait(400);
+    check((await voiceLog()).some((x) => x.cat === "_none"), "tapping a locked item says how many more mornings it needs");
+    await page.click('.t-item[data-id="cape-stars"]'); await wait(500);
+    check(await page.locator('#tHero[data-cape="stars"]').count() === 1, "the child can put on the star cape");
+    st = await idbGet("app");
+    check(st.outfit.cape === "stars" && st.progress.badges.style, "wearing a closet item is saved and earns the Hero style badge");
+    check(await page.locator(".t-badge.got").count() === 3, "three badges are shown as earned");
+    await page.click('[data-act="tr-kind"][data-kind="robot"]'); await wait(400);
+    check(await page.locator('#tBuddy[data-kind="robot"]').count() === 1 && (await idbGet("app")).companion.kind === "robot", "the child can change the buddy");
+    await page.click('[data-act="tr-color"] >> nth=2'); await wait(300);
+    await shot("17b-treasures");
+    await page.click('[data-act="home"]'); await wait(400);
+    check(await page.locator('#homeHero[data-cape="stars"]').count() === 1 && await page.locator('#homeBuddy[data-kind="robot"]').count() === 1, "the home screen shows the new cape and buddy");
+    await clearVoiceLog();
+    await page.click('.home [data-act="buddy"]'); await wait(400);
+    check((await voiceLog()).some((x) => x.cat === "_none"), "tapping the buddy makes it talk");
     await page.reload(); await wait(1200);
     check(/Missions complete/.test(await text("#hTitle")), "the finished morning survives a refresh");
 
@@ -293,6 +344,17 @@ const check = (ok, what) => { results.push({ ok: !!ok, what }); console.log(`${o
     await clickP("exit"); await wait(400);
     await page.click('[data-act="again"]'); await wait(600);
     check((await text("#mTitle")) === "Shirt on" && await gear("#mHero") === 0, "Play again starts a fresh run at the first mission");
+    for (const next of ["Underwear", "Pants on", "Socks on", "Shoes on", "Brush teeth", "Coat on", null]) {
+      await page.click('[data-act="done"]'); await wait(300);
+      if (next) await page.waitForFunction((t) => { const h = document.querySelector("#mTitle"); return h && h.textContent === t; }, next, { timeout: 15000 }).catch(() => {});
+    }
+    await wait(600);
+    await page.click('[data-act="openchest"]'); await wait(800);
+    st = await idbGet("app");
+    check(/Practice run/.test(await text("#prize")) && st.stats.stars === 7 && st.stats.routines === 1 && st.rewards[1].progress === 1, "playing again on the same day is a practice run: no extra stars or reward progress");
+    await shot("17c-practice-run");
+    await page.click('[data-act="home"]'); await wait(400);
+    await page.click('[data-act="again"]'); await wait(600);
     await page.click('[data-act="done"]'); await wait(600);
     await page.click('[data-act="pause"]'); await wait(300); await page.click('[data-act="tohome"]'); await wait(400);
     // the next day starts fresh on its own
@@ -304,6 +366,22 @@ const check = (ok, what) => { results.push({ ok: !!ok, what }); console.log(`${o
     await page.reload(); await wait(1200);
     check(/Start missions/.test(await text('[data-act="start"]')) && await page.locator(".mini-path li.done").count() === 0, "a new day starts with fresh missions");
     await openGrownups(); await wait(300); await typePin("1234"); await wait(600);
+    // grown-up reward handed over, treasures switched off, then started over
+    await tabTo("rewards");
+    st = await idbGet("app");
+    await clickP("rgiven", `[data-id="${st.rewards[0].id}"]`); await wait(400);
+    st = await idbGet("app");
+    check(st.rewards[0].ready === false && st.rewards[0].progress === 0 && st.rewards[0].given === 1, "Mark as given hands the reward over and starts it again");
+    check(/Earned/.test(await text("#parent .bd-list")), "the grown-up sees which badges were earned and when");
+    await page.uncheck('#parent [data-p="pref"][data-k="treasures"]'); await wait(400);
+    await clickP("exit"); await wait(400);
+    check(await page.locator('[data-act="treasures"]').count() === 0, "switching treasures off hides My treasures from the child");
+    await openGrownups(); await wait(300); await typePin("1234"); await wait(600);
+    await tabTo("rewards");
+    await page.check('#parent [data-p="pref"][data-k="treasures"]'); await wait(300);
+    await clickP("treset"); await wait(200); await confirmYes(); await wait(400);
+    st = await idbGet("app");
+    check(st.stats.stars === 0 && Object.keys(st.progress.badges).length === 0 && st.outfit.cape === "plain" && st.rewards.length === 2, "Start treasures over clears stars, badges and outfit but keeps rewards");
     await tabTo("settings");
     await page.check("#exAudio");
     const dl = page.waitForEvent("download", { timeout: 8000 }).catch(() => null);
@@ -311,7 +389,7 @@ const check = (ok, what) => { results.push({ ok: !!ok, what }); console.log(`${o
     const d = await dl;
     let exp = null;
     if (d) { const p = await d.path(); exp = JSON.parse(fs.readFileSync(p, "utf8")); }
-    check(exp && exp.history.length === 1 && !exp.settings.pin && exp.recordings && Object.keys(exp.recordings).length === 1, "export downloads history, settings without the PIN, and the parent's recording");
+    check(exp && exp.history.length === 2 && !exp.settings.pin && exp.recordings && Object.keys(exp.recordings).length === 1, "export downloads history, settings without the PIN, and the parent's recording");
     await clickP("wipe"); await wait(200);
     await page.fill("#wipeT", "nope"); await page.click('#modal [data-w="yes"]'); await wait(200);
     check(await page.locator("#modal").isVisible(), "delete needs the word DELETE");

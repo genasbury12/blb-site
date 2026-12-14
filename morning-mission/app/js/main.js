@@ -5,6 +5,9 @@ import { THEMES, gearFor } from "./theme-hero.js";
 import { iconSvg } from "./icons.js";
 import { defaultState, upgrade, todaysRoutine, dateKey, esc, fmtClock, fmtDuration } from "./state.js";
 import { openParent, openSetup, askPin } from "./parent.js";
+import { recordMorning, isRepeat, evaluate, badgeSvg, itemPicture, rewardIcon, BADGES } from "./collection.js";
+import { companionSvg } from "./companion.js";
+import { renderTreasures, treasureActions } from "./treasures.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 
@@ -17,6 +20,8 @@ export const app = {
   },
   async saveRun() { try { this.run ? await this.store.set("run", this.run) : await this.store.del("run"); } catch (e) {} },
   childName() { return (this.state.child.name || "").trim() || "hero"; },
+  // The hero as drawn: the grown-up's look plus whatever the child chose from the hero closet.
+  look() { const o = this.state.outfit || {}; return { ...this.state.child.look, capeStyle: o.cape || "plain", head: o.head || "none" }; },
   renderHome: () => renderHome(),
   refreshScene: () => mountScene(),
   toast: (t) => toast(t),
@@ -34,6 +39,11 @@ async function boot() {
     const run = await store.get("run");
     app.run = run && run.date === dateKey() && app.state.routines.some((r) => r.id === run.routineId) ? run : null;
   } catch (e) { app.run = null; }
+  if (app.run && app.run.finishedAt && !app.state.progress.lastDone[app.run.routineId]) app.state.progress.lastDone[app.run.routineId] = app.run.date;
+  if (app.state.setupDone) {
+    const caught = evaluate(app.state, app.theme);
+    if (caught.badges.length || caught.items.length) { try { await store.set("app", app.state); } catch (e) {} }
+  }
   app.voice = new Voice({ store, getState: () => app.state, theme: app.theme });
   document.documentElement.dataset.motion = app.state.prefs.motion;
   mountScene();
@@ -81,7 +91,7 @@ function renderHome() {
   <section class="home" aria-labelledby="hTitle">
     ${parentButton()}
     <button class="icon-btn fs-btn" data-act="fullscreen" aria-label="Full screen" ${document.fullscreenEnabled ? "" : "hidden"}>${svgFull()}</button>
-    <div class="home-hero">${t.heroSvg(s.child.look, "homeHero")}</div>
+    <div class="home-hero">${t.heroSvg(app.look(), "homeHero")}${buddy("homeBuddy")}</div>
     <div class="home-panel">
       <p class="eyebrow">${esc(t.words.home)}</p>
       <h1 id="hTitle">${finished ? "Missions complete!" : `Good morning${name ? ", " + esc(name) : ""}!`}</h1>
@@ -92,7 +102,10 @@ function renderHome() {
         ? `<button class="big-btn go" data-act="again">${svgPlay()}<span>Play again</span></button>
            <button class="text-btn" data-act="chest">Open my treasure chest again</button>`
         : `<button class="big-btn go" data-act="start">${svgPlay()}<span>${run && run.startedAt ? "Keep going" : t.words.start}</span></button>`}
-      <p class="stars-chip" aria-label="Power stars collected">${svgStar()} <b>${s.stats.stars}</b> power stars</p>
+      <div class="home-foot">
+        <p class="stars-chip" aria-label="Power stars collected">${svgStar()} <b>${s.stats.stars}</b> power stars</p>
+        ${s.prefs.treasures !== false ? `<button class="treasure-btn" data-act="treasures" aria-label="My treasures">${svgMedal()}<span>My treasures</span>${readyCount() ? `<i class="dot" aria-hidden="true">${readyCount()}</i>` : ""}</button>` : ""}
+      </div>
     </div>
   </section>`;
   t.setGear($("#homeHero"), finished ? t.gear.length : run ? gearFor(doneCount, total) : 0);
@@ -128,7 +141,7 @@ async function start() {
   audioCtx();
   const r = todaysRoutine(app.state);
   if (!app.run || app.run.routineId !== r.id && !app.run.startedAt) {
-    app.run = { date: dateKey(), routineId: r.id, done: [], idx: 0, startedAt: 0, pausedTotal: 0, pausedAt: null, finishedAt: null };
+    app.run = { date: dateKey(), routineId: r.id, done: [], idx: 0, startedAt: 0, pausedTotal: 0, pausedAt: null, finishedAt: null, repeat: isRepeat(app.state, r.id, dateKey()) };
   }
   const fresh = !app.run.startedAt;
   if (fresh) app.run.startedAt = Date.now();
@@ -169,7 +182,7 @@ function renderMission() {
     </header>
     ${timerMode && timerMode !== "off" ? `<div class="timer ${timerMode}" id="timer" aria-live="off"><div class="tfill"></div><span class="ttext"></span></div>` : ""}
     <div class="m-stage">
-      <div class="m-hero">${t.heroSvg(app.state.child.look, "mHero")}<div class="pow" id="pow" aria-hidden="true"></div></div>
+      <div class="m-hero">${t.heroSvg(app.look(), "mHero")}${buddy("mBuddy")}<div class="pow" id="pow" aria-hidden="true"></div></div>
       <div class="m-card">
         <p class="eyebrow">${esc(t.words.mission)} ${done + 1} of ${total}</p>
         <div class="m-icon">${iconSvg(m.icon)}${m.minutes ? `<svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" class="ring-bg"/><circle cx="60" cy="60" r="54" class="ring-fg" id="ring"/></svg>` : ""}</div>
@@ -200,6 +213,13 @@ async function completeMission() {
   const done = app.run.done.length, total = r.missions.length;
   const after = gearFor(done, total);
   app.saveRun();
+  let badgeNews = [];
+  if (!app.run.repeat) {
+    app.state.progress.missions += 1;
+    badgeNews = evaluate(app.state, t).badges;
+    if (badgeNews.length) (app.run.earned = app.run.earned || []).push(...badgeNews.map((b) => b.id));
+    app.saveState().catch(() => {});
+  }
   try { navigator.vibrate && navigator.vibrate([40, 30, 70]); } catch (e) {}
 
   if (done >= total) return finish(true);
@@ -215,6 +235,7 @@ async function completeMission() {
   const halfway = done === half && total >= 4;
   const newGear = after > before ? t.gear[after - 1] : null;
   showCelebration({ title: halfway ? "Halfway hero!" : "Mission complete!", sub: newGear ? newGear.name + " unlocked!" : "+1 power star" });
+  cheer();
   confetti(false);
 
   const next = currentMission();
@@ -223,6 +244,7 @@ async function completeMission() {
   if (halfway) items.push({ cat: "halfway", text: t.line("halfway", { name: app.childName() }) });
   else if (total - done === 1) items.push({ cat: "lastone", text: t.line("lastone", { name: app.childName() }) });
   else if (done % 2 === 0) items.push({ cat: "encourage", text: t.line("encourage", { name: app.childName() }) });
+  if (badgeNews.length && showTreasures()) items.push({ cat: "_none", text: badgeNews.map((b) => `New badge: ${b.name}!`).join(" ") });
   const token = ++celebrateToken;
   const minShow = new Promise((res) => setTimeout(res, 2600));
   await Promise.all([app.voice.sequence(items), minShow]);
@@ -248,7 +270,9 @@ async function undoLast() {
   celebrateToken++;
   app.voice.stop();
   app.run.done.pop();
+  if (!app.run.repeat) app.state.progress.missions = Math.max(0, app.state.progress.missions - 1); // badges already earned stay earned
   await app.saveRun();
+  app.saveState().catch(() => {});
   hideCelebration();
   renderMission();
   toast("Okay! Let's finish that one first.");
@@ -261,8 +285,9 @@ async function finish(celebrate = false) {
     if (app.run.pausedAt) { app.run.pausedTotal += Date.now() - app.run.pausedAt; app.run.pausedAt = null; }
     app.run.finishedAt = Date.now();
     const dur = Math.round((app.run.finishedAt - app.run.startedAt - app.run.pausedTotal) / 1000);
-    app.state.stats.routines += 1;
-    app.state.stats.stars += r.missions.length;
+    const news = recordMorning(app.state, t, r, app.run);
+    news.badges = [...new Set([...(app.run.earned || []), ...news.badges])];
+    app.run.news = news;
     await Promise.allSettled([app.saveRun(), app.saveState(), logHistory({ date: app.run.date, routineId: r.id, routineName: r.name, start: app.run.startedAt, end: app.run.finishedAt, dur, missions: r.missions.length })]);
   }
   releaseWake();
@@ -279,14 +304,17 @@ async function logHistory(entry) {
 
 function renderChest(celebrate) {
   const t = app.theme, r = routineOfRun();
+  const news = (app.run && app.run.news) || { repeat: false, badges: [], items: [], rewards: [] };
   $("#screen").innerHTML = `
   <section class="finale" aria-labelledby="fTitle">
-    <div class="f-hero flying">${t.heroSvg(app.state.child.look, "fHero")}</div>
+    <div class="f-hero flying">${t.heroSvg(app.look(), "fHero")}${buddy("fBuddy")}</div>
     <h1 id="fTitle">All missions complete!</h1>
     <button class="chest" data-act="openchest" aria-label="Open the treasure chest">${svgChest()}<span class="chest-hint">Tap the treasure chest!</span></button>
     <div class="prize" id="prize" hidden>
-      <p class="prize-big">${svgStar()} ${r.missions.length} power stars today</p>
-      <p class="prize-sub">${app.state.stats.stars} power stars in your collection</p>
+      ${news.repeat
+        ? `<p class="prize-big">${svgStar()} Practice run!</p><p class="prize-sub">Today's power stars are already in your collection.</p>`
+        : `<p class="prize-big">${svgStar()} ${r.missions.length} power stars today</p><p class="prize-sub">${app.state.stats.stars} power stars in your collection</p>`}
+      ${newsTiles(news)}
       <button class="big-btn go" data-act="home">${svgHome()}<span>Back to ${esc(t.words.home)}</span></button>
     </div>
   </section>`;
@@ -302,7 +330,52 @@ async function openChest() {
   sfx("finale", app.state.prefs, t);
   confetti(true);
   $("#prize").hidden = false;
-  app.voice.sequence([{ cat: "final", text: t.line("final", { name: app.childName() }) }]);
+  const items = [{ cat: "final", text: t.line("final", { name: app.childName() }) }];
+  const news = (app.run && app.run.news) || {};
+  if (showTreasures()) {
+    for (const id of news.items || []) { const u = t.unlocks.find((x) => x.id === id); if (u) items.push({ cat: "_none", text: `You unlocked the ${u.name.toLowerCase()}! Find it in your treasures.` }); }
+    const bs = (news.badges || []).map((id) => BADGES.find((b) => b.id === id)).filter(Boolean);
+    if (bs.length) items.push({ cat: "_none", text: bs.length === 1 ? `New badge: ${bs[0].name}!` : `${bs.length} new badges!` });
+  }
+  for (const rw of news.rewards || []) items.push({ cat: "_none", text: `Your ${rw.name} is ready! Ask a grown-up.` });
+  app.voice.sequence(items);
+}
+
+// What the treasure chest shows: new closet items, new badges and grown-up rewards that are now ready.
+function newsTiles(news) {
+  const t = app.theme, tiles = [];
+  if (showTreasures()) {
+    for (const id of news.items || []) { const u = t.unlocks.find((x) => x.id === id); if (u) tiles.push(`<li class="news-tile"><span class="n-pic">${itemPicture(u, app)}</span><b>${esc(u.name)}</b><em>New!</em></li>`); }
+    for (const id of news.badges || []) { const b = BADGES.find((x) => x.id === id); if (b) tiles.push(`<li class="news-tile"><span class="n-pic">${badgeSvg(b)}</span><b>${esc(b.name)}</b><em>Badge</em></li>`); }
+  }
+  for (const rw of news.rewards || []) tiles.push(`<li class="news-tile reward"><span class="n-pic">${rewardIcon(rw.icon)}</span><b>${esc(rw.name)}</b><em>Ready! Ask a grown-up.</em></li>`);
+  return tiles.length ? `<ul class="news" aria-label="New in your treasure chest">${tiles.join("")}</ul>` : "";
+}
+const showTreasures = () => app.state.prefs.treasures !== false;
+const readyCount = () => app.state.rewards.filter((r) => r.ready).length;
+
+// ---------------- buddy ----------------
+function buddy(id) {
+  if (app.state.prefs.buddy === false) return "";
+  return `<button class="buddy-spot" data-act="buddy" aria-label="${esc(app.state.companion.name || "Buddy")}, your buddy">${companionSvg(app.state.companion, id, app.state.outfit.pet)}</button>`;
+}
+function cheer() {
+  const b = $(".buddy-spot"); if (!b) return;
+  b.classList.remove("cheer"); void b.getBoundingClientRect(); b.classList.add("cheer");
+}
+const BUDDY_LINES = {
+  home: ["Hi {name}! Ready for our missions?", "I'm so happy to see you, {name}!", "Let's go, hero! I'll cheer for you."],
+  mission: ["You can do it, {name}!", "I'm cheering for you!", "Go go go, hero!"],
+  done: ["We did it, {name}! High five!", "Best morning ever!", "I'm so proud of you!"],
+};
+let buddyTurn = 0;
+function buddyTalk() {
+  cheer();
+  sfx("done", app.state.prefs, app.theme);
+  const where = $(".mission") ? "mission" : $(".finale") || (app.run && app.run.finishedAt) ? "done" : "home";
+  const lines = BUDDY_LINES[where], line = lines[buddyTurn++ % lines.length].replace("{name}", app.childName());
+  const nm = app.state.companion.name || "Buddy";
+  app.voice.sequence([{ cat: "_none", text: buddyTurn === 1 && where === "home" ? `I'm ${nm}! ${line}` : line }]);
 }
 
 // ---------------- pause and help ----------------
@@ -403,6 +476,9 @@ document.addEventListener("click", (e) => {
     replay: () => { const m = currentMission(); if (m) app.voice.sequence([instructionItem(m)]); },
     openchest: openChest, chest: () => renderChest(true), home: () => renderHome(),
     grownup: () => { closeOverlay(); enterParent(); }, pickroutine: pickRoutine, setroutine: () => setRoutine(b.dataset.id), again: playAgain,
+    treasures: () => { app.voice.stop(); renderTreasures(app); },
+    buddy: buddyTalk,
+    ...treasureActions(app, b),
     fullscreen: () => { const d = document.documentElement; document.fullscreenElement ? document.exitFullscreen() : d.requestFullscreen && d.requestFullscreen().catch(() => {}); },
   })[act]?.();
 });
@@ -455,6 +531,7 @@ const svgSpeaker = () => P(`<path d="M8 18h8l11-9v30l-11-9H8z" fill="currentColo
 const svgHelp = () => P(`<circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" stroke-width="4.5"/><path d="M18 19q0-7 6.5-7t6.5 6q0 4-5 6-2 1-2 5" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><circle cx="24" cy="35" r="3" fill="currentColor"/>`);
 const svgHome = () => P(`<path d="M6 23L24 8l18 15M11 20v19h26V20" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="20" y="27" width="8" height="12" fill="currentColor"/>`);
 const svgGear = () => P(`<path d="M24 4l4 6 7-2 1 7 7 3-3 6 3 6-7 3-1 7-7-2-4 6-4-6-7 2-1-7-7-3 3-6-3-6 7-3 1-7 7 2z" fill="currentColor"/><circle cx="24" cy="24" r="7" fill="#fff"/>`);
+const svgMedal = () => P(`<path d="M15 4h8l-3 14h-6zM25 4h8l1 14h-6z" fill="#FF6B8A" stroke="#1F1A4A" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="31" r="13" fill="#FFD23F" stroke="#1F1A4A" stroke-width="3.5"/><path d="M24 23l2.5 5.5 6 .5-4.5 4 1.5 6-5.5-3.2L18.5 39l1.5-6-4.5-4 6-.5z" fill="#fff" stroke="#1F1A4A" stroke-width="2" stroke-linejoin="round"/>`);
 const svgFull = () => P(`<path d="M7 17V7h10M31 7h10v10M41 31v10H31M17 41H7V31" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`);
 const svgGrownup = () => P(`<circle cx="18" cy="11" r="6" fill="currentColor"/><path d="M8 44V26q0-7 10-7t10 7v18" fill="currentColor"/><circle cx="36" cy="25" r="4.5" fill="currentColor"/><path d="M29 44V36q0-6 7-6t7 6v8" fill="currentColor"/>`);
 export const svgChest = () => `<svg class="chest-svg" viewBox="0 0 200 170" aria-hidden="true">

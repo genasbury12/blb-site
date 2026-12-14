@@ -15,13 +15,13 @@ Morning Mission turns the family's original **Ready Race Morning** artifact into
 
 | Phase | Scope | Status |
 | --- | --- | --- |
-| 1 | Superhero experience, gear progression, working voice clips, parent routine editor, PIN, history, export and delete | Built and tested (this version) |
-| 2 | Persistent achievement collection, cosmetic unlocks after set numbers of routines, real-world reward list, customizable companion | Next |
-| 3 | Race Car Rally, Dinosaur Discovery, Space Explorer, Enchanted Kingdom, Construction Crew themes | Planned |
+| 1 | Superhero experience, gear progression, working voice clips, parent routine editor, PIN, history, export and delete | Built and tested (0.1, 0.2) |
+| 2 | Persistent achievement collection, cosmetic unlocks after set numbers of routines, real-world reward list, customizable companion | Built and tested (0.3) |
+| 3 | Race Car Rally, Dinosaur Discovery, Space Explorer, Enchanted Kingdom, Construction Crew themes | Next |
 | 4 | Bedtime, cleanup and after-school routine types | Planned |
 | 5 | Commercial onboarding, purchase access, multiple child profiles, standalone hosting | Planned |
 
-## Architecture (Phase 1)
+## Architecture (Phases 1 and 2)
 
 Plain ES modules, no build step, all art drawn in SVG. Files live in `morning-mission/app/` and are published as a multi-file artifact.
 
@@ -34,6 +34,9 @@ Plain ES modules, no build step, all art drawn in SVG. Files live in `morning-mi
 | `js/theme-hero.js` | Superhero theme: scene, hero with five gear layers, gear order, words and spoken lines. Theme registry for later themes |
 | `js/icons.js` | 24 original mission pictures |
 | `js/audio.js` | Voice engine: clip rotation, device voice fallback, sequences, synthesized sound effects, microphone and file checks |
+| `js/collection.js` | Phase 2 rules: badges, unlock checks, real-world reward progress, practice-run detection, badge and reward pictures |
+| `js/companion.js` | The buddy: four kinds, seven colors, four outfits, drawn in SVG |
+| `js/treasures.js` | The child's My treasures room: hero closet, buddy, badges, rewards |
 | `js/state.js` | Data model, defaults (the original seven steps), upgrade of older saved data, PIN hashing |
 | `js/store.js` | Storage layer: Claude account, device, or memory |
 | `audio/original/*.mp3` | The ten recordings extracted from the original artifact |
@@ -45,6 +48,14 @@ A theme supplies `sceneSvg()`, `heroSvg(look, id)`, `setGear(svg, count)`, a `ge
 ### Gear progression
 
 Five pieces in order: hero armor, power suit, super speed, lightning shield, rocket boots. `gearFor(done, total)` spreads the first four pieces across the routine and always saves rocket boots for the final mission, so every routine length ends fully powered up.
+
+### Collection rules (Phase 2)
+
+- Everything is earned by adding up finished routines. Nothing is random, nothing is bought, and nothing is taken away for a missed day. There are no streaks.
+- `recordMorning()` runs once when a routine is finished. It adds the stars, moves every grown-up reward forward by one, and returns what is new for the treasure chest.
+- A routine finished a second time on the same day is a practice run. It celebrates but adds nothing, so repeated tapping cannot farm prizes.
+- Closet unlocks live on the theme (`theme.unlocks`, `theme.slots`, `capeIcon`, `headIcon`), so each Phase 3 theme brings its own cosmetics. Badges and the buddy are shared by all themes.
+- Saved data is version 2: `companion`, `outfit`, `progress` (missions, weekdays, routines tried, last finished date per routine, badges, items) and `rewards`. Older saved data is upgraded on load.
 
 ### Storage
 

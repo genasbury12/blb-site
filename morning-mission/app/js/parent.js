@@ -3,7 +3,9 @@ import { iconSvg, ICONS, ICON_ORDER } from "./icons.js";
 import { HERO_LOOK_OPTIONS, DEFAULT_LOOK, PLANNED_THEMES } from "./theme-hero.js";
 import { VOICE_CATEGORIES, micAllowed, recorderMime, probeAudio } from "./audio.js";
 import { saveClipBytes, deleteClipBytes, loadClipBytes, blobToBase64 } from "./store.js";
-import { esc, newId, DAY_NAMES, dateKey, todaysRoutine, fmtDuration, hashPin, defaultState, builtinClips, MAX_CLIP_SECONDS, MAX_CLIP_BYTES } from "./state.js";
+import { BADGES, REWARD_ICONS, rewardIcon, badgeSvg, itemPicture } from "./collection.js";
+import { companionSvg, COMPANION_KINDS, COMPANION_COLORS } from "./companion.js";
+import { esc, newId, defaultProgress, DAY_NAMES, dateKey, todaysRoutine, fmtDuration, hashPin, defaultState, builtinClips, MAX_CLIP_SECONDS, MAX_CLIP_BYTES } from "./state.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 let A = null; // the app
@@ -179,9 +181,9 @@ export function openParent(app, start = "today") {
   $("#parent").onclick = onParentClick;
   $("#parent").onchange = onParentChange;
 }
-const TABS = [["today", "Today"], ["routines", "Routines"], ["voice", "Voice studio"], ["hero", "Hero"], ["settings", "Settings"]];
+const TABS = [["today", "Today"], ["routines", "Routines"], ["voice", "Voice studio"], ["hero", "Hero"], ["rewards", "Rewards"], ["settings", "Settings"]];
 function renderTab() {
-  const body = { today: tabToday, routines: tabRoutines, voice: tabVoice, hero: tabHero, settings: tabSettings }[tab]();
+  const body = { today: tabToday, routines: tabRoutines, voice: tabVoice, hero: tabHero, rewards: tabRewards, settings: tabSettings }[tab]();
   shell(`<nav class="tabs" role="tablist">${TABS.map(([k, n]) => `<button role="tab" aria-selected="${tab === k}" class="${tab === k ? "on" : ""}" data-p="tab" data-t="${k}">${n}</button>`).join("")}</nav><div class="p-body" id="pBody">${body}</div>`);
   if (tab === "hero") bindLook(heroDraft);
   if (tab === "today") loadHistory();
@@ -413,7 +415,81 @@ function tabHero() {
     <p class="note">Used only for greetings. Please do not enter a full name.</p>
     ${lookEditor(heroDraft)}
     <div class="m-actions"><button class="p-btn" data-p="herosave">Save hero</button></div></section>
+    ${buddyEditor()}
     <section class="p-card"><h2>Adventure theme</h2><p><b>Superhero Headquarters</b> is active.</p><p class="note">More themes are being built: ${PLANNED_THEMES.join(", ")}.</p></section>`;
+}
+
+// ---------- Buddy (companion) ----------
+function buddyEditor() {
+  const c = A.state.companion;
+  return `<section class="p-card"><h2>Buddy</h2>
+    <p class="note">A friendly companion who cheers during missions. Your child can also change the buddy in My treasures.</p>
+    <div class="buddy-edit"><div class="buddy-prev">${companionSvg(c, "pBuddy", A.state.outfit.pet)}</div>
+    <div class="buddy-fields">
+      <label class="field"><span>Buddy's name</span><input id="bName" maxlength="16" value="${esc(c.name)}" autocomplete="off"></label>
+      <div class="field"><span>Kind of buddy</span><div class="kind-row">${COMPANION_KINDS.map((k) => `<button class="kind-btn ${c.kind === k.key ? "on" : ""}" data-p="bkind" data-k="${k.key}" aria-pressed="${c.kind === k.key}">${companionSvg({ ...c, kind: k.key }, "pk-" + k.key)}<span>${esc(k.name)}</span></button>`).join("")}</div></div>
+      <div class="field"><span>Color</span><div class="sw-row">${COMPANION_COLORS.map((col, i) => `<button class="sw ${c.color === col ? "on" : ""}" style="--c:${col}" data-p="bcolor" data-c="${col}" aria-pressed="${c.color === col}" aria-label="Color ${i + 1}"></button>`).join("")}</div></div>
+      <label class="toggle"><input type="checkbox" data-p="pref" data-k="buddy" ${A.state.prefs.buddy !== false ? "checked" : ""}><span>Show the buddy on the child's screens</span></label>
+    </div></div>
+    <div class="m-actions"><button class="p-btn" data-p="buddysave">Save buddy name</button></div></section>`;
+}
+
+// ---------- Rewards and achievements ----------
+const MAX_REWARDS = 6;
+function tabRewards() {
+  const s = A.state, t = A.theme, n = s.stats.routines;
+  const rewards = s.rewards.map((r) => `<li class="rw ${r.ready ? "ready" : ""}"><span class="rw-ic">${rewardIcon(r.icon)}</span>
+      <div class="rw-main"><b>${esc(r.name)}</b><span class="note">${r.ready ? "Ready to give" : `${r.progress} of ${r.goal} finished routines`}${r.given ? ` · given ${r.given} ${r.given === 1 ? "time" : "times"}` : ""}</span>
+      <i class="t-prog"><em style="width:${Math.round((r.progress / r.goal) * 100)}%"></em></i></div>
+      <div class="rw-act">${r.ready ? `<button class="p-btn sm" data-p="rgiven" data-id="${esc(r.id)}">Mark as given</button>` : ""}<button class="p-btn ghost sm" data-p="redit" data-id="${esc(r.id)}">Edit</button></div></li>`).join("");
+  const badges = BADGES.map((b) => {
+    const at = s.progress.badges[b.id], have = Math.min(b.goal, b.have(s));
+    return `<li class="bd ${at ? "got" : ""}"><span class="bd-ic">${badgeSvg(b)}</span><div><b>${esc(b.name)}</b><span class="note">${esc(b.desc)} ${at ? "Earned " + new Date(at).toLocaleDateString() : `${have} of ${b.goal}`}</span></div></li>`;
+  }).join("");
+  const unlocks = t.unlocks.map((u) => `<li class="ul ${s.progress.items[u.id] ? "got" : ""}"><span class="ul-ic">${itemPicture(u, A)}</span><div><b>${esc(u.name)}</b><span class="note">${s.progress.items[u.id] ? "Unlocked" : `After ${u.at} ${u.at === 1 ? "morning" : "mornings"} (${Math.max(0, u.at - n)} to go)`}</span></div></li>`).join("");
+  return `<section class="p-card"><h2>Real-world rewards</h2>
+    <p class="note">Pick something your family already enjoys, and how many finished routines it takes. Every finished routine moves each reward forward by one. A routine replayed on the same day does not count twice, and progress never goes backwards.</p>
+    ${s.rewards.length ? `<ul class="rw-list">${rewards}</ul>` : `<p class="empty">No rewards yet.</p>`}
+    <div class="m-actions left"><button class="p-btn" data-p="radd" ${s.rewards.length >= MAX_REWARDS ? "disabled" : ""}>Add a reward</button>${s.rewards.length >= MAX_REWARDS ? `<span class="note">Up to ${MAX_REWARDS} rewards at a time.</span>` : ""}</div></section>
+  <section class="p-card"><h2>Treasures</h2>
+    <p><b>${n}</b> ${n === 1 ? "routine" : "routines"} finished · <b>${s.stats.stars}</b> power stars · <b>${Object.keys(s.progress.badges).length}</b> of ${BADGES.length} badges</p>
+    <label class="toggle"><input type="checkbox" data-p="pref" data-k="treasures" ${s.prefs.treasures !== false ? "checked" : ""}><span>Show My treasures and new badges to my child</span></label>
+    <p class="note">Badges and closet items are earned only by adding up finished routines. Nothing is bought, nothing is random and nothing is ever taken away for a missed day.</p>
+    <h3>Badges</h3><ul class="bd-list">${badges}</ul>
+    <h3>Hero closet unlocks</h3><ul class="bd-list">${unlocks}</ul>
+    <div class="m-actions left"><button class="p-btn danger ghost" data-p="treset">Start treasures over</button></div></section>`;
+}
+function rewardForm(existing = null) {
+  const r = existing || { id: newId("rw-"), name: "", icon: "gift", goal: 5, progress: 0, ready: false, given: 0, lastGiven: 0 };
+  let icon = r.icon;
+  const m = modal(`<h2 class="m-title">${existing ? "Edit reward" : "Add a reward"}</h2>
+    <label class="field"><span>What is the reward?</span><input id="rwName" maxlength="30" value="${esc(r.name)}" placeholder="Park trip on Saturday" autocomplete="off"></label>
+    <div class="field"><span>Picture</span><div class="icon-grid small">${Object.entries(REWARD_ICONS).map(([k, v]) => `<button data-ri="${k}" class="${k === icon ? "on" : ""}" aria-pressed="${k === icon}">${rewardIcon(k)}<span>${esc(v.label)}</span></button>`).join("")}</div></div>
+    <label class="field"><span>Finished routines needed</span><select id="rwGoal">${Array.from({ length: 30 }, (_, i) => i + 1).map((g) => `<option value="${g}" ${g === r.goal ? "selected" : ""}>${g === 1 ? "Every routine" : g + " routines"}</option>`).join("")}</select></label>
+    <p class="pin-msg" role="alert" id="rwErr"></p>
+    <div class="m-actions">${existing ? `<button class="p-btn danger ghost" data-rw="del">Delete</button>` : ""}<button class="p-btn ghost" data-rw="cancel">Cancel</button><button class="p-btn" data-rw="save">Save reward</button></div>`);
+  m.onclick = async (e) => {
+    const ib = e.target.closest("[data-ri]");
+    if (ib) { icon = ib.dataset.ri; m.querySelectorAll("[data-ri]").forEach((x) => { x.classList.toggle("on", x === ib); x.setAttribute("aria-pressed", String(x === ib)); }); return; }
+    const b = e.target.closest("[data-rw]"); if (!b) return;
+    const s = A.state, act = b.dataset.rw;
+    if (act === "cancel") return closeModal();
+    if (act === "del") {
+      closeModal();
+      if (!(await confirmBox(`Delete the reward "${r.name}"?`, "Delete", true))) return;
+      s.rewards = s.rewards.filter((x) => x.id !== r.id);
+    } else {
+      const name = $("#rwName").value.trim().slice(0, 30);
+      if (!name) { $("#rwErr").textContent = "Give the reward a short name."; return; }
+      const goal = Math.max(1, Math.min(30, +$("#rwGoal").value || 5));
+      const next = { ...r, name, icon, goal };
+      if (next.progress >= goal) { next.progress = goal; next.ready = true; } else next.ready = false;
+      s.rewards = existing ? s.rewards.map((x) => (x.id === r.id ? next : x)) : [...s.rewards, next].slice(0, MAX_REWARDS);
+      closeModal();
+    }
+    try { await A.saveState(); A.toast("Rewards saved."); } catch (err) {}
+    renderTab();
+  };
 }
 
 // ---------- Settings ----------
@@ -431,7 +507,7 @@ function tabSettings() {
     <label class="toggle"><input type="checkbox" id="exAudio"><span>Include voice recordings in the export (larger file)</span></label>
     <div class="m-actions left"><button class="p-btn ghost" data-p="export">Export my data</button><button class="p-btn danger" data-p="wipe">Delete all data</button></div>
     <div id="exOut"></div></section>
-  <p class="note">Morning Mission development version 0.2 (Phase 1).</p>`;
+  <p class="note">Morning Mission development version 0.3 (Phase 2).</p>`;
 }
 
 async function exportData() {
@@ -524,6 +600,23 @@ async function onParentClick(e) {
       await A.saveState(); A.toast("Hero saved."); return renderTab();
     }
     case "pinsave": { const r = readPin("c"); if (r.err) { $("#pinErr").textContent = r.err; return; } await setPin(r.pin); await A.saveState(); A.toast("PIN saved."); return renderTab(); }
+    case "bkind": s.companion.kind = b.dataset.k; await A.saveState(); return renderTab();
+    case "bcolor": s.companion.color = b.dataset.c; await A.saveState(); return renderTab();
+    case "buddysave": s.companion.name = ($("#bName").value.trim() || "Buddy").slice(0, 16); await A.saveState(); A.toast("Buddy saved."); return renderTab();
+    case "radd": return rewardForm();
+    case "redit": { const r = s.rewards.find((x) => x.id === b.dataset.id); return r && rewardForm(r); }
+    case "rgiven": {
+      const r = s.rewards.find((x) => x.id === b.dataset.id); if (!r) return;
+      r.progress = 0; r.ready = false; r.given = (r.given || 0) + 1; r.lastGiven = Date.now();
+      await A.saveState(); A.toast(`${r.name}: marked as given. It starts again from zero.`); return renderTab();
+    }
+    case "treset": {
+      if (!(await confirmBox("Start the treasures over? Power stars, badges, closet items and the outfit go back to the beginning. Routine history and grown-up rewards stay.", "Start over", true))) return;
+      s.progress = { ...defaultProgress(), lastDone: s.progress.lastDone };
+      s.stats.routines = 0; s.stats.stars = 0;
+      s.outfit = { cape: "plain", head: "none", pet: "none" };
+      await A.saveState(); A.toast("Treasures reset."); return renderTab();
+    }
     case "export": return exportData();
     case "wipe": return wipeAll();
   }

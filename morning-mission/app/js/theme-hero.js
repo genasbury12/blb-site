@@ -37,11 +37,48 @@ function hairFront(style, c) {
   }
 }
 
+const starPath = (cx, cy, r) => {
+  let d = "";
+  for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, rr = i % 2 ? r * 0.45 : r; d += (i ? "L" : "M") + (cx + rr * Math.cos(a)).toFixed(1) + " " + (cy + rr * Math.sin(a)).toFixed(1); }
+  return d + "Z";
+};
+const CAPE_D = "M108 196 Q150 186 192 196 L238 372 Q150 396 62 372 Z";
+
+// Cape patterns from the hero closet, drawn inside the cape's outline.
+function capePattern(style) {
+  switch (style) {
+    case "stars": return [[112, 250, 13], [172, 228, 11], [142, 300, 15], [204, 318, 12], [96, 344, 12], [162, 356, 10], [214, 268, 9]]
+      .map(([x, y, r]) => `<path d="${starPath(x, y, r)}" fill="#FFF6CF" stroke="${N}" stroke-width="3" stroke-linejoin="round"/>`).join("");
+    case "stripes": return [72, 112, 152, 192, 232].map((x) => `<rect x="${x - 10}" y="180" width="20" height="220" fill="#FFFFFF" opacity=".42"/>`).join("");
+    case "comet": return `<path d="M188 236 Q140 270 84 348" fill="none" stroke="#FFF6CF" stroke-width="22" stroke-linecap="round" opacity=".8"/><path d="M188 236 Q150 276 110 330" fill="none" stroke="#FFD23F" stroke-width="10" stroke-linecap="round"/><circle cx="190" cy="234" r="18" fill="#FFD23F" stroke="${N}" stroke-width="4"/>`;
+    case "rainbow": return ["#FF5A5F", "#FF9F1C", "#FFD23F", "#2EC4B6", "#3F6BFF", "#8A5CFF"].map((c, i) => `<path d="M40 ${404 - i * 14} Q150 ${300 - i * 14} 260 ${404 - i * 14}" fill="none" stroke="${c}" stroke-width="14"/>`).join("");
+    default: return "";
+  }
+}
+// Headgear from the hero closet.
+function headgear(style) {
+  switch (style) {
+    case "headband": return `<path d="M86 112 Q150 82 214 112" fill="none" stroke="${N}" stroke-width="17" stroke-linecap="round"/><path d="M86 112 Q150 82 214 112" fill="none" stroke="#FF6B8A" stroke-width="10" stroke-linecap="round"/><path d="${starPath(150, 94, 13)}" fill="#FFD23F" stroke="${N}" stroke-width="4" stroke-linejoin="round"/>`;
+    case "wings": { const w = `<path d="M84 112 Q56 70 30 86 Q44 92 40 102 Q54 100 56 112 Q70 104 84 112 Z" fill="#FFFFFF" stroke="${N}" stroke-width="5" stroke-linejoin="round"/><path d="M46 96 Q60 98 72 106" fill="none" stroke="#B9C4E6" stroke-width="4" stroke-linecap="round"/>`;
+      return `${w}<g transform="translate(300 0) scale(-1 1)">${w}</g>`; }
+    case "crown": return `<path d="M108 76 L114 36 L132 56 L150 26 L168 56 L186 36 L192 76 Z" fill="#FFD23F" stroke="${N}" stroke-width="5" stroke-linejoin="round"/><circle cx="150" cy="60" r="7" fill="#FF6B8A" stroke="${N}" stroke-width="3"/><circle cx="126" cy="64" r="5" fill="#3FA9FF" stroke="${N}" stroke-width="3"/><circle cx="174" cy="64" r="5" fill="#3FA9FF" stroke="${N}" stroke-width="3"/>`;
+    default: return "";
+  }
+}
+// Small pictures of closet items, for the collection and the treasure chest.
+export function capeIcon(style, color = "#8A5CFF") {
+  return `<svg viewBox="40 170 220 240" aria-hidden="true"><defs><clipPath id="ci-${style}"><path d="${CAPE_D}"/></clipPath></defs><path d="${CAPE_D}" fill="${color}"/><g clip-path="url(#ci-${style})">${capePattern(style)}</g><path d="${CAPE_D}" fill="none" stroke="${N}" stroke-width="7" stroke-linejoin="round"/></svg>`;
+}
+export function headIcon(style, look = DEFAULT_LOOK) {
+  return `<svg viewBox="20 16 260 200" aria-hidden="true"><circle cx="150" cy="132" r="68" fill="${look.skin}" stroke="${N}" stroke-width="5"/><path d="M90 124 Q150 106 210 124 Q214 150 186 152 Q166 152 150 142 Q134 152 114 152 Q86 150 90 124 Z" fill="${look.cape}" stroke="${N}" stroke-width="5"/>${headgear(style)}</svg>`;
+}
+
 // The character. Every gear layer is present; setGear() turns layers on with an animation.
 export function heroSvg(look = DEFAULT_LOOK, id = "hero") {
   const L = { ...DEFAULT_LOOK, ...look };
-  return `<svg class="hero" id="${id}" viewBox="0 0 300 420" role="img" aria-label="Your hero">
+  return `<svg class="hero" id="${id}" viewBox="0 0 300 420" role="img" aria-label="Your hero" data-cape="${L.capeStyle || "plain"}" data-head="${L.head || "none"}">
   <defs>
+    <clipPath id="${id}-cc"><path d="${CAPE_D}"/></clipPath>
     <linearGradient id="${id}-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE38A"/><stop offset="1" stop-color="#F2A81D"/></linearGradient>
     <linearGradient id="${id}-steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F7FF"/><stop offset="1" stop-color="#9AA6C8"/></linearGradient>
     <radialGradient id="${id}-glow"><stop offset="0" stop-color="#FFF6B0"/><stop offset=".55" stop-color="#FFD23F" stop-opacity=".7"/><stop offset="1" stop-color="#FFD23F" stop-opacity="0"/></radialGradient>
@@ -53,7 +90,7 @@ export function heroSvg(look = DEFAULT_LOOK, id = "hero") {
       <path class="flame" d="M114 384 q16 46 32 0 z" fill="url(#${id}-flame)"/>
       <path class="flame f2" d="M154 384 q16 46 32 0 z" fill="url(#${id}-flame)"/>
     </g>
-    <g class="h-cape"><path d="M108 196 Q150 186 192 196 L238 372 Q150 396 62 372 Z" fill="${L.cape}" stroke="${N}" stroke-width="5" stroke-linejoin="round"/><path d="M84 360 Q150 380 216 360" fill="none" stroke="#0002" stroke-width="6"/></g>
+    <g class="h-cape"><path d="${CAPE_D}" fill="${L.cape}"/><g clip-path="url(#${id}-cc)">${capePattern(L.capeStyle)}</g><path d="${CAPE_D}" fill="none" stroke="${N}" stroke-width="5" stroke-linejoin="round"/><path d="M84 360 Q150 380 216 360" fill="none" stroke="#0002" stroke-width="6"/></g>
     <g class="gear g-speed-lines" data-gear="speed">
       <path d="M40 250 h-34 M50 286 h-44 M44 322 h-30" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity=".85"/>
       <path d="M260 268 h30 M252 304 h40" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity=".6"/>
@@ -104,6 +141,7 @@ export function heroSvg(look = DEFAULT_LOOK, id = "hero") {
       <circle cx="218" cy="140" r="12" fill="${L.skin}" stroke="${N}" stroke-width="5"/>
       ${hairFront(L.hairStyle, L.hair)}
       <path d="M90 124 Q150 106 210 124 Q214 150 186 152 Q166 152 150 142 Q134 152 114 152 Q86 150 90 124 Z" fill="${L.cape}" stroke="${N}" stroke-width="5" stroke-linejoin="round"/>
+      ${headgear(L.head)}
       <g class="h-eyes">
         <ellipse cx="124" cy="132" rx="13" ry="15" fill="#fff" stroke="${N}" stroke-width="4"/>
         <ellipse cx="176" cy="132" rx="13" ry="15" fill="#fff" stroke="${N}" stroke-width="4"/>
@@ -203,6 +241,22 @@ export const heroTheme = {
     return t.replace(/\{(\w+)\}/g, (_, k) => (vars[k] ?? "")).replace(/\s+([,!.])/g, "$1").replace(/,\s*!/g, "!").trim();
   },
   gear: GEAR,
+  // Hero closet: cosmetic items unlocked by finished mornings (counted once per routine per day). Never lost.
+  unlocks: [
+    { id: "cape-stars", slot: "cape", value: "stars", name: "Star cape", at: 1 },
+    { id: "pet-scarf", slot: "pet", value: "scarf", name: "Buddy scarf", at: 2 },
+    { id: "head-band", slot: "head", value: "headband", name: "Hero headband", at: 3 },
+    { id: "cape-stripes", slot: "cape", value: "stripes", name: "Stripe cape", at: 5 },
+    { id: "pet-party", slot: "pet", value: "partyhat", name: "Buddy party hat", at: 7 },
+    { id: "head-wings", slot: "head", value: "wings", name: "Hero wings", at: 10 },
+    { id: "cape-comet", slot: "cape", value: "comet", name: "Comet cape", at: 14 },
+    { id: "pet-bow", slot: "pet", value: "bow", name: "Buddy bow", at: 20 },
+    { id: "head-crown", slot: "head", value: "crown", name: "Hero crown", at: 25 },
+    { id: "cape-rainbow", slot: "cape", value: "rainbow", name: "Rainbow cape", at: 35 },
+    { id: "pet-cape", slot: "pet", value: "cape", name: "Buddy hero cape", at: 50 },
+  ],
+  slots: { cape: "Capes", head: "Hats and wings", pet: "Buddy outfits" },
+  capeIcon, headIcon,
   heroSvg, setGear, sceneSvg,
   sfx: { done: [523, 659, 784, 1047], gear: [392, 523, 659, 784, 1047], finale: [523, 659, 784, 1047, 784, 1047, 1319, 1568], wave: "triangle" },
 };
