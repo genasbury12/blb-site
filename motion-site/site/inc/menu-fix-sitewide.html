@@ -1,0 +1,7 @@
+<!-- BLB mobile menu fix (Dec 15 2026). Site-wide: keeps the floating nav pill at the top while the full menu is open, so it never covers a menu item, and draws a full X on the close button. The same rules are built into core.css for every page built after Dec 15, so this block is safe to keep or remove later. -->
+<style>
+body:has(.m-menu.open) .m-nav,.m-nav.menu-open{top:14px!important;transform:translateX(-50%)!important}
+.m-nav .burger span{position:relative}
+.m-nav .burger span::after{content:"";position:absolute;inset:0;background:#fff;opacity:0;transition:all .3s}
+.m-nav .burger[aria-expanded=true] span::after{opacity:1;transform:rotate(90deg)}
+</style>
