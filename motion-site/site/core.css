@@ -42,6 +42,8 @@
 .m-nav .burger{width:48px;height:48px;border-radius:50%;border:0;background:var(--berry);cursor:pointer;display:grid;place-items:center}
 .m-nav .burger span{display:block;width:18px;height:2px;background:#fff;box-shadow:0 -6px 0 #fff,0 6px 0 #fff;transition:all .3s}
 .m-nav .burger[aria-expanded=true] span{box-shadow:none;transform:rotate(45deg)}
+.m-nav .burger span{position:relative}.m-nav .burger span::after{content:"";position:absolute;inset:0;background:#fff;opacity:0;transition:all .3s}.m-nav .burger[aria-expanded=true] span::after{opacity:1;transform:rotate(90deg)}
+.m-nav.menu-open{top:14px!important;transform:translateX(-50%)!important}
 .m-menu{position:fixed;inset:0;z-index:85;background:var(--berry);color:#fff;display:grid;grid-template-columns:1.3fr 1fr;clip-path:circle(0% at calc(100% - 50px) 40px);transition:clip-path .9s cubic-bezier(.7,0,.2,1);overflow:auto}
 .m-menu.open{clip-path:circle(150% at calc(100% - 50px) 40px)}
 .m-menu nav{padding:120px clamp(24px,6vw,90px) 60px;display:flex;flex-direction:column}
