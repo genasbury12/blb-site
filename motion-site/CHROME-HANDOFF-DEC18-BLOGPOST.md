@@ -8,6 +8,9 @@ Every blog post (for example bossladybloggers.com/is-blogging-worth-it/) shows t
 
 ## What the fix does
 
+This stays inside Gen's existing Showit single post page. No new page, no new template. Showit's own post title and post content elements stay exactly where they are.
+
+
 The new code for the single post template reads the post for the page's own URL from WordPress and fills in the real title, category, date, read time, featured image and the whole article. "Keep reading" shows three real posts from the same category. Nothing changes on any other page.
 
 Claude Code checked it on a local copy with a sample post: the title, category, date, article and three related posts all filled in, with no bracketed placeholder text left and no script errors.
@@ -58,6 +61,7 @@ Hard refresh (Cmd+Shift+R) each page. Check at desktop width and at phone width 
   - The full article shows, with its headings, lists, images and links.
   - No text in square brackets anywhere on the page, such as [CATEGORY], [DATE], [Post content.] or [Related post].
   - "Keep reading" shows three real posts with titles, and each one opens a real post.
+- The article shows once. If the same article also shows a second time (Showit's own post title and content elements showing below or above the design), don't hide or delete them. Take a screenshot and tell Gen and Claude Code.
 - The Ramblings After Bedtime banner still shows above the navigation.
 - On the phone there is no sideways scrolling.
 
