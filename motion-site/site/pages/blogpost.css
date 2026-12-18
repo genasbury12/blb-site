@@ -348,3 +348,30 @@
 .m .zmo-hero{padding-top:50px}
 .m .zmo-price::before{content:"HALF OFF"}
 .m .zpb-wait::before{content:"WAITLIST"}
+
+/* Real post content from WordPress (blog single post template) */
+.m [data-zpost-related][hidden]{display:none}
+.m .zbp-feat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.m .zbp-wait{color:var(--mauve)!important}
+.m .zbp-post{font:500 19px/1.75 var(--fb);color:var(--cocoa);overflow-wrap:break-word}
+.m .zbp-post>*:first-child{margin-top:0}
+.m .zbp-post h2{font-size:clamp(32px,3.2vw,44px);line-height:1.08;margin:42px 0 14px}
+.m .zbp-post h3{font:400 clamp(26px,2.4vw,32px)/1.15 var(--fd);color:var(--plum);margin:32px 0 10px}
+.m .zbp-post h4{font:700 20px/1.4 var(--fb);color:var(--plum);margin:26px 0 8px}
+.m .zbp-post ul,.m .zbp-post ol{margin:0 0 18px;padding-left:1.3em}
+.m .zbp-post li{font:500 19px/1.7 var(--fb);color:var(--cocoa);margin:0 0 8px}
+.m .zbp-post li::marker{color:var(--berry)}
+.m .zbp-post a{color:var(--berry);text-decoration:underline;text-underline-offset:3px}
+.m .zbp-post strong,.m .zbp-post b{color:var(--plum)}
+.m .zbp-post img{max-width:100%;height:auto;border-radius:18px;display:block;margin:10px auto}
+.m .zbp-post figure{margin:28px 0}
+.m .zbp-post figcaption{font:500 14px/1.5 var(--fb);color:var(--mauve);text-align:center;margin-top:8px}
+.m .zbp-post blockquote{margin:30px 0;padding:22px 26px;border-left:5px solid var(--berry);background:var(--soft);border-radius:0 20px 20px 0}
+.m .zbp-post blockquote p{font:400 clamp(24px,2.4vw,30px)/1.25 var(--fd)!important;color:var(--plum)!important;margin:0}
+.m .zbp-post iframe,.m .zbp-post video{max-width:100%;border:0;border-radius:18px}
+.m .zbp-post .wp-block-embed__wrapper iframe,.m .zbp-post iframe[src*="youtube"]{width:100%;height:auto;aspect-ratio:16/9}
+.m .zbp-post table{width:100%;border-collapse:collapse;margin:24px 0;font:500 16px/1.5 var(--fb)}
+.m .zbp-post th,.m .zbp-post td{border:1px solid var(--line);padding:10px 12px;text-align:left}
+.m .zbp-post th{background:var(--blush);color:var(--plum)}
+.m .zbp-post hr{border:0;border-top:1.5px solid var(--line);margin:34px 0}
+.m .zbp-post .wp-block-button__link{display:inline-block;background:var(--berry);color:#fff;text-decoration:none;font:700 16px/1 var(--fb);padding:16px 26px;border-radius:999px}
