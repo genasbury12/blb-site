@@ -348,3 +348,6 @@
 .m .zmo-hero{padding-top:50px}
 .m .zmo-price::before{content:"HALF OFF"}
 .m .zpb-wait::before{content:"WAITLIST"}
+
+.m .zpb-open::before{content:"EARLY BIRD"}
+.m .zpb-open .stack{gap:14px}.m .zpb-open .stack p{margin:0}
