@@ -1,0 +1,57 @@
+@INC:/tmp/site/inc/promo.html@
+<div class="fz">
+<article class="zbp" data-zpost>
+<header class="fy-hero zbp-h"><div class="fy-w zbp-w">
+ <p class="zp-k" data-fade data-zpost-cat>The Blog</p><h1 data-fade data-zpost-title>Loading the post&hellip;</h1><p class="zbp-meta" data-fade data-zpost-meta></p>
+ <div class="zbp-feat" data-fade data-zpost-featwrap><img data-zpost-img alt="" hidden><span class="zb-ph big" data-zpost-ph>B</span></div>
+</div></header>
+<div class="fy-sec fy-cream zbp-body"><div class="fy-w zbp-grid">
+ <div class="zbp-content">
+  <div class="zbp-post" data-zpost-body><p class="zbp-wait">Loading the post&hellip;</p></div>
+  <div class="zbp-next"><p class="zp-k">Your next step</p><p class="fy-b">Watch Futureproof Your Blog, my free masterclass.</p><a class="btn" href="/futureproof-your-blog" data-mag>Save My Free Seat <i>&#8599;</i></a></div>
+ </div>
+ <aside class="zbp-side">
+  <div class="fy-card zbp-meet"><img src="@H@/site/images/photos/portrait-hat.jpg" alt="Genasys"><p class="zp-k">Meet Genasys</p><p>Founder of Boss Lady Bloggers, blog coach, and website designer. The offer comes first.</p><a class="btn ghost" href="/about">Learn more <i>&#8599;</i></a></div>
+  <a class="zbp-mc" href="/futureproof-your-blog"><p class="zp-k">Free masterclass</p><b>All that content. <em>Still no paycheck?</em></b><span>Save My Free Seat &#8599;</span></a>
+ </aside>
+</div></div>
+<section class="fy-sec fy-blush" data-zpost-related hidden><div class="fy-w"><div class="fy-n" style="margin-bottom:30px"><h2>Keep <em>reading</em></h2></div>
+ <div class="zb-grid" data-zpost-cards></div>
+</div></section>
+</article>
+</div>
+<script>@INC:/tmp/site/inc/fy.js@</script>
+<script>(function(){
+/* Blog single post template: fills the design with the real post WordPress serves at this URL. */
+var R=document.querySelector('.m [data-zpost]');if(!R)return;
+var API='https://bossladybloggers.com/wp-json/wp/v2/';
+function $(s){return R.querySelector(s)}
+function dec(t){var d=document.createElement('textarea');d.innerHTML=t||'';return d.value}
+function esc(t){var d=document.createElement('div');d.textContent=t||'';return d.innerHTML}
+function cats(p){try{return [].concat.apply([],p._embedded['wp:term']||[]).filter(function(x){return x.taxonomy==='category'})}catch(e){return []}}
+function img(p){try{return p._embedded['wp:featuredmedia'][0].source_url||''}catch(e){return ''}}
+function fail(){$('[data-zpost-title]').textContent='This post did not load';$('[data-zpost-body]').innerHTML='<p>Refresh the page to try again, or <a href="/blog">browse all the posts on the blog</a>.</p>';}
+var q=new URLSearchParams(location.search),slug=q.get('slug')||location.pathname.split('/').filter(Boolean).pop()||'';
+var url=slug?API+'posts?slug='+encodeURIComponent(slug)+'&_embed':API+'posts?per_page=1&_embed';
+fetch(url).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(ps){
+ var p=ps&&ps[0];if(!p)return fail();
+ var t=dec(p.title.rendered),cs=cats(p),c=cs.filter(function(x){return x.slug!=='uncategorized'})[0]||cs[0];
+ $('[data-zpost-title]').textContent=t;
+ if(c)$('[data-zpost-cat]').textContent=dec(c.name);
+ var words=(p.content.rendered||'').replace(/<[^>]+>/g,' ').split(/\s+/).filter(Boolean).length;
+ var dt=new Date((p.date||'').replace(' ','T'));
+ $('[data-zpost-meta]').innerHTML=(isNaN(dt)?'':esc(dt.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}))+' &middot; ')+Math.max(1,Math.round(words/225))+' min read';
+ var src=img(p),im=$('[data-zpost-img]');
+ if(src){im.src=src;im.alt=t;im.hidden=false;$('[data-zpost-ph]').hidden=true;}else{$('[data-zpost-ph]').textContent=(c?dec(c.name):t).charAt(0);}
+ $('[data-zpost-body]').innerHTML=p.content.rendered;
+ /* Keep reading: three more posts from the same category, topped up with the latest posts */
+ var rel=[],seen={};seen[p.id]=1;
+ function add(list){(list||[]).forEach(function(x){if(!seen[x.id]&&rel.length<3){seen[x.id]=1;rel.push(x)}})}
+ function show(){if(!rel.length)return;$('[data-zpost-cards]').innerHTML=rel.map(function(x){var s=img(x),k=cats(x)[0],kn=k?dec(k.name):'';return '<a class="zb-card" href="'+x.link+'"><span class="zb-img">'+(s?'<img src="'+s+'" alt="" loading="lazy">':'<span class="zb-ph">'+esc((kn||'B').charAt(0))+'</span>')+'</span><span class="zp-k">'+esc(kn)+'</span><b>'+esc(dec(x.title.rendered))+'</b><span class="zb-more">Read more &#8599;</span></a>'}).join('');$('[data-zpost-related]').hidden=false;}
+ var more=function(){return fetch(API+'posts?per_page=4&_embed').then(function(r){return r.json()}).then(add)};
+ (c?fetch(API+'posts?per_page=4&categories='+c.id+'&_embed').then(function(r){return r.json()}).then(add):Promise.resolve())
+  .then(function(){if(rel.length<3)return more()}).catch(function(){}).then(show);
+}).catch(fail);
+})();</script>
+
+@INC:/tmp/site/inc/mcpop.html@
