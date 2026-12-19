@@ -29,25 +29,26 @@ The code to paste is `pages/blogpost-motion-showit.html` on that review page. Op
 ## Rules
 
 - Never change Gen's copy or any blog post's content.
-- Never delete a page or template. Archive first (step 1).
+- **Gen's rule: the Showit single blog post page must stay exactly as it is and must never be archived, duplicated, replaced or deleted.** The only thing you change is the code inside its Custom Head HTML box (or Embed Code box, if that is where the design code lives). Save a text copy of the old code first (step 1).
+- Never delete a page or template.
 - Publishing in Showit is approved. Don't turn on ThriveCart live mode, checkouts or any coupon.
 - No em dashes, en dashes or emojis in anything you type.
-- Only touch the blog **single post** template. Leave the blog index, the category template and every other page as they are.
+- Only touch the code box of the blog **single post** template. Leave the blog index, the category template and every other page as they are.
 
 ---
 
 ## Steps
 
-### 1. Archive the current post template code
+### 1. Save a text copy of the current code (do not archive the page)
 
-1. In Showit, open the **Blog** templates and select the single post template.
+1. In Showit, open the **Blog** templates and select the single post template. Do not archive, duplicate, rename or move it.
 2. Open Page Settings > **Advanced** > **Custom Head HTML** (or the Embed Code box, wherever the current design code lives).
-3. Copy all of the code in that box. Duplicate the template and name the copy "Blog Post ARCHIVE Dec 19" if Showit allows it, otherwise paste the old code into a new Google Doc named "Blog Post template code ARCHIVE Dec 19". Do not delete anything.
+3. Copy all of the code in that box and paste it into a new Google Doc named "Blog Post template code BACKUP Dec 19". That text copy is the only backup. Do not delete anything.
 
 ### 2. Paste the new code
 
-1. Replace the old code in that same box with the whole of `pages/blogpost-motion-showit.html`. It starts with a Google Tag Manager script and ends with the masterclass popup.
-2. Do not touch Showit's own blog post elements.
+1. In that same box on the same single post page, replace the old code with the whole of `pages/blogpost-motion-showit.html`. It starts with a Google Tag Manager script and ends with the masterclass popup.
+2. Do not touch Showit's own blog post elements, and do not change anything else on the page.
 3. Save.
 
 ### 3. Publish
