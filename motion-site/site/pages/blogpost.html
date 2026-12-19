@@ -10,9 +10,33 @@
   <div class="zbp-post" data-zpost-body><p class="zbp-wait">Loading the post&hellip;</p></div>
   <div class="zbp-next"><p class="zp-k">Your next step</p><p class="fy-b">Watch Futureproof Your Blog, my free masterclass.</p><a class="btn" href="/futureproof-your-blog" data-mag>Save My Free Seat <i>&#8599;</i></a></div>
  </div>
- <aside class="zbp-side">
-  <div class="fy-card zbp-meet"><img src="@H@/site/images/photos/portrait-hat.jpg" alt="Genasys"><p class="zp-k">Meet Genasys</p><p>Founder of Boss Lady Bloggers, blog coach, and website designer. The offer comes first.</p><a class="btn ghost" href="/about">Learn more <i>&#8599;</i></a></div>
-  <a class="zbp-mc" href="/futureproof-your-blog"><p class="zp-k">Free masterclass</p><b>All that content. <em>Still no paycheck?</em></b><span>Save My Free Seat &#8599;</span></a>
+ <aside class="zbp-side" aria-label="More from Boss Lady Bloggers">
+  <div class="zs zs-meet">
+   <div class="zs-arch"><img src="@H@/site/images/photos/portrait-hat.jpg" alt="Genasys, founder of Boss Lady Bloggers" loading="lazy"><span class="zs-hi">Hi, I&rsquo;m Gen</span></div>
+   <p class="zp-k">Meet Genasys</p>
+   <p class="zs-bio">Founder of Boss Lady Bloggers, blog coach, and website designer. The offer comes first.</p>
+   <div class="zs-row"><a class="btn ghost" href="/about">My story <i>&#8599;</i></a><a class="zs-link" href="/start-here">Start here &#8599;</a></div>
+  </div>
+  <form class="zs zs-search" action="https://bossladybloggers.com/" method="get" role="search"><label class="zp-k" for="zs-s">Search the blog</label><div><input id="zs-s" name="s" type="search" placeholder="Try &ldquo;Pinterest&rdquo;"><button type="submit" aria-label="Search">&#8599;</button></div></form>
+  <nav class="zs zs-topics" aria-label="Blog topics"><p class="zp-k">Explore by topic</p>
+   <a href="/category/make-money-blogging/"><span>01</span>Make Money Blogging</a><a href="/category/blogging/"><span>02</span>Blogging</a><a href="/category/create-blog-content/"><span>03</span>Create Blog Content</a><a href="/category/blogging-productivity/"><span>04</span>Blogging Productivity</a><a href="/category/how-to/"><span>05</span>How To</a><a href="/category/podcast/"><span>06</span>Podcast</a>
+  </nav>
+  <a class="zs zs-mc" href="/futureproof-your-blog"><span class="zs-tag">Free masterclass</span><b>All that content. <em>Still no paycheck?</em></b><p>Watch Futureproof Your Blog, my free masterclass.</p><span class="zs-go">Save My Free Seat &#8599;</span></a>
+  <div class="zs zs-fresh" data-zside-fresh hidden><p class="zp-k">Fresh on the blog</p><div data-zside-list></div><a class="zs-link" href="/blog">See every post &#8599;</a></div>
+  <a class="zs zs-ram" href="/#ramblings"><span class="zs-moon" aria-hidden="true"></span><p class="zp-k">The personal newsletter</p><b>Ramblings <em>After Bedtime</em></b><p>A little something from me to you.</p><span class="zs-go">Send Me Your Ramblings &#8599;</span></a>
+  <a class="zs zs-pbm" href="/productive-blogger-method"><span class="zs-open">Doors are open</span><b>The Productive Blogger Method</b><p>Learn how to use AI, ClickUp, and practical productivity systems to plan your work and get meaningful work finished.</p><span class="zs-go">See everything inside &#8599;</span></a>
+  <div class="zs zs-work"><p class="zp-k">Work with me</p>
+   <a href="/blog-coaching"><b>Coaching &amp; Design</b><span>Private blog coaching and Custom Modern Website Design</span></a>
+   <a href="/membership"><b>Membership</b><span>Modern business education for ambitious women</span></a>
+   <a href="/portfolio"><b>Portfolio</b><span>See client websites I&rsquo;ve designed</span></a>
+   <a class="btn" href="/apply">Apply for My FREE Fast Track Call <i>&#8599;</i></a>
+  </div>
+  <div class="zs zs-social"><p class="zp-k">Follow along</p><div>
+   <a href="https://instagram.com/blogcoach_gen" target="_blank" rel="noopener">Instagram</a><a href="https://pinterest.com/BossLadyBloggers" target="_blank" rel="noopener">Pinterest</a><a href="https://www.youtube.com/@GenasysLynn" target="_blank" rel="noopener">YouTube</a><a href="/podcast">Podcast</a>
+  </div></div>
+  <div class="zs-stick">
+   <nav class="zs zs-toc" data-zside-toc hidden aria-label="In this post"><div class="zs-tochead"><p class="zp-k">In this post</p><span data-zside-pct>0%</span></div><i class="zs-bar"><b data-zside-bar></b></i><ol data-zside-ol></ol><button type="button" class="zs-top" data-zside-top>Back to top &#8593;</button></nav>
+  </div>
  </aside>
 </div></div>
 <section class="fy-sec fy-blush" data-zpost-related hidden><div class="fy-w"><div class="fy-n" style="margin-bottom:30px"><h2>Keep <em>reading</em></h2></div>
@@ -31,6 +55,24 @@ function esc(t){var d=document.createElement('div');d.textContent=t||'';return d
 function cats(p){try{return [].concat.apply([],p._embedded['wp:term']||[]).filter(function(x){return x.taxonomy==='category'})}catch(e){return []}}
 function img(p){try{return p._embedded['wp:featuredmedia'][0].source_url||''}catch(e){return ''}}
 function fail(){$('[data-zpost-title]').textContent='This post did not load';$('[data-zpost-body]').innerHTML='<p>Refresh the page to try again, or <a href="/blog">browse all the posts on the blog</a>.</p>';}
+/* Sidebar: table of contents with reading progress, and the latest posts */
+function side(p){
+ var body=$('[data-zpost-body]'),hs=[].slice.call(body.querySelectorAll('h2')),toc=$('[data-zside-toc]');
+ if(hs.length>1){
+  $('[data-zside-ol]').innerHTML=hs.map(function(h,i){if(!h.id)h.id='zs-h'+(i+1);return '<li><a href="#'+h.id+'">'+esc(h.textContent.trim())+'</a></li>'}).join('');
+  toc.hidden=false;
+  var links=[].slice.call(toc.querySelectorAll('a')),bar=$('[data-zside-bar]'),pct=$('[data-zside-pct]'),tick=0;
+  links.forEach(function(a,i){a.addEventListener('click',function(e){e.preventDefault();var y=hs[i].getBoundingClientRect().top+scrollY-110;window.lenis?lenis.scrollTo(y):scrollTo({top:y,behavior:'smooth'})})});
+  $('[data-zside-top]').addEventListener('click',function(){window.lenis?lenis.scrollTo(0):scrollTo({top:0,behavior:'smooth'})});
+  var upd=function(){tick=0;var r=body.getBoundingClientRect(),v=innerHeight*.5,done=Math.min(1,Math.max(0,(v-r.top)/r.height));bar.style.width=(done*100).toFixed(1)+'%';pct.textContent=Math.round(done*100)+'%';var on=-1;hs.forEach(function(h,i){if(h.getBoundingClientRect().top<v)on=i});links.forEach(function(a,i){a.classList.toggle('on',i===on)})};
+  addEventListener('scroll',function(){if(!tick){tick=1;requestAnimationFrame(upd)}},{passive:true});upd();
+ }
+ fetch(API+'posts?per_page=5&_embed').then(function(r){return r.json()}).then(function(ps){
+  var l=(ps||[]).filter(function(x){return x.id!==p.id}).slice(0,4);if(!l.length)return;
+  $('[data-zside-list]').innerHTML=l.map(function(x){var s=img(x),t=dec(x.title.rendered),k=cats(x)[0];return '<a class="zs-post" href="'+x.link+'"><span class="zs-th">'+(s?'<img src="'+s+'" alt="" loading="lazy">':'<span class="zb-ph">'+esc(t.charAt(0))+'</span>')+'</span><span><small>'+esc(k?dec(k.name):'The Blog')+'</small><b>'+esc(t)+'</b></span></a>'}).join('');
+  $('[data-zside-fresh]').hidden=false;
+ }).catch(function(){});
+}
 var q=new URLSearchParams(location.search),slug=q.get('slug')||location.pathname.split('/').filter(Boolean).pop()||'';
 var url=slug?API+'posts?slug='+encodeURIComponent(slug)+'&_embed':API+'posts?per_page=1&_embed';
 fetch(url).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(ps){
@@ -44,6 +86,7 @@ fetch(url).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(ps)
  var src=img(p),im=$('[data-zpost-img]');
  if(src){im.src=src;im.alt=t;im.hidden=false;$('[data-zpost-ph]').hidden=true;}else{$('[data-zpost-ph]').textContent=(c?dec(c.name):t).charAt(0);}
  $('[data-zpost-body]').innerHTML=p.content.rendered;
+ side(p);
  /* Keep reading: three more posts from the same category, topped up with the latest posts */
  var rel=[],seen={};seen[p.id]=1;
  function add(list){(list||[]).forEach(function(x){if(!seen[x.id]&&rel.length<3){seen[x.id]=1;rel.push(x)}})}
